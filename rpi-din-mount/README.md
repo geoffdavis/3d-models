@@ -1,6 +1,6 @@
 # Raspberry Pi DIN rail mount for M2.5 hex standoffs
 
-![All-in-one mount](images/rpi_din_mount_all.png)
+![Printed all-in-one mount](images/print.jpg)
 
 A plate that holds a Raspberry Pi (standard 58 × 49 mm hole pattern) on M2.5
 hex standoffs and screws to a Voron 2.4 `pcb_din_clip`, for tool-free mounting
@@ -24,6 +24,8 @@ Changes from the original:
 - Fully parametric in OpenSCAD.
 
 ## Which STL
+
+![All-in-one mount, rendered](images/rpi_din_mount_all.png)
 
 | File | Clip screw holes (x, mm) |
 | --- | --- |
