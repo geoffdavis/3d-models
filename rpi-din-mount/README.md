@@ -37,6 +37,11 @@ Changes from the original:
 The all-in-one version has a solid bar, since there's no room for lightening
 windows between that many holes.
 
+![Left and all-in-one versions](images/print_left_and_all.jpg)
+
+Top: the left version, screwed to a Voron 2.4r2 `pcb_din_clip`. Bottom: the
+all-in-one version.
+
 ## Hardware
 
 - 4× M2.5 nuts, in the slots in the bosses
