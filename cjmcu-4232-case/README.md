@@ -43,6 +43,11 @@ were scaled from the vendor's drawing, so check them with the fit test.
 - 4× M3×8 socket-head screws for the case
 - 4× M3×6 screws for the caps
 
+## How this was made
+
+Designed with AI help (Claude) in OpenSCAD, then printed and test-fitted on
+the board. It hasn't been fully assembled with the heat-set inserts yet.
+
 ## Customizing
 
 `wire_cols` sets which header positions get a wire slot (the default, 2–4, is

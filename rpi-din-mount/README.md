@@ -56,6 +56,14 @@ Print flat, bosses up. The ceiling of each nut slot has two bridging steps
 hole. Set `bridge_layer_h` to your layer height; the STLs use 0.2 mm. If the
 slots still sag on your printer, add supports in them.
 
+## How this was made
+
+Designed with AI help (Claude) in OpenSCAD, then printed and test-fitted
+with a Raspberry Pi, M2.5 standoffs and a Voron 2.4r2 DIN clip. The first
+prints showed screw holes that were too tight and nut-slot walls that
+cracked; both were fixed and reprinted. The bridging steps above the nut
+slots are the latest change and haven't been printed yet.
+
 ## Customizing
 
 Open `rpi_din_mount.scad` in OpenSCAD and use the Customizer:

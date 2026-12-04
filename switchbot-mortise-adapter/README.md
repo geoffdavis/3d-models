@@ -19,6 +19,12 @@ the OpenSCAD Customizer:
   different
 - `disc_d`: the disc diameter
 
+## How this was made
+
+Designed with AI help (Claude) in OpenSCAD from measurements of a real
+lock, then printed. It's in daily use on that lock, worked by a SwitchBot
+Lock.
+
 ## Printing
 
 Pocket face down on the bed, fin pointing up. No supports are needed; the
