@@ -40,6 +40,11 @@ boss_taper_h = 1.5;
 hex_af = 5.3;              // across flats of the slot (M2.5 standoff hex / nut)
 hex_z0 = 1.9;              // slot bottom, measured from the plate bottom
 hex_z1 = 4.3;              // slot top
+// Bridging steps above each slot so its ceiling prints clean: one layer with
+// the screw hole widened to a strip wall to wall (the bridge lines run past
+// the hole instead of being cut by it), then one with a square hole, which
+// bridges the other way. Set to your slicer's layer height; 0 turns it off.
+bridge_layer_h = 0.2;
 
 /* [Plate] */
 plate_t = 3.0;
@@ -113,10 +118,18 @@ module boss() {
 module hex_slot(p) {
   d = out_dir(p);
   a = atan2(d[1], d[0]);
-  translate([p[0], p[1], hex_z0]) rotate(a)
+  translate([p[0], p[1], hex_z0]) rotate(a) {
     linear_extrude(hex_z1 - hex_z0)
       hull() for (x = [0, 2 * boss_r]) translate([x, 0])
         circle(d = hex_af / cos(30), $fn = 6);  // a vertex points back at the bar
+    if (bridge_layer_h > 0) translate([0, 0, hex_z1 - hex_z0 - 0.01]) {
+      // the slot's side walls are the flats at y = +/-hex_af/2
+      translate([-pi_hole_d / 2, -hex_af / 2, 0])
+        cube([pi_hole_d, hex_af, bridge_layer_h + 0.01]);
+      translate([-pi_hole_d / 2, -pi_hole_d / 2, 0])
+        cube([pi_hole_d, pi_hole_d, 2 * bridge_layer_h + 0.01]);
+    }
+  }
 }
 
 module mount() {

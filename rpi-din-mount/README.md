@@ -17,6 +17,8 @@ Changes from the original:
   screw cuts into the boss and can crack it.
 - Bigger bosses (4.5 mm radius instead of 3.7), so the walls beside each nut
   slot are about 1.85 mm thick instead of about 1 mm.
+- Bridging steps above the nut slots, so their ceilings print without
+  loose strands.
 - At least 2.5 mm of material between the clip counterbores and the
   lightening windows.
 - Fully parametric in OpenSCAD.
@@ -49,7 +51,10 @@ windows between that many holes.
 
 ## Printing
 
-Print flat, bosses up. Supports in the nut slots keep them from sagging.
+Print flat, bosses up. The ceiling of each nut slot has two bridging steps
+(a wall-to-wall strip, then a square) so the bridge isn't broken by the screw
+hole. Set `bridge_layer_h` to your layer height; the STLs use 0.2 mm. If the
+slots still sag on your printer, add supports in them.
 
 ## Customizing
 
