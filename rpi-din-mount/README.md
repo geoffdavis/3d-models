@@ -60,9 +60,9 @@ slots still sag on your printer, add supports in them.
 
 Designed with AI help (Claude) in OpenSCAD, then printed and test-fitted
 with a Raspberry Pi, M2.5 standoffs and a Voron 2.4r2 DIN clip. The first
-prints showed screw holes that were too tight and nut-slot walls that
-cracked; both were fixed and reprinted. The bridging steps above the nut
-slots are the latest change and haven't been printed yet.
+prints showed screw holes that were too tight, nut-slot walls that
+cracked, and loose strands hanging into the nut slots; all three were fixed
+and confirmed in later prints.
 
 ## Customizing
 
