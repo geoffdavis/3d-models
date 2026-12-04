@@ -64,6 +64,11 @@ prints showed screw holes that were too tight, nut-slot walls that
 cracked, and loose strands hanging into the nut slots; all three were fixed
 and confirmed in later prints.
 
+![Two printed mounts](images/print_before_after.jpg)
+
+Two test prints of the all-in-one version: top, before the nut-slot bridging
+steps; bottom, with them.
+
 ## Customizing
 
 Open `rpi_din_mount.scad` in OpenSCAD and use the Customizer:
