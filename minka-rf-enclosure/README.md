@@ -23,6 +23,8 @@ It mounts with the boards parallel to the wall:
   thread drops down a narrow slot above the hole as the stack goes in; a
   tongue on the lid closes the slot;
 - two **keyholes** in the back hang it on screws: big end down, slide it down.
+  The screw heads sit in pockets sealed from the inside, so they can't touch
+  the D1 Mini32's pins.
 
 Drop the stack in from the front (the jack's thread down the slot), screw the
 antenna on from outside, then press the lid on: four tabs on its skirt click

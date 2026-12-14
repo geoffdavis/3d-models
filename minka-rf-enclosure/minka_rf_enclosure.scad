@@ -36,7 +36,7 @@ closure = "snap";   // [snap, screw]
 include <minka_stack.scad>   // the boards, jack and antenna: every stack dimension lives there
 
 /* [Fit] */
-under_clear = 5.0;   // floor to the Mini32's bottom face (pin tails are tails_below)
+under_clear = 3.2;   // floor to the Mini32's bottom face: tails_below (1.6) + 1.6 clear
 clr = 1.0;           // Mini32 to inside walls, each side but the left
 clr_left = 0.5;      // Mini32's antenna end to the left wall: keeps more SMA thread outside
 
@@ -61,7 +61,7 @@ sma_z_slop = 1.0;    // +- on the jack's height: the E07's solder joints vary be
 
 /* [Case] */
 wall = 1.5;
-floor_t = 4.0;       // back, holds the keyholes
+floor_t = 1.6 + 2.6 + 1.2;   // back: keyhole lip + head pocket + cap (kh_lip + kh_pocket + kh_cap)
 lid_t = 2.0;
 win_chamfer = 45;    // window flares out at this angle from straight through, for off-axis reading
 top_clear = 0.6;     // highest part (pins or glass) to lid underside
@@ -101,6 +101,8 @@ kh_head_d = 8.4;     // big end: screw head + clearance (#6 / M3.5 pan head)
 kh_shank_w = 4.2;    // slot: shank + clearance
 kh_slot = 7.0;       // big-end centre to slot end, up the wall
 kh_lip = 1.6;        // back material the head hooks behind
+kh_pocket = 2.6;     // pocket the screw head slides along: head height + clearance
+kh_cap = 1.2;        // closes the pockets from inside, so no screw can reach the Mini32's pins
 
 $fn = 64;
 eps = 0.01;
@@ -136,6 +138,7 @@ echo(str("SMA thread: ", sma_thread_x - sma_tip_x, " mm, ", min(sma_thread_x - s
 assert(ant_engage >= min_engage, "the antenna's nut can't cover enough thread");
 assert(ant_hex_x <= cx0 - wall - 0.3, "the antenna nut's hex hits the left wall: widen the hole for it");
 assert(kh_spacing + kh_head_d < cx1 - cx0, "keyholes don't fit the back");
+assert(kh_lip + kh_pocket + kh_cap <= floor_t, "keyhole pockets break through the back");
 
 // Outline: the wall around the cavity, rounded outside corners; with screws,
 // the four posts as lobes and the inside corners between them filleted.
@@ -167,11 +170,11 @@ sma_tongue_z = z_board + sma_zc + sma_z_slop + sqrt(pow(sma_hole_d / 2, 2) - pow
 
 module keyhole() {
   translate([0, 0, -1]) {
-    cylinder(d = kh_head_d, h = floor_t + 2);
-    hull() { cylinder(d = kh_shank_w, h = floor_t + 2); translate([0, kh_slot, 0]) cylinder(d = kh_shank_w, h = floor_t + 2); }
+    cylinder(d = kh_head_d, h = 1 + kh_lip + kh_pocket);
+    hull() { cylinder(d = kh_shank_w, h = 1 + kh_lip + eps); translate([0, kh_slot, 0]) cylinder(d = kh_shank_w, h = 1 + kh_lip + eps); }
   }
   // pocket behind the lip for the head to slide into
-  translate([0, 0, kh_lip]) hull() { cylinder(d = kh_head_d, h = floor_t); translate([0, kh_slot, 0]) cylinder(d = kh_head_d, h = floor_t); }
+  translate([0, 0, kh_lip]) hull() { cylinder(d = kh_head_d, h = kh_pocket); translate([0, kh_slot, 0]) cylinder(d = kh_head_d, h = kh_pocket); }
 }
 
 module tray() {
