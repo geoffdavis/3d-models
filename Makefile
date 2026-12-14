@@ -13,6 +13,7 @@ PNG = $(PREVIEW) --render
 RPI = rpi-din-mount/rpi_din_mount.scad
 SWB = switchbot-mortise-adapter/switchbot-mortise-adapter.scad
 CJ = cjmcu-4232-case/cjmcu4232_case.scad
+MRF = minka-rf-enclosure/minka_rf_enclosure.scad
 
 RPI_VARIANTS = all left center right
 RPI_STL = $(foreach v,$(RPI_VARIANTS),rpi-din-mount/stl/rpi_din_mount_$(v).stl)
@@ -20,12 +21,16 @@ CJ_PARTS = tray lid caps fit_test
 CJ_STL = $(foreach p,$(CJ_PARTS),cjmcu-4232-case/stl/$(p).stl) \
          $(foreach p,tray lid,cjmcu-4232-case/stl/$(p)_no_anchors.stl)
 
-STL = $(RPI_STL) switchbot-mortise-adapter/stl/switchbot-mortise-adapter.stl $(CJ_STL)
+MRF_STL = $(foreach p,tray lid fit_test,minka-rf-enclosure/stl/$(p).stl)
+
+STL = $(RPI_STL) switchbot-mortise-adapter/stl/switchbot-mortise-adapter.stl $(CJ_STL) $(MRF_STL)
 IMG = rpi-din-mount/images/rpi_din_mount_all.png \
       rpi-din-mount/images/rpi_din_mount_left.png \
       switchbot-mortise-adapter/images/switchbot-mortise-adapter.png \
       cjmcu-4232-case/images/assembled.png \
-      cjmcu-4232-case/images/top_view.png
+      cjmcu-4232-case/images/top_view.png \
+      minka-rf-enclosure/images/assembled.png \
+      minka-rf-enclosure/images/tray.png
 
 all: $(STL) $(IMG)
 
@@ -64,6 +69,18 @@ cjmcu-4232-case/images/top_view.png: $(CJ)
 cjmcu-4232-case/images/%.png: $(CJ)
 	@mkdir -p $(@D)
 	$(PNG) --camera=0,0,0,55,0,25,0 -D 'part="$*"' -o $@ $<
+
+minka-rf-enclosure/stl/%.stl: $(MRF)
+	@mkdir -p $(@D)
+	$(SCAD) -D 'part="$*"' -o $@ $<
+
+minka-rf-enclosure/images/assembled.png: $(MRF)
+	@mkdir -p $(@D)
+	$(PREVIEW) --camera=0,0,0,55,0,205,0 -D 'part="assembled"' -o $@ $<
+
+minka-rf-enclosure/images/tray.png: $(MRF)
+	@mkdir -p $(@D)
+	$(PNG) --camera=0,0,0,55,0,25,0 -D 'part="tray"' -o $@ $<
 
 clean:
 	rm -f $(STL) $(IMG)
