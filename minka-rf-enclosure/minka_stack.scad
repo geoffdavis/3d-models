@@ -71,8 +71,9 @@ sma_zc = proto_z + 1.6 + sma_above;   // jack centre above the Mini32's bottom f
 sma_y = 31.18 / 2;    // PLACEHOLDER
 // All of the thread sits outside the Mini32's footprint, on purpose: it pokes
 // through the case wall so the antenna comes off without opening the box.
-sma_thread_x = 0;    // where the thread meets the jack's flange: at the Mini32's edge (confirmed)
-sma_tip_x = -5.2;    // jack tip: 5.2 of thread (measured)
+sma_flange_x = 0;    // the jack's flange: at the Mini32's edge (confirmed)
+sma_thread_x = -1.5; // 1.5 of plain barrel, then the thread starts (measured)
+sma_tip_x = -6.7;    // jack tip: 5.2 of thread (measured)
 sma_thread_d = 6.35; // 1/4"-36
 sma_body = 6.6;      // square flange and body
 sma_body_l = 3.4;    // along x
@@ -131,9 +132,9 @@ module stack(infl = 0, sweep = 0) {
   bx([wires_x0, shield_dy, pcb_t], [wires_x1 - wires_x0, shield_w, proto_z - pcb_t], i, s);
   // protoshield, E07, jack
   bx([shield_dx, shield_dy, proto_z], [shield_l, shield_w, pcb_t], i, s);
-  bx([sma_thread_x, sma_y - e07_w / 2, sma_zc - e07_t / 2], [e07_l, e07_w, e07_t], i, s);
-  bx([sma_thread_x, sma_y - sma_body / 2, sma_zc - sma_body / 2], [sma_body_l, sma_body, sma_body], i, s);
-  cx([sma_tip_x, sma_y, sma_zc], sma_thread_d, sma_thread_x - sma_tip_x, i, s);
+  bx([sma_flange_x, sma_y - e07_w / 2, sma_zc - e07_t / 2], [e07_l, e07_w, e07_t], i, s);
+  bx([sma_flange_x, sma_y - sma_body / 2, sma_zc - sma_body / 2], [sma_body_l, sma_body, sma_body], i, s);
+  cx([sma_tip_x, sma_y, sma_zc], sma_thread_d, sma_flange_x - sma_tip_x, i, s);   // thread and plain barrel
   // OLED shield and display
   bx([shield_dx, shield_dy, oled_z], [shield_l, shield_w, pcb_t], i, s);
   bx([disp_x, disp_y, oled_top_z], [disp_l, disp_w, disp_h], i, s);
@@ -159,9 +160,9 @@ module stack_view() {
   }
   color("orange", 0.6) translate([wires_x0, shield_dy, pcb_t]) cube([wires_x1 - wires_x0, shield_w, proto_z - pcb_t]);
   color("royalblue") translate([shield_dx, shield_dy, proto_z]) cube([shield_l, shield_w, pcb_t]);
-  color("darkgreen") translate([sma_thread_x, sma_y - e07_w / 2, sma_zc - e07_t / 2]) cube([e07_l, e07_w, e07_t]);
-  color("gold") { translate([sma_thread_x, sma_y - sma_body / 2, sma_zc - sma_body / 2]) cube([sma_body_l, sma_body, sma_body]);
-    translate([sma_tip_x, sma_y, sma_zc]) rotate([0, 90, 0]) cylinder(d = sma_thread_d, h = sma_thread_x - sma_tip_x); }
+  color("darkgreen") translate([sma_flange_x, sma_y - e07_w / 2, sma_zc - e07_t / 2]) cube([e07_l, e07_w, e07_t]);
+  color("gold") { translate([sma_flange_x, sma_y - sma_body / 2, sma_zc - sma_body / 2]) cube([sma_body_l, sma_body, sma_body]);
+    translate([sma_tip_x, sma_y, sma_zc]) rotate([0, 90, 0]) cylinder(d = sma_thread_d, h = sma_flange_x - sma_tip_x); }
   color("steelblue") translate([shield_dx, shield_dy, oled_z]) cube([shield_l, shield_w, pcb_t]);
   color("black") translate([disp_x, disp_y, oled_top_z]) cube([disp_l, disp_w, disp_h]);
   color("silver") for (y = [shield_dy + pin_row_dy, shield_dy + shield_w - pin_row_dy]) for (k = [0 : hdr_n - 1])

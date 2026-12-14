@@ -111,9 +111,9 @@ echo(str("outer ", ox1 - ox0, " x ", oy1 - oy0, " x ", z_seam + lid_t, " mm"));
 echo(str("antenna elbow clears the outer wall by ", cx0 - wall - elbow_in, " mm; whip clears the channel by ",
   (cx0 - wall + whip_chan) - (elbow_in - ant_elbow / 2 + ant_whip_d / 2), " mm"));
 assert(elbow_in <= cx0 - wall - 0.5, "antenna elbow hits the left wall");
-echo(str("SMA thread: ", -sma_tip_x, " mm, ", (cx0 - wall) - sma_tip_x, " of it outside the wall; the nut covers ", ant_engage, " and stops ", sma_thread_x - nut_front, " short of the flange"));
+echo(str("SMA thread: ", sma_thread_x - sma_tip_x, " mm, ", min(sma_thread_x - sma_tip_x, (cx0 - wall) - sma_tip_x), " of it outside the wall; the nut covers ", ant_engage, " and stops ", sma_thread_x - nut_front, " short of the end of the thread"));
 assert(ant_engage >= min_engage, "the antenna's nut can't cover enough thread");
-assert(nut_front <= sma_thread_x, "the antenna's nut runs into the jack's flange");
+assert(nut_front <= sma_thread_x, "the antenna's nut runs past the jack's thread");
 assert(kh_spacing + kh_head_d < cx1 - cx0, "keyholes don't fit the back");
 
 // Outline: a 2 mm wall around the cavity with the four corner posts as
