@@ -66,7 +66,7 @@ active_w = 10.1;     // 48 px across (x)
 active_h = 13.4;     // 64 px up (y)
 
 /* [Stack: E07 and SMA jack] */
-sma_above = 2.7;     // jack centre above the protoshield's top face (photo). PLACEHOLDER
+sma_above = 3.75;    // jack centre above the protoshield's top face (calipers)
 sma_zc = proto_z + 1.6 + sma_above;   // jack centre above the Mini32's bottom face
 sma_y = 31.18 / 2;    // PLACEHOLDER
 // All of the thread sits outside the Mini32's footprint, on purpose: it pokes
