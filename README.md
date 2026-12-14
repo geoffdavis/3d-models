@@ -8,6 +8,7 @@ Each folder has the `.scad` source, ready-to-print STLs and a README.
 | [rpi-din-mount](rpi-din-mount/) | Raspberry Pi DIN rail mount for M2.5 hex standoffs, for the Voron 2.4 `pcb_din_clip` |
 | [switchbot-mortise-adapter](switchbot-mortise-adapter/) | Adapter that lets a SwitchBot Lock turn the lever of a 1930s mortise lock |
 | [cjmcu-4232-case](cjmcu-4232-case/) | Case for a CJMCU-4232 (FT4232H) USB-to-4×UART board, with Dupont wire retention |
+| [minka-rf-enclosure](minka-rf-enclosure/) | Wall-mount case for a D1 Mini32 + CC1101 + OLED shield stack (Minka Aire RF fan bridge) |
 
 ## Building
 
