@@ -75,7 +75,10 @@ sma_flange_x = 0;    // the jack's flange: at the Mini32's edge (confirmed)
 sma_thread_x = -1.5; // 1.5 of plain barrel, then the thread starts (measured)
 sma_tip_x = -6.7;    // jack tip: 5.2 of thread (measured)
 sma_thread_d = 6.35; // 1/4"-36
-sma_body = 6.6;      // square flange and body
+sma_body = 6.58;     // square body, total height (calipers)
+// The jack straddles the E07's short edge with fins; the E07's centre plane
+// sits a third of the way up the body, not on the jack's axis.
+e07_zc = sma_zc - sma_body / 2 + sma_body / 3;
 sma_body_l = 3.4;    // along x
 e07_l = 16.0;        // E07 PCB along x, from the jack body. PLACEHOLDER
 e07_w = 14.0;        // along y. PLACEHOLDER
@@ -139,7 +142,7 @@ module stack(infl = 0, sweep = 0) {
   bx([wires_x0, shield_dy, pcb_t], [wires_x1 - wires_x0, shield_w, proto_z - pcb_t], i, s);
   // protoshield, E07, jack
   bx([shield_dx, shield_dy, proto_z], [shield_l, shield_w, pcb_t], i, s);
-  bx([sma_flange_x, sma_y - e07_w / 2, sma_zc - e07_t / 2], [e07_l, e07_w, e07_t], i, s);
+  bx([sma_flange_x, sma_y - e07_w / 2, e07_zc - e07_t / 2], [e07_l, e07_w, e07_t], i, s);
   bx([sma_flange_x, sma_y - sma_body / 2, sma_zc - sma_body / 2], [sma_body_l, sma_body, sma_body], i, s);
   cx([sma_tip_x, sma_y, sma_zc], sma_thread_d, sma_flange_x - sma_tip_x, i, s);   // thread and plain barrel
   // OLED shield and display
@@ -168,7 +171,7 @@ module stack_view() {
   }
   color("orange", 0.6) translate([wires_x0, shield_dy, pcb_t]) cube([wires_x1 - wires_x0, shield_w, proto_z - pcb_t]);
   color("royalblue") translate([shield_dx, shield_dy, proto_z]) cube([shield_l, shield_w, pcb_t]);
-  color("darkgreen") translate([sma_flange_x, sma_y - e07_w / 2, sma_zc - e07_t / 2]) cube([e07_l, e07_w, e07_t]);
+  color("darkgreen") translate([sma_flange_x, sma_y - e07_w / 2, e07_zc - e07_t / 2]) cube([e07_l, e07_w, e07_t]);
   color("gold") { translate([sma_flange_x, sma_y - sma_body / 2, sma_zc - sma_body / 2]) cube([sma_body_l, sma_body, sma_body]);
     translate([sma_tip_x, sma_y, sma_zc]) rotate([0, 90, 0]) cylinder(d = sma_thread_d, h = sma_flange_x - sma_tip_x); }
   color("steelblue") translate([shield_dx, shield_dy, oled_z]) cube([shield_l, shield_w, pcb_t]);
