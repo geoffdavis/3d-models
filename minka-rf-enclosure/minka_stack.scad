@@ -69,8 +69,10 @@ active_h = 13.4;     // 64 px up (y)
 sma_above = 2.7;     // jack centre above the protoshield's top face (photo). PLACEHOLDER
 sma_zc = proto_z + 1.6 + sma_above;   // jack centre above the Mini32's bottom face
 sma_y = 31.18 / 2;    // PLACEHOLDER
-sma_tip_x = -2.8;    // jack tip; - = past the Mini32's left edge (ruler photo). PLACEHOLDER
-sma_thread_x = 4.4;  // where the thread meets the jack's flange (ruler photo). PLACEHOLDER
+// All of the thread sits outside the Mini32's footprint, on purpose: it pokes
+// through the case wall so the antenna comes off without opening the box.
+sma_thread_x = 0;    // where the thread meets the jack's flange: at the Mini32's edge (confirmed)
+sma_tip_x = -7.0;    // jack tip: thread length ~7 (ruler photo). PLACEHOLDER
 sma_thread_d = 6.35; // 1/4"-36
 sma_body = 6.6;      // square flange and body
 sma_body_l = 3.4;    // along x
@@ -85,7 +87,7 @@ e07_t = 1.0;
 ant_far = 18.5;      // elbow's far edge from the Mini32's antenna-end edge (measured)
 ant_elbow = 8.0;     // elbow block, cube. PLACEHOLDER
 ant_body_d = 9.5;    // widest part of the straight section (hex corners). PLACEHOLDER
-ant_engage = 4.5;    // thread the nut covers, from the jack tip. PLACEHOLDER
+ant_engage = 4.0;    // thread the nut covers, from the jack tip, screwed on. PLACEHOLDER
 ant_whip_d = 10.0;   // rubber sleeve at the elbow (end photo ~10-11). PLACEHOLDER
 ant_whip_l = 60;     // only the first bit matters for fit
 

@@ -34,7 +34,8 @@ include <minka_stack.scad>   // the boards, jack and antenna: every stack dimens
 
 /* [Fit] */
 under_clear = 5.0;   // floor to the Mini32's bottom face (pin tails are tails_below)
-clr = 1.0;           // Mini32 to inside walls, each side
+clr = 1.0;           // Mini32 to inside walls, each side but the left
+clr_left = 0.5;      // Mini32's antenna end to the left wall: keeps more SMA thread outside
 
 /* [OLED window] */
 win_margin = 0.6;    // around the display's active area
@@ -50,8 +51,8 @@ usb_open_h = 9.0;    // ...and z
 // down a narrow slot in the left wall (closed by a tongue on the lid) to a
 // round hole that the right-angle antenna's hex nut passes through. The
 // right-angle elbow sits outside, turned so the whip points up the wall.
-sma_slot_clr = 0.6;  // slot = sma_thread_d + this
-ant_hole_clr = 1.2;  // round hole = ant_body_d + this
+sma_slot_clr = 1.0;  // slot = sma_thread_d + this
+min_thread_out = 4.0;  // SMA thread that must stick out past the wall for the antenna's nut
 
 /* [Case] */
 wall = 2.0;
@@ -87,7 +88,7 @@ $fn = 64;
 eps = 0.01;
 
 // ---- derived ----
-cx0 = -clr;
+cx0 = -clr_left;
 cx1 = base_l + clr;
 cy0 = -clr;
 cy1 = base_w + clr;
@@ -102,13 +103,17 @@ elbow_in = ant_hinge_in;                       // hinge block's inner face, boar
 sma_slot_w = sma_thread_d + sma_slot_clr;
 oled_x = active_cx;                            // window centre, board frame
 oled_y = active_cy;
-sma_hole_d = ant_body_d + ant_hole_clr;
+sma_hole_d = sma_slot_w;                       // the slot's round bottom
+thread_out = (cx0 - wall) - sma_tip_x;         // SMA thread outside the wall
+nut_front = sma_tip_x + ant_engage;            // screwed-on nut's inner face
 
 echo(str("outer ", ox1 - ox0, " x ", oy1 - oy0, " x ", z_seam + lid_t, " mm"));
 echo(str("antenna elbow clears the outer wall by ", cx0 - wall - elbow_in, " mm; whip clears the channel by ",
   (cx0 - wall + whip_chan) - (elbow_in - ant_elbow / 2 + ant_whip_d / 2), " mm"));
 assert(elbow_in <= cx0 - wall - 0.5, "antenna elbow hits the left wall");
-assert(sma_tip_x > cx0 - wall - 1, "SMA jack reaches past the wall's outside");
+echo(str("SMA thread outside the wall: ", thread_out, " mm; antenna nut clears the wall by ", (cx0 - wall) - nut_front, " mm"));
+assert(thread_out >= min_thread_out, "not enough SMA thread outside the wall for the antenna");
+assert(nut_front <= cx0 - wall - 0.2, "antenna nut hits the outside of the left wall");
 assert(kh_spacing + kh_head_d < cx1 - cx0, "keyholes don't fit the back");
 
 // Outline: a 2 mm wall around the cavity with the four corner posts as
