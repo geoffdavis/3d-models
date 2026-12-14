@@ -35,7 +35,7 @@ esp_y = (31.18 - 18.0) / 2;
 // micro-USB on top at the right end
 usb_l = 5.5;         // along x
 usb_w = 7.5;         // along y
-usb_h = 2.6;
+usb_h = 2.4;         // top 4.00 above the Mini32's bottom face (calipers)
 usb_over = 0.6;      // past the Mini32's right edge. PLACEHOLDER
 usb_y = 31.18 / 2;    // centred across the full width, keying notch included (confirmed)
 
