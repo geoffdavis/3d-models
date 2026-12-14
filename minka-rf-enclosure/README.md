@@ -72,9 +72,12 @@ together:
 
 ## How this was made
 
-Designed with AI help (Claude) in OpenSCAD. One fit test printed (2026-12-14):
-it came out 0.8 mm looser than modelled in X and Y, so a locating rim around
-the Mini32's PCB now takes up that play (`rim_gap`, `print_grow`).
+Designed with AI help (Claude) in OpenSCAD. Printed and test-fitted
+(2026-12-14). The first print came out 0.8 mm looser than modelled in X and Y,
+so a locating rim around the Mini32's PCB takes up that play (`rim_gap`,
+`print_grow`). With the lid on, the stack also rattled about 1 mm in Z, so the
+lid's hold-down posts reach `press_extra` past the modelled shield. The second
+print fits.
 
 ## Customizing
 
