@@ -45,10 +45,9 @@ shield_w = 25.6;     // y
 shield_dx = 6.0;     // shields' left edge from the Mini32's left edge (calipers)
 shield_dy = (31.18 - 25.6) / 2;  // centred across (end photo)
 stack_total = 30.8;  // pin tails under the Mini32 to pin tips on top (calipers)
-// The OLED shield's height follows from stack_total; the protoshield and the
-// SMA keep their proportions from the ruler photos (14.2 and 18.5 of 27.7).
+// The OLED shield's height follows from stack_total.
 oled_z = stack_total - 1.6 - 1.6 - 1.0;   // - tails_below - pcb_t - pins_above
-proto_z = oled_z * 14.2 / 27.7;           // protoshield bottom face. PLACEHOLDER
+proto_z = 1.6 + 12.0;  // protoshield bottom face: ~12 above the Mini32's top, +-connector slop (measured)
 hdr_h = 8.5;         // female header body height
 pin_row_dy = 1.37;   // header row centre from the shield's long edges (D1 mini: rows 22.86 apart)
 hdr_x0 = 0.5;        // header body's left end from the shield's left edge. PLACEHOLDER
@@ -67,7 +66,8 @@ active_w = 10.1;     // 48 px across (x)
 active_h = 13.4;     // 64 px up (y)
 
 /* [Stack: E07 and SMA jack] */
-sma_zc = oled_z * 18.5 / 27.7;   // jack centre above the Mini32's bottom face (photo ratio). PLACEHOLDER
+sma_above = 2.7;     // jack centre above the protoshield's top face (photo). PLACEHOLDER
+sma_zc = proto_z + 1.6 + sma_above;   // jack centre above the Mini32's bottom face
 sma_y = 31.18 / 2;    // PLACEHOLDER
 sma_tip_x = -2.8;    // jack tip; - = past the Mini32's left edge (ruler photo). PLACEHOLDER
 sma_thread_x = 4.4;  // where the thread meets the jack's flange (ruler photo). PLACEHOLDER
@@ -79,13 +79,13 @@ e07_w = 14.0;        // along y. PLACEHOLDER
 e07_t = 1.0;
 
 /* [Stack: antenna] */
-// Fixed right-angle plug. Screwed on, the plug body butts against the jack's
-// tip and its nut wraps back over the thread; the elbow sits outboard of the
-// tip, turned so the whip points up the wall.
-ant_body_d = 9.5;    // hex nut across the corners. PLACEHOLDER
-ant_back = 3.0;      // jack tip to the elbow's inner face, screwed on. PLACEHOLDER
-ant_nut_l = 8.0;     // nut length, from the elbow's inner face. PLACEHOLDER
+// Fixed right-angle plug. Screwed on, its straight section (knurled sleeve
+// and hex nut) runs from the elbow to where the nut covers the jack's thread;
+// the elbow is turned so the whip points up the wall.
+ant_far = 18.5;      // elbow's far edge from the Mini32's antenna-end edge (measured)
 ant_elbow = 8.0;     // elbow block, cube. PLACEHOLDER
+ant_body_d = 9.5;    // widest part of the straight section (hex corners). PLACEHOLDER
+ant_engage = 4.5;    // thread the nut covers, from the jack tip. PLACEHOLDER
 ant_whip_d = 10.0;   // rubber sleeve at the elbow (end photo ~10-11). PLACEHOLDER
 ant_whip_l = 60;     // only the first bit matters for fit
 
@@ -103,8 +103,10 @@ disp_x = shield_dx + disp_dx;
 disp_y = shield_dy + (shield_w - disp_w) / 2;
 active_cx = disp_x + disp_l / 2;   // active area centre, assumed centred on the module
 active_cy = disp_y + disp_w / 2;
-ant_hinge_in = sma_tip_x - ant_back;       // elbow block's inner face
-assert(ant_hinge_in + ant_nut_l <= sma_thread_x, "antenna nut runs past the jack's thread");
+ant_hinge_in = -ant_far + ant_elbow;       // elbow block's inner face
+ant_nut_l = sma_tip_x + ant_engage - ant_hinge_in;   // straight section, elbow to nut front
+assert(sma_tip_x + ant_engage <= sma_thread_x, "antenna nut runs past the jack's thread");
+assert(ant_hinge_in < sma_tip_x, "elbow overlaps the jack");
 
 // a box grown by i on every side and swept up by s
 module bx(p, d, i, s) hull() for (z = [0, s]) translate([p[0] - i, p[1] - i, p[2] - i + z]) cube([d[0] + 2 * i, d[1] + 2 * i, d[2] + 2 * i]);
