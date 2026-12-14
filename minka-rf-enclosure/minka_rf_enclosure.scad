@@ -16,11 +16,13 @@
 // Board coordinates are measured from the D1 Mini32's bottom-left corner
 // (seen from the OLED side, USB on the right) and its bottom face.
 //
-// Assembly: drop the stack in from the front (the SMA jack ends over the
-// board and the USB socket sits at its edge, so both side holes are plain
-// holes), screw the antenna on through the left hole, then screw the lid
-// down: 4 M3 screws into heat-set inserts in corner posts outside the board
-// area. Keyholes in the back hang it on two screws (big end down, slide down).
+// Assembly: drop the stack in from the front (the SMA jack's thread slides
+// down a slot in the left wall to a round hole; the antenna screws on from
+// outside), then press the lid on: four tabs on its skirt click into a groove
+// inside the top and bottom walls (closure = "snap"; a notch at the bottom
+// seam lets a fingernail or small screwdriver open it). closure = "screw"
+// instead uses 4 M3 screws into heat-set inserts in corner posts. Keyholes in
+// the back hang it on two screws (big end down, slide down).
 //
 // The boards, jack and antenna are modelled in minka_stack.scad; this file
 // sizes the case from them. tools/check.sh runs the fit checks.
@@ -29,6 +31,7 @@
 
 /* [Part] */
 part = "assembled"; // [assembled, stack, tray, lid, fit_test]
+closure = "snap";   // [snap, screw]
 
 include <minka_stack.scad>   // the boards, jack and antenna: every stack dimension lives there
 
@@ -69,7 +72,19 @@ lip_h = 2.0;         // locating lip under the lid, inside the walls
 lip_t = 1.2;
 fit = 0.2;           // lip to wall
 
-/* [Lid screws] */
+/* [Snap fit] */
+skirt_h = 5.0;       // lid skirt depth inside the walls
+skirt_t = 1.2;
+tab_w = 9.0;         // latch tabs, two on each of the top and bottom walls
+tab_slit = 0.8;      // slits that free each tab from the skirt
+bump = 0.5;          // how far each tab's bump reaches into the groove
+bump_h = 1.2;        // bump height (z); its lower face is a 45 degree lead-in
+bump_up = 0.8;       // bump's bottom above the skirt's free edge
+groove_clr = 0.1;    // groove = bump + this, all round
+pry_w = 5.0;         // notch at the bottom seam for opening it
+pry_h = 1.0;
+
+/* [Lid screws (closure = "screw")] */
 insert_d = 4.0;      // heat-set insert hole (Voron M3x5x4 style); measure yours
 insert_l = 4.0;
 insert_depth = 4.0 + 1.2;
@@ -97,9 +112,12 @@ z_board = floor_t + under_clear;               // Mini32 bottom face, case frame
 z_seam = z_board + stack_top + top_clear;      // tray top = lid underside
 boss_d = insert_d + 2 * insert_wall;
 post_off = insert_d / 2 + 0.8;                 // post centre past each cavity wall
-posts = [for (y = [cy0 - post_off, cy1 + post_off]) each [[cx0 + left_post_x, y], [cx1 + post_off, y]]];
-ox0 = cx0 - wall; ox1 = cx1 + post_off + boss_d / 2;
-oy0 = cy0 - post_off - boss_d / 2; oy1 = cy1 + post_off + boss_d / 2;
+screw = closure == "screw";
+posts = screw ? [for (y = [cy0 - post_off, cy1 + post_off]) each [[cx0 + left_post_x, y], [cx1 + post_off, y]]] : [];
+ox0 = cx0 - wall; ox1 = screw ? cx1 + post_off + boss_d / 2 : cx1 + wall;
+oy0 = screw ? cy0 - post_off - boss_d / 2 : cy0 - wall; oy1 = screw ? cy1 + post_off + boss_d / 2 : cy1 + wall;
+tab_xs = [cx0 + (cx1 - cx0) / 4, cx0 + 3 * (cx1 - cx0) / 4];
+bump_z = z_seam - skirt_h + bump_up;           // bottom of the tabs' bumps
 elbow_in = ant_hinge_in;                       // hinge block's inner face, board frame
 sma_slot_w = sma_thread_d + sma_slot_clr;
 oled_x = active_cx;                            // window centre, board frame
@@ -107,7 +125,8 @@ oled_y = active_cy;
 sma_hole_d = ant_body_d + ant_hole_clr;        // the nut reaches into the wall through this
 nut_front = sma_tip_x + ant_engage;            // screwed-on nut's inner face
 
-echo(str("outer ", ox1 - ox0, " x ", oy1 - oy0, " x ", z_seam + lid_t, " mm"));
+echo(str(closure, " lid; outer ", ox1 - ox0, " x ", oy1 - oy0, " x ", z_seam + lid_t, " mm"));
+assert(bump + groove_clr < wall - 0.6, "groove leaves too little wall");
 echo(str("antenna elbow clears the outer wall by ", cx0 - wall - elbow_in, " mm; whip clears the channel by ",
   (cx0 - wall + whip_chan) - (elbow_in - ant_elbow / 2 + ant_whip_d / 2), " mm"));
 assert(elbow_in <= cx0 - wall - 0.5, "antenna elbow hits the left wall");
@@ -116,14 +135,16 @@ assert(ant_engage >= min_engage, "the antenna's nut can't cover enough thread");
 assert(nut_front <= sma_thread_x, "the antenna's nut runs past the jack's thread");
 assert(kh_spacing + kh_head_d < cx1 - cx0, "keyholes don't fit the back");
 
-// Outline: a 2 mm wall around the cavity with the four corner posts as
-// lobes, the inside corners between them filleted.
+// Outline: the wall around the cavity, rounded outside corners; with screws,
+// the four posts as lobes and the inside corners between them filleted.
 fillet = 2;
+corner_r = 1.5;
 module outline2d()
-  offset(r = -fillet) offset(r = 2 * fillet) offset(r = -fillet) union() {
+  if (screw) offset(r = -fillet) offset(r = 2 * fillet) offset(r = -fillet) union() {
     translate([cx0 - wall, cy0 - wall]) square([cx1 - cx0 + 2 * wall, cy1 - cy0 + 2 * wall]);
     for (p = posts) translate(p) circle(d = boss_d);
   }
+  else translate([ox0 + corner_r, oy0 + corner_r]) offset(r = corner_r) square([ox1 - ox0 - 2 * corner_r, oy1 - oy0 - 2 * corner_r]);
 
 module usb_hole()
   translate([cx1 - 1, usb_y - usb_open_w / 2, z_board + usb_zc - usb_open_h / 2])
@@ -174,6 +195,13 @@ module tray() {
     }
     yc = (cy0 + cy1) / 2 - kh_slot / 2;
     for (s = [-1, 1]) translate([(cx0 + cx1) / 2 + s * kh_spacing / 2, yc, 0]) keyhole();
+    if (!screw) {
+      // groove inside the top and bottom walls for the lid's tab bumps
+      for (y = [cy0 - bump - groove_clr, cy1 - eps])
+        translate([cx0, y, bump_z - groove_clr]) cube([cx1 - cx0, bump + groove_clr + eps, bump_h + 2 * groove_clr]);
+      // pry notch at the bottom seam
+      translate([(cx0 + cx1) / 2 - pry_w / 2, oy0 - 1, z_seam - pry_h]) cube([pry_w, wall + 2, pry_h + 1]);
+    }
   }
 }
 
@@ -182,10 +210,23 @@ module lid(press = true) {
   difference() {
     union() {
       translate([0, 0, zl]) linear_extrude(lid_t) outline2d();
-      // locating lip just inside the walls
+      // skirt just inside the walls: a short locating lip with screws, or
+      // with snap the deeper skirt carrying the latch tabs
+      sh = screw ? lip_h : skirt_h;
+      st = screw ? lip_t : skirt_t;
       difference() {
-        translate([cx0 + fit, cy0 + fit, zl - lip_h]) cube([cx1 - cx0 - 2 * fit, cy1 - cy0 - 2 * fit, lip_h + eps]);
-        translate([cx0 + fit + lip_t, cy0 + fit + lip_t, zl - lip_h - 1]) cube([cx1 - cx0 - 2 * (fit + lip_t), cy1 - cy0 - 2 * (fit + lip_t), lip_h + 2]);
+        translate([cx0 + fit, cy0 + fit, zl - sh]) cube([cx1 - cx0 - 2 * fit, cy1 - cy0 - 2 * fit, sh + eps]);
+        translate([cx0 + fit + st, cy0 + fit + st, zl - sh - 1]) cube([cx1 - cx0 - 2 * (fit + st), cy1 - cy0 - 2 * (fit + st), sh + 2]);
+        // slits either side of each tab, the skirt's full depth, so the tabs hang from the lid
+        if (!screw) for (x = tab_xs) for (sgn = [-1, 1]) for (y = [cy0 - 1, cy1 - fit - st - 1])
+          translate([x + sgn * (tab_w + tab_slit) / 2 - tab_slit / 2, y, zl - sh - 1]) cube([tab_slit, fit + st + 2, sh + 1]);
+      }
+      // the tabs' bumps: 45 degree lead-in below, flat catch on top
+      if (!screw) for (x = tab_xs) for (side = [0, 1]) {
+        yf = side == 0 ? cy0 + fit : cy1 - fit;           // tab's outer face
+        out = side == 0 ? -1 : 1;
+        translate([x - tab_w / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(tab_w)
+          polygon([[yf, bump_z], [yf + out * bump, bump_z + bump], [yf + out * bump, bump_z + bump_h], [yf, bump_z + bump_h]]);
       }
       // tongue that closes the SMA slot
       difference() {   // its bottom follows the round hole

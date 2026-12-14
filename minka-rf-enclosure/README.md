@@ -24,11 +24,14 @@ It mounts with the boards parallel to the wall:
   tongue on the lid closes the slot;
 - two **keyholes** in the back hang it on screws: big end down, slide it down.
 
-Drop the stack in from the front (the jack's thread down the slot),
-then screw the lid down with four M3 screws into heat-set inserts in the
-corner posts, which sit outside the board area. The bottom board rests on four
-corner pads; two posts on the lid hold the OLED shield down to the right of
-the display, between the pin rows. The SMA jack in its slot holds the left end.
+Drop the stack in from the front (the jack's thread down the slot), screw the
+antenna on from outside, then press the lid on: four tabs on its skirt click
+into a groove inside the top and bottom walls, with nothing showing outside.
+A notch at the bottom seam takes a fingernail or small screwdriver to open it.
+The bottom board rests on four corner pads; two posts on the lid hold the OLED
+shield down to the right of the display, between the pin rows, and the SMA
+jack in its slot holds the left end. (`closure = "screw"` builds the earlier
+version instead: four M3 screws into heat-set inserts in corner posts.)
 
 ![Tray](images/tray.png)
 
@@ -60,11 +63,10 @@ together:
 
 ## Hardware
 
-- 4× M3 heat-set inserts (Voron M3×5×4 style; measure yours and set
-  `insert_d` / `insert_l`)
-- 4× M3×6 socket-head screws for the lid
 - 2 screws for the keyholes, #6 or M3.5 pan head (set `kh_head_d` /
   `kh_shank_w` for others), 26 mm apart (`kh_spacing`)
+- with `closure = "screw"` only: 4× M3 heat-set inserts (Voron M3×5×4 style)
+  and 4× M3×6 socket-head screws
 
 ## How this was made
 
