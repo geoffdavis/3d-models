@@ -37,20 +37,24 @@ under_clear = 3.0;   // below the D1 Mini32: solder tails, parts. PLACEHOLDER
 /* [Shields] */
 shield_l = 34.2;     // D1 mini shield footprint, x. PLACEHOLDER
 shield_w = 25.6;     // y. PLACEHOLDER
-// Shield offset from the D1 Mini32's corner. PLACEHOLDER: centred.
-shield_dx = (39.0 - 34.2) / 2;
+// Shield offset from the D1 Mini32's corner. The shields sit flush with the
+// Mini32's USB (right) end (photo); centred across. PLACEHOLDER
+shield_dx = 39.0 - 34.2;
 shield_dy = (31.4 - 25.6) / 2;
-proto_z = 11.0;      // protoshield bottom face above the Mini32's bottom face. PLACEHOLDER
-oled_z = 22.0;       // OLED shield bottom face. PLACEHOLDER
+// Heights above the Mini32's bottom face, estimated from a side photo.
+proto_z = 16.0;      // protoshield bottom face. PLACEHOLDER
+oled_z = 27.0;       // OLED shield bottom face. PLACEHOLDER
 oled_top = 3.6;      // OLED shield bottom face to the top of the glass. PLACEHOLDER
-left_overhang = 0;   // anything past the Mini32's left edge besides the SMA (E07 module), mm
+pins_above = 5.0;    // stacking-header pins above the OLED shield's top face. PLACEHOLDER
+left_overhang = 0;   // anything past the Mini32's left edge (wires, E07 module), mm
 
 /* [OLED window] */
 // 0.66" 64x48 panel, viewed rotated: 48 px across (x), 64 px up (y).
 oled_win_w = 11.2;   // x. PLACEHOLDER (active area ~10.1 + margin)
 oled_win_h = 14.4;   // y. PLACEHOLDER (active area ~13.4 + margin)
-// Window centre relative to the shield's centre. PLACEHOLDER
-oled_cx = 0;
+// Window centre relative to the shield's centre; the panel sits left of
+// centre, "OLED Shield" printed to its right (photo). PLACEHOLDER
+oled_cx = -3;
 oled_cy = 0;
 
 /* [USB (right wall)] */
@@ -59,12 +63,16 @@ usb_zc = 3.0;        // plug centre above the Mini32's bottom face. PLACEHOLDER
 usb_open_w = 12.0;   // opening for the cable's overmould, y
 usb_open_h = 8.0;    // ...and z
 
-/* [SMA (left wall)] */
+/* [SMA and antenna (left wall)] */
+// The jack ends over the board; the antenna's straight plug section (hex and
+// knurled sleeve) passes through the left wall and its elbow sits outside.
 sma_y = 31.4 / 2;    // jack centre along the left edge. PLACEHOLDER
-sma_zc = 12.5;       // jack centre above the Mini32's bottom face ("halfway up"). PLACEHOLDER
-sma_protrude = 10.0; // jack tip past the Mini32's left edge. PLACEHOLDER
-sma_slot_w = 6.9;    // 1/4"-36 thread (6.35) + clearance
-sma_min_thread = 5;  // thread that must stick out past the wall for the antenna
+sma_zc = 23.0;       // jack centre above the Mini32's bottom face (photo estimate). PLACEHOLDER
+sma_tip_x = 7.5;     // jack tip, from the Mini32's left edge (+ = over the board). PLACEHOLDER
+ant_body_d = 9.5;    // widest part of the plug's straight section (hex corners / sleeve). PLACEHOLDER
+ant_bend = 17.0;     // jack tip to the elbow's axis. PLACEHOLDER
+ant_elbow = 10.0;    // elbow block size along x. PLACEHOLDER
+sma_slot_w = 9.5 + 1.0;  // ant_body_d + clearance
 
 /* [Case] */
 wall = 2.0;
@@ -103,16 +111,17 @@ cy0 = -clr;
 cy1 = base_w + clr;
 z_board = floor_t + under_clear;               // Mini32 bottom face, case frame
 z_glass = z_board + oled_z + oled_top;
-z_seam = z_glass + top_clear;                   // tray wall top = lid underside
+z_pins = z_board + oled_z + pcb_t + pins_above;
+z_seam = max(z_glass, z_pins) + top_clear;      // tray wall top = lid underside
 ox0 = cx0 - wall; ox1 = cx1 + wall; oy0 = cy0 - wall; oy1 = cy1 + wall;
 outer_l = ox1 - ox0; outer_w = oy1 - oy0;
-sma_thread_out = sma_protrude - clr - wall;
+elbow_in = sma_tip_x - ant_bend + ant_elbow / 2;   // elbow's inner face, board frame
 oled_x = shield_dx + shield_l / 2 + oled_cx;    // window centre, board frame
 oled_y = shield_dy + shield_w / 2 + oled_cy;
 
 echo(str("outer ", outer_l, " x ", outer_w, " x ", z_seam + lid_t, " mm"));
-echo(str("SMA thread past the wall: ", sma_thread_out, " mm"));
-assert(sma_thread_out >= sma_min_thread, "SMA jack too short for this wall: the antenna can't thread on");
+echo(str("antenna elbow clears the outer wall by ", ox0 - elbow_in, " mm"));
+assert(elbow_in <= ox0 - 0.5, "antenna elbow hits the left wall: move the wall or use a longer plug");
 assert(kh_spacing + kh_head_d < cx1 - cx0, "keyholes don't fit the back");
 
 module rbox(x0, y0, x1, y1, h, r = corner_r)
@@ -209,7 +218,12 @@ module stack() {
   color("royalblue", 0.5) translate([shield_dx, shield_dy, z_board + proto_z]) cube([shield_l, shield_w, pcb_t]);
   color("dimgray", 0.5) translate([shield_dx, shield_dy, z_board + oled_z]) cube([shield_l, shield_w, pcb_t]);
   color("black", 0.6) translate([oled_x - oled_win_w / 2, oled_y - oled_win_h / 2, z_board + oled_z + pcb_t]) cube([oled_win_w, oled_win_h, oled_top - pcb_t]);
-  color("gold", 0.7) translate([-sma_protrude, sma_y, z_board + sma_zc]) rotate([0, 90, 0]) cylinder(d = 6.35, h = sma_protrude);
+  color("gold", 0.7) translate([sma_tip_x - ant_bend, sma_y, z_board + sma_zc]) rotate([0, 90, 0]) cylinder(d = ant_body_d, h = ant_bend);
+  color("gold", 0.7) translate([sma_tip_x - ant_bend - ant_elbow / 2, sma_y - ant_elbow / 2, z_board + sma_zc - ant_elbow / 2]) cube(ant_elbow);
+  color("black", 0.7) translate([sma_tip_x - ant_bend, sma_y + ant_elbow / 2, z_board + sma_zc]) rotate([-90, 0, 0]) cylinder(d = 9, h = 40);
+  // stacking-header pins above the OLED shield, along its long edges
+  for (y = [shield_dy + 1.3, shield_dy + shield_w - 1.3]) color("silver", 0.6)
+    translate([shield_dx + 3, y - 0.3, z_board + oled_z + pcb_t]) cube([shield_l - 6, 0.6, pins_above]);
   color("silver", 0.7) translate([base_l - 5, usb_y - 4, z_board + usb_zc - 1.5]) cube([5.5, 8, 3]);
 }
 
