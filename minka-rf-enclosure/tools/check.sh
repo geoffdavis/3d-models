@@ -21,6 +21,12 @@ for i in 0 0.3; do
     printf '  fit %-13s margin %-3s: %s mm3\n' "$c" "$i" "$v"
   done
 done
+# The SMA jack and antenna 1 mm high and 1 mm low (sma_z_slop).
+for c in tray lid; do for dz in -1 1; do
+  rm -f "$t/fit.stl"; openscad --backend=manifold "$@" -D "dz=$dz" -D "target=\"$c\"" --export-format=asciistl -o "$t/fit.stl" slop.scad 2>/dev/null
+  if grep -q vertex "$t/fit.stl" 2>/dev/null; then v=$(python3 -I volume.py "$t/fit.stl"); else v=0; fi
+  printf '  fit jack %+d mm vs %-4s: %s mm3\n' "$dz" "$c" "$v"
+done; done
 # The lid's hold-down posts must reach the OLED shield: with the stack 0.3 mm
 # higher they should overlap it (not 0).
 openscad --backend=manifold "$@" -D 'check="press"' --export-format=asciistl -o "$t/fit.stl" fit.scad 2>/dev/null

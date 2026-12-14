@@ -57,6 +57,7 @@ usb_open_h = 9.0;    // ...and z
 sma_slot_clr = 1.0;  // slot = sma_thread_d + this
 ant_hole_clr = 1.0;  // round hole for the nut's smooth barrel = ant_barrel_d + this
 min_engage = 3.5;    // SMA thread the antenna's nut must be able to cover
+sma_z_slop = 1.0;    // +- on the jack's height: the E07's solder joints vary between units
 
 /* [Case] */
 wall = 1.5;
@@ -155,13 +156,13 @@ module usb_hole()
 module sma_hole()
   translate([cx0 - wall - 1, sma_y, z_board + sma_zc]) rotate([0, 90, 0])
     linear_extrude(wall + 2) {
-      circle(d = sma_hole_d);
+      hull() for (dz = [-sma_z_slop, sma_z_slop]) translate([-dz, 0]) circle(d = sma_hole_d);   // 2D -x = case +z
       // slot up to the seam for the jack's threads (2D -x = case +z)
       translate([-(z_seam - z_board - sma_zc) - 1, -sma_slot_w / 2]) square([z_seam - z_board - sma_zc + 1, sma_slot_w]);
     }
 
 // Lid tongue that fills the slot down to where it meets the round hole.
-sma_tongue_z = z_board + sma_zc + sqrt(pow(sma_hole_d / 2, 2) - pow(sma_slot_w / 2, 2));
+sma_tongue_z = z_board + sma_zc + sma_z_slop + sqrt(pow(sma_hole_d / 2, 2) - pow(sma_slot_w / 2, 2));
 
 module keyhole() {
   translate([0, 0, -1]) {
@@ -232,7 +233,8 @@ module lid(press = true) {
       difference() {   // its bottom follows the round hole
         translate([cx0 - wall, sma_y - sma_slot_w / 2 + fit, z_board + sma_zc])
           cube([wall, sma_slot_w - 2 * fit, zl - z_board - sma_zc + eps]);
-        translate([cx0 - wall - 1, sma_y, z_board + sma_zc]) rotate([0, 90, 0]) cylinder(d = sma_hole_d + 2 * fit, h = wall + 2);
+        hull() for (dz = [-sma_z_slop, sma_z_slop])
+          translate([cx0 - wall - 1, sma_y, z_board + sma_zc + dz]) rotate([0, 90, 0]) cylinder(d = sma_hole_d + 2 * fit, h = wall + 2);
       }
       // posts that hold the stack down on the OLED shield, right of the display
       if (press) for (y = [shield_dy + press_in, shield_dy + shield_w - press_in])
