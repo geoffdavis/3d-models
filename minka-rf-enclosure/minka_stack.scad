@@ -27,7 +27,7 @@
 base_l = 39.18;      // x (calipers; published 39)
 base_w = 31.18;      // y (calipers; published 31)
 pcb_t = 1.6;
-tails_below = 1.6;   // header pin tails under the Mini32 (photo; part of stack_total). PLACEHOLDER
+tails_below = 1.6;   // header pin tails under the Mini32 (calipers; part of stack_total)
 // ESP32-WROOM-32 on top, PCB antenna at the left end
 esp_l = 25.5; esp_w = 18.0; esp_h = 3.1;
 esp_x = 0;           // PLACEHOLDER: flush with the left end
