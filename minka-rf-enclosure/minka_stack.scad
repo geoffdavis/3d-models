@@ -73,8 +73,9 @@ sma_zc = proto_z + 1.6 + sma_bottom_above + 6.58 / 2;   // jack centre above the
 sma_y = 31.18 / 2;    // PLACEHOLDER
 // All of the thread sits outside the Mini32's footprint, on purpose: it pokes
 // through the case wall so the antenna comes off without opening the box.
-sma_flange_x = 0;    // the jack's flange: at the Mini32's edge (confirmed)
-sma_thread_x = -1.5; // 1.5 of plain barrel, then the thread starts (measured)
+sma_thread_x = -1.5; // thread starts 1.5 out from the Mini32's edge (measured)
+sma_barrel = 2.6;    // plain barrel between the square flange and the thread (calipers)
+sma_flange_x = sma_thread_x + sma_barrel;   // flange's outer face: 1.1 inside the Mini32's edge
 sma_tip_x = -6.7;    // jack tip: 5.2 of thread (measured)
 sma_thread_d = 6.35; // 1/4"-36
 sma_body = 6.58;     // square body, total height (calipers)
