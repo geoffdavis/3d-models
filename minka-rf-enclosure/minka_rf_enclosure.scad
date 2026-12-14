@@ -62,7 +62,8 @@ sma_z_slop = 1.0;    // +- on the jack's height: the E07's solder joints vary be
 /* [Case] */
 wall = 1.5;
 floor_t = 4.0;       // back, holds the keyholes
-lid_t = 3.0;
+lid_t = 2.0;
+win_chamfer = 45;    // window flares out at this angle from straight through, for off-axis reading
 top_clear = 0.6;     // highest part (pins or glass) to lid underside
 pad = 3.0;           // corner pads under the Mini32, square
 press_d = 2.4;       // lid posts that press the OLED shield down, right of the display
@@ -240,7 +241,13 @@ module lid(press = true) {
       if (press) for (y = [shield_dy + press_in, shield_dy + shield_w - press_in])
         translate([(disp_x + disp_l + shield_dx + shield_l) / 2, y, z_board + oled_top_z]) cylinder(d = press_d, h = zl - (z_board + oled_top_z) + eps);
     }
-    translate([oled_x - oled_win_w / 2, oled_y - oled_win_h / 2, zl - 1]) cube([oled_win_w, oled_win_h, lid_t + 2]);
+    // OLED window: the active area plus margin at the underside, flaring out
+    // to the face so the text can be read off-axis
+    flare = lid_t * tan(win_chamfer);
+    hull() {
+      translate([oled_x - oled_win_w / 2, oled_y - oled_win_h / 2, zl - 1]) cube([oled_win_w, oled_win_h, 1 + eps]);
+      translate([oled_x - oled_win_w / 2 - flare, oled_y - oled_win_h / 2 - flare, zl + lid_t]) cube([oled_win_w + 2 * flare, oled_win_h + 2 * flare, 1]);
+    }
     for (p = posts) translate([p[0], p[1], zl - 1]) {
       cylinder(d = m3_clear, h = lid_t + 2);
       translate([0, 0, 1 + head_left]) cylinder(d = m3_head, h = lid_t);
