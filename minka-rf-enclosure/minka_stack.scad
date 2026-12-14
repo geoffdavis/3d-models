@@ -27,7 +27,7 @@
 base_l = 39.18;      // x (calipers; published 39)
 base_w = 31.18;      // y (calipers; published 31)
 pcb_t = 1.6;
-tails_below = 1.6;   // header pin tails under the Mini32 (photo). PLACEHOLDER
+tails_below = 1.6;   // header pin tails under the Mini32 (photo; part of stack_total). PLACEHOLDER
 // ESP32-WROOM-32 on top, PCB antenna at the left end
 esp_l = 25.5; esp_w = 18.0; esp_h = 3.1;
 esp_x = 0;           // PLACEHOLDER: flush with the left end
@@ -42,15 +42,18 @@ usb_y = 31.18 / 2;    // PLACEHOLDER
 /* [Stack: shields] */
 shield_l = 28.7;     // x (vendor ~28; ruler photo 28.7). PLACEHOLDER
 shield_w = 25.6;     // y
-shield_dx = 7.0;     // shields' left edge from the Mini32's left edge (side photos 6.9-7.1). PLACEHOLDER
+shield_dx = 6.0;     // shields' left edge from the Mini32's left edge (calipers)
 shield_dy = (31.18 - 25.6) / 2;  // centred across (end photo)
-proto_z = 14.2;      // protoshield bottom face (ruler photo). PLACEHOLDER
-oled_z = 27.7;       // OLED shield bottom face (ruler photo). PLACEHOLDER
+stack_total = 30.8;  // pin tails under the Mini32 to pin tips on top (calipers)
+// The OLED shield's height follows from stack_total; the protoshield and the
+// SMA keep their proportions from the ruler photos (14.2 and 18.5 of 27.7).
+oled_z = stack_total - 1.6 - 1.6 - 1.0;   // - tails_below - pcb_t - pins_above
+proto_z = oled_z * 14.2 / 27.7;           // protoshield bottom face. PLACEHOLDER
 hdr_h = 8.5;         // female header body height
 pin_row_dy = 1.37;   // header row centre from the shield's long edges (D1 mini: rows 22.86 apart)
 hdr_x0 = 0.5;        // header body's left end from the shield's left edge. PLACEHOLDER
 hdr_n = 8;
-pins_above = 1.5;    // pins above the OLED shield's top face (ruler photo ~1). PLACEHOLDER
+pins_above = 1.0;    // pins above the OLED shield's top face (ruler photo). PLACEHOLDER
 // wire bundle between the Mini32 and the protoshield, right end (photo)
 wires_x0 = 27.0; wires_x1 = 32.0;  // PLACEHOLDER
 
@@ -64,7 +67,7 @@ active_w = 10.1;     // 48 px across (x)
 active_h = 13.4;     // 64 px up (y)
 
 /* [Stack: E07 and SMA jack] */
-sma_zc = 18.5;       // jack centre above the Mini32's bottom face (photo). PLACEHOLDER
+sma_zc = oled_z * 18.5 / 27.7;   // jack centre above the Mini32's bottom face (photo ratio). PLACEHOLDER
 sma_y = 31.18 / 2;    // PLACEHOLDER
 sma_tip_x = -2.8;    // jack tip; - = past the Mini32's left edge (ruler photo). PLACEHOLDER
 sma_thread_x = 4.4;  // where the thread meets the jack's flange (ruler photo). PLACEHOLDER
@@ -87,6 +90,7 @@ ant_whip_d = 10.0;   // rubber sleeve at the elbow (end photo ~10-11). PLACEHOLD
 ant_whip_l = 60;     // only the first bit matters for fit
 
 $fn = 48;
+assert(abs(tails_below + oled_z + pcb_t + pins_above - stack_total) < 0.01, "oled_z formula is out of step with tails_below / pcb_t / pins_above");
 
 // ---- derived (stack frame) ----
 proto_top = proto_z + pcb_t;
