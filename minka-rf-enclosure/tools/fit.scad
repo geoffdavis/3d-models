@@ -9,7 +9,7 @@ z = seat_z() + infl;
 if (check == "seated_tray") intersection() { tray(0); translate([0, 0, z]) stack(infl); }
 // the lid without its hold-down posts: those press on the OLED shield on purpose
 else if (check == "seated_lid") intersection() { lid(false); translate([0, 0, z]) stack(infl); }
-// the hold-down posts alone, against the stack as modelled: they should just touch
+// the hold-down posts alone, against the stack as modelled: they reach press_extra into it
 else if (check == "press") intersection() { lid(); translate([0, 0, seat_z() + 0.3]) stack(0); }
 // the stack's path from 80 mm above down to its seat, without the antenna
 else if (check == "drop_in") intersection() { tray(0); translate([0, 0, z]) stack(infl, 80); }

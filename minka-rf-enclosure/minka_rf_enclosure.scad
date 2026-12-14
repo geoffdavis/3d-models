@@ -74,6 +74,8 @@ top_clear = 0.6;     // highest part (pins or glass) to lid underside
 pad = 3.0;           // corner pads under the Mini32, square
 press_d = 2.4;       // lid posts that press the OLED shield down, right of the display
 press_in = 5.0;      //   ...this far in from its long edges (clear of the pin rows)
+press_extra = 1.0;   //   ...and reach this far past the modelled shield: the first lid-on test
+                     //   rattled ~1 mm in z (header seating varies); the headers take the preload
 left_post_x = 8.0;   // left screw posts sit this far along the top/bottom walls, clear of the antenna whip
 whip_chan = 0;       // channel in the left wall's outside for the antenna whip, if it needs one
 lip_h = 2.0;         // locating lip under the lid, inside the walls
@@ -254,7 +256,7 @@ module lid(press = true) {
       }
       // posts that hold the stack down on the OLED shield, right of the display
       if (press) for (y = [shield_dy + press_in, shield_dy + shield_w - press_in])
-        translate([(disp_x + disp_l + shield_dx + shield_l) / 2, y, z_board + oled_top_z]) cylinder(d = press_d, h = zl - (z_board + oled_top_z) + eps);
+        translate([(disp_x + disp_l + shield_dx + shield_l) / 2, y, z_board + oled_top_z - press_extra]) cylinder(d = press_d, h = zl - (z_board + oled_top_z) + press_extra + eps);
     }
     // OLED window: the active area plus margin at the underside, flaring out
     // to the face so the text can be read off-axis
