@@ -30,7 +30,8 @@ IMG = rpi-din-mount/images/rpi_din_mount_all.png \
       cjmcu-4232-case/images/assembled.png \
       cjmcu-4232-case/images/top_view.png \
       minka-rf-enclosure/images/assembled.png \
-      minka-rf-enclosure/images/tray.png
+      minka-rf-enclosure/images/tray.png \
+      minka-rf-enclosure/images/stack.png
 
 all: $(STL) $(IMG)
 
@@ -70,13 +71,17 @@ cjmcu-4232-case/images/%.png: $(CJ)
 	@mkdir -p $(@D)
 	$(PNG) --camera=0,0,0,55,0,25,0 -D 'part="$*"' -o $@ $<
 
-minka-rf-enclosure/stl/%.stl: $(MRF)
+minka-rf-enclosure/stl/%.stl: $(MRF) minka-rf-enclosure/minka_stack.scad
 	@mkdir -p $(@D)
 	$(SCAD) -D 'part="$*"' -o $@ $<
 
-minka-rf-enclosure/images/assembled.png: $(MRF)
+minka-rf-enclosure/images/assembled.png: $(MRF) minka-rf-enclosure/minka_stack.scad
 	@mkdir -p $(@D)
 	$(PREVIEW) --camera=0,0,0,55,0,205,0 -D 'part="assembled"' -o $@ $<
+
+minka-rf-enclosure/images/stack.png: $(MRF) minka-rf-enclosure/minka_stack.scad
+	@mkdir -p $(@D)
+	$(PREVIEW) --camera=0,0,0,60,0,200,0 -D 'part="stack"' -o $@ $<
 
 minka-rf-enclosure/images/tray.png: $(MRF)
 	@mkdir -p $(@D)

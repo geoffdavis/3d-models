@@ -6,9 +6,10 @@ A wall-mount case for the ESP32 stack that bridges Minka Aire RF ceiling
 fans to Home Assistant: a D1 Mini32, a D1 mini protoshield carrying an Ebyte
 E07-M1101D-SMA (CC1101), and a D1 mini 0.66" OLED shield on top.
 
-> **Not printed yet.** The board dimensions are placeholders from datasheets
-> (every one is marked `PLACEHOLDER` in the source). Measure your stack, set
-> them, and print `fit_test.stl` before the full case.
+> **Not printed yet.** The stack is modelled from published sizes and photos;
+> every unmeasured value is marked `PLACEHOLDER` in `minka_stack.scad`.
+> Measure your stack, set them, run `tools/check.sh`, and print
+> `fit_test.stl` before the full case.
 
 It mounts with the boards parallel to the wall:
 
@@ -27,10 +28,28 @@ Take the antenna off, drop the stack in from the front (jack down the slot),
 screw the antenna on through the left hole,
 then screw the lid down with four M3 screws into heat-set inserts in the
 corner posts, which sit outside the board area. The bottom board rests on four
-corner pads; two posts on the lid hold the OLED shield down by its short
-edges, clear of the header pins along its long edges.
+corner pads; two posts on the lid hold the OLED shield down to the right of
+the display, between the pin rows. The SMA jack in its slot holds the left end.
 
 ![Tray](images/tray.png)
+
+## The stack model
+
+![Stack model](images/stack.png)
+
+`minka_stack.scad` models the stack itself: the D1 Mini32 (39 × 31, with the
+ESP32-WROOM-32 and micro-USB), its pin tails, the header columns, the
+protoshield with the E07 and its SMA jack, the jumper wires, the OLED shield
+with its display and pins, and the tilt-swivel antenna as mounted (whip up
+the wall). The enclosure sizes itself from it, and `tools/check.sh` fits them
+together:
+
+- **seated**: the stack in place against the tray and the lid;
+- **drop-in**: the stack's whole path from above to its seat, so the SMA jack
+  has to clear the slot on the way down;
+- **antenna**: the mounted antenna against the tray and the lid;
+- each of those again with every part grown 0.3 mm, for real clearance;
+- and the lid's hold-down posts, which must reach the OLED shield.
 
 ## Parts
 
@@ -60,4 +79,5 @@ The `PLACEHOLDER` values in the `[D1 Mini32]`, `[Shields]`, `[OLED window]`,
 purpose until the board is measured. The model refuses to render if the
 antenna's hinge would hit the left wall. `part` picks what to render.
 
-`tools/check.sh` runs single-body, overhang and tray/lid collision checks.
+`tools/check.sh` runs single-body, overhang, tray/lid collision and stack fit
+checks.

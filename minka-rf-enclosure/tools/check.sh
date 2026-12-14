@@ -9,4 +9,17 @@ python3 -I overhangs.py "$t/lid.stl"
 python3 -I bodies.py "$t/tray.stl" "$t/lid.stl"
 openscad --backend=manifold "$@" --export-format=asciistl -o "$t/collide.stl" collide.scad 2>&1 | grep -iE 'warn|error' | grep -v NoError
 echo "tray/lid overlap: $(python3 -I volume.py "$t/collide.stl") mm3"
+# Stack fit, touching (0) and with 0.3 mm of clearance all round.
+for i in 0 0.3; do
+  for c in seated_tray seated_lid drop_in antenna_tray antenna_lid; do
+    openscad --backend=manifold "$@" -D "check=\"$c\"" -D "infl=$i" --export-format=asciistl -o "$t/fit.stl" fit.scad 2>/dev/null
+    if [ -s "$t/fit.stl" ] && grep -q vertex "$t/fit.stl"; then v=$(python3 -I volume.py "$t/fit.stl"); else v=0; fi
+    printf '  fit %-13s margin %-3s: %s mm3\n' "$c" "$i" "$v"
+  done
+done
+# The lid's hold-down posts must reach the OLED shield: with the stack 0.3 mm
+# higher they should overlap it (not 0).
+openscad --backend=manifold "$@" -D 'check="press"' --export-format=asciistl -o "$t/fit.stl" fit.scad 2>/dev/null
+if grep -q vertex "$t/fit.stl" 2>/dev/null; then v=$(python3 -I volume.py "$t/fit.stl"); else v=0; fi
+echo "  lid posts reach the OLED shield: $v mm3 of overlap 0.3 mm higher (want > 0)"
 rm -rf "$t"

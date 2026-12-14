@@ -1,0 +1,156 @@
+// Copyright (c) 2026 Geoff Davis
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// Licensed under Creative Commons Attribution-ShareAlike 4.0 International:
+// https://creativecommons.org/licenses/by-sa/4.0/
+
+// The Minka Aire RF bridge stack, for fit checks against the enclosure:
+//   D1 Mini32 (MH-ET LIVE MiniKit style, ESP32-WROOM-32 on top)
+//   D1 mini protoshield with an Ebyte E07-M1101D-SMA (CC1101) on top
+//   D1 mini 0.66" OLED shield
+// plus the tilt-swivel SMA antenna.
+//
+// Frame: origin at the Mini32's bottom-left corner seen from the OLED side,
+// USB on the right (+x), antenna on the left; z up from the Mini32's bottom
+// face. The enclosure places this at its seat height.
+//
+// Sources: Mini32 39 x 31 (espboards.dev, D1 Mini32 / MH-ET LIVE MiniKit);
+// 0.66" OLED shield ~28 x 25.5 (vendor listings); everything else is a photo
+// estimate. Values marked PLACEHOLDER need calipers.
+//
+// stack(infl, sweep): infl grows every part by that much on each side (for
+// clearance checks); sweep extrudes every part upward by that much (the path
+// it takes when dropped in from the front).
+
+/* [Stack: D1 Mini32] */
+base_l = 39.0;       // x (published)
+base_w = 31.0;       // y (published)
+pcb_t = 1.6;
+tails_below = 1.6;   // header pin tails under the Mini32 (photo). PLACEHOLDER
+// ESP32-WROOM-32 on top, PCB antenna at the left end
+esp_l = 25.5; esp_w = 18.0; esp_h = 3.1;
+esp_x = 0;           // PLACEHOLDER: flush with the left end
+esp_y = (31.0 - 18.0) / 2;
+// micro-USB on top at the right end
+usb_l = 5.5;         // along x
+usb_w = 7.5;         // along y
+usb_h = 2.6;
+usb_over = 0.6;      // past the Mini32's right edge. PLACEHOLDER
+usb_y = 31.0 / 2;    // PLACEHOLDER
+
+/* [Stack: shields] */
+shield_l = 28.5;     // x (vendor: OLED shield ~28 x 25.5; photo ~28). PLACEHOLDER
+shield_w = 25.6;     // y
+shield_dx = 6.9;     // shields' left edge from the Mini32's left edge (photo). PLACEHOLDER
+shield_dy = (31.0 - 25.6) / 2;  // centred across (end photo)
+proto_z = 13.4;      // protoshield bottom face (photo). PLACEHOLDER
+oled_z = 26.5;       // OLED shield bottom face (photo). PLACEHOLDER
+hdr_h = 8.5;         // female header body height
+pin_row_dy = 1.37;   // header row centre from the shield's long edges (D1 mini: rows 22.86 apart)
+hdr_x0 = 0.5;        // header body's left end from the shield's left edge. PLACEHOLDER
+hdr_n = 8;
+pins_above = 2.0;    // pins above the OLED shield's top face (photo). PLACEHOLDER
+// wire bundle between the Mini32 and the protoshield, right end (photo)
+wires_x0 = 27.0; wires_x1 = 32.0;  // PLACEHOLDER
+
+/* [Stack: OLED] */
+// 0.66" module on top of the OLED shield, long side up the wall (y).
+disp_l = 15.0;       // x (photo). PLACEHOLDER
+disp_w = 18.4;       // y (photo). PLACEHOLDER
+disp_h = 2.0;        // glass + frame above the shield. PLACEHOLDER
+disp_dx = 0.0;       // display's left edge from the shield's left edge (photo: flush). PLACEHOLDER
+active_w = 10.1;     // 48 px across (x)
+active_h = 13.4;     // 64 px up (y)
+
+/* [Stack: E07 and SMA jack] */
+sma_zc = 18.5;       // jack centre above the Mini32's bottom face (photo). PLACEHOLDER
+sma_y = 31.0 / 2;    // PLACEHOLDER
+sma_tip_x = -2.4;    // jack tip; - = past the Mini32's left edge (photo). PLACEHOLDER
+sma_thread_x = 2.4;  // where the thread meets the jack body (photo). PLACEHOLDER
+sma_thread_d = 6.35; // 1/4"-36
+sma_body = 6.35;     // square jack body
+sma_body_l = 3.4;    // along x
+e07_l = 16.0;        // E07 PCB along x, from the jack body. PLACEHOLDER
+e07_w = 14.0;        // along y. PLACEHOLDER
+e07_t = 1.0;
+
+/* [Stack: antenna] */
+ant_body_d = 9.5;    // hex nut across the corners. PLACEHOLDER
+ant_nut_l = 6.0;     // nut's front face to the hinge block. PLACEHOLDER
+ant_elbow = 8.0;     // hinge block, cube. PLACEHOLDER
+ant_whip_d = 10.0;   // rubber sleeve at the hinge (end photo ~10-11). PLACEHOLDER
+ant_whip_l = 60;     // only the first bit matters for fit
+
+$fn = 48;
+
+// ---- derived (stack frame) ----
+proto_top = proto_z + pcb_t;
+oled_top_z = oled_z + pcb_t;
+glass_top = oled_top_z + disp_h;
+pins_top = oled_top_z + pins_above;
+stack_top = max(glass_top, pins_top);
+usb_zc = pcb_t + usb_h / 2;
+disp_x = shield_dx + disp_dx;
+disp_y = shield_dy + (shield_w - disp_w) / 2;
+active_cx = disp_x + disp_l / 2;   // active area centre, assumed centred on the module
+active_cy = disp_y + disp_w / 2;
+ant_hinge_in = sma_thread_x - ant_nut_l;   // hinge block's inner face
+
+// a box grown by i on every side and swept up by s
+module bx(p, d, i, s) hull() for (z = [0, s]) translate([p[0] - i, p[1] - i, p[2] - i + z]) cube([d[0] + 2 * i, d[1] + 2 * i, d[2] + 2 * i]);
+// a cylinder along x
+module cx(p, d, l, i, s) hull() for (z = [0, s]) translate([p[0] - i, p[1], p[2] + z]) rotate([0, 90, 0]) cylinder(d = d + 2 * i, h = l + 2 * i);
+
+module stack(infl = 0, sweep = 0) {
+  i = infl; s = sweep;
+  // Mini32
+  bx([0, 0, 0], [base_l, base_w, pcb_t], i, s);
+  bx([shield_dx, shield_dy, -tails_below], [hdr_n * 2.54, shield_w, tails_below], i, s);   // pin tails
+  bx([esp_x, esp_y, pcb_t], [esp_l, esp_w, esp_h], i, s);
+  bx([base_l - usb_l + usb_over, usb_y - usb_w / 2, pcb_t], [usb_l, usb_w, usb_h], i, s);
+  // headers: Mini32 -> protoshield -> OLED shield, both long edges
+  for (y = [shield_dy + pin_row_dy, shield_dy + shield_w - pin_row_dy]) {
+    bx([shield_dx + hdr_x0, y - 1.27, pcb_t], [hdr_n * 2.54, 2.54, proto_z - pcb_t], i, s);
+    bx([shield_dx + hdr_x0, y - 1.27, proto_top], [hdr_n * 2.54, 2.54, oled_z - proto_top], i, s);
+    bx([shield_dx + hdr_x0, y - 0.32, oled_top_z], [hdr_n * 2.54, 0.64, pins_above], i, s);
+  }
+  bx([wires_x0, shield_dy, pcb_t], [wires_x1 - wires_x0, shield_w, proto_z - pcb_t], i, s);
+  // protoshield, E07, jack
+  bx([shield_dx, shield_dy, proto_z], [shield_l, shield_w, pcb_t], i, s);
+  bx([sma_thread_x, sma_y - e07_w / 2, sma_zc - e07_t / 2], [e07_l, e07_w, e07_t], i, s);
+  bx([sma_thread_x, sma_y - sma_body / 2, sma_zc - sma_body / 2], [sma_body_l, sma_body, sma_body], i, s);
+  cx([sma_tip_x, sma_y, sma_zc], sma_thread_d, sma_thread_x - sma_tip_x, i, s);
+  // OLED shield and display
+  bx([shield_dx, shield_dy, oled_z], [shield_l, shield_w, pcb_t], i, s);
+  bx([disp_x, disp_y, oled_top_z], [disp_l, disp_w, disp_h], i, s);
+}
+
+// The antenna as mounted: nut over the jack's thread, hinge block outside,
+// whip swivelled to point up the wall (+y).
+module antenna(infl = 0) {
+  i = infl;
+  cx([ant_hinge_in, sma_y, sma_zc], ant_body_d, ant_nut_l, i, 0);
+  bx([ant_hinge_in - ant_elbow, sma_y - ant_elbow / 2, sma_zc - ant_elbow / 2], [ant_elbow, ant_elbow, ant_elbow], i, 0);
+  translate([ant_hinge_in - ant_elbow / 2, sma_y + ant_elbow / 2 - i, sma_zc]) rotate([-90, 0, 0]) cylinder(d = ant_whip_d + 2 * i, h = ant_whip_l);
+}
+
+// Coloured, for pictures.
+module stack_view() {
+  color("seagreen") translate([0, 0, 0]) cube([base_l, base_w, pcb_t]);
+  color("silver") translate([esp_x, esp_y, pcb_t]) cube([esp_l, esp_w, esp_h]);
+  color("silver") translate([base_l - usb_l + usb_over, usb_y - usb_w / 2, pcb_t]) cube([usb_l, usb_w, usb_h]);
+  color("dimgray") for (y = [shield_dy + pin_row_dy, shield_dy + shield_w - pin_row_dy]) {
+    translate([shield_dx + hdr_x0, y - 1.27, pcb_t]) cube([hdr_n * 2.54, 2.54, proto_z - pcb_t]);
+    translate([shield_dx + hdr_x0, y - 1.27, proto_top]) cube([hdr_n * 2.54, 2.54, oled_z - proto_top]);
+  }
+  color("orange", 0.6) translate([wires_x0, shield_dy, pcb_t]) cube([wires_x1 - wires_x0, shield_w, proto_z - pcb_t]);
+  color("royalblue") translate([shield_dx, shield_dy, proto_z]) cube([shield_l, shield_w, pcb_t]);
+  color("darkgreen") translate([sma_thread_x, sma_y - e07_w / 2, sma_zc - e07_t / 2]) cube([e07_l, e07_w, e07_t]);
+  color("gold") { translate([sma_thread_x, sma_y - sma_body / 2, sma_zc - sma_body / 2]) cube([sma_body_l, sma_body, sma_body]);
+    translate([sma_tip_x, sma_y, sma_zc]) rotate([0, 90, 0]) cylinder(d = sma_thread_d, h = sma_thread_x - sma_tip_x); }
+  color("steelblue") translate([shield_dx, shield_dy, oled_z]) cube([shield_l, shield_w, pcb_t]);
+  color("black") translate([disp_x, disp_y, oled_top_z]) cube([disp_l, disp_w, disp_h]);
+  color("silver") for (y = [shield_dy + pin_row_dy, shield_dy + shield_w - pin_row_dy]) for (k = [0 : hdr_n - 1])
+    translate([shield_dx + hdr_x0 + 1.27 + k * 2.54 - 0.32, y - 0.32, oled_top_z]) cube([0.64, 0.64, pins_above]);
+}
+
+module antenna_view() color("gold") antenna();
