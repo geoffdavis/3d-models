@@ -66,8 +66,10 @@ active_w = 10.1;     // 48 px across (x)
 active_h = 13.4;     // 64 px up (y)
 
 /* [Stack: E07 and SMA jack] */
-sma_above = 3.75;    // jack centre above the protoshield's top face (calipers)
-sma_zc = proto_z + 1.6 + sma_above;   // jack centre above the Mini32's bottom face
+// The E07 stands off the protoshield; the jack straddles its short edge.
+sma_bottom_above = 2.8;  // jack body's bottom above the protoshield's top face (calipers)
+e07_bottom_above = 3.7;  // E07's bottom face above the protoshield's top face (calipers)
+sma_zc = proto_z + 1.6 + sma_bottom_above + 6.58 / 2;   // jack centre above the Mini32's bottom face
 sma_y = 31.18 / 2;    // PLACEHOLDER
 // All of the thread sits outside the Mini32's footprint, on purpose: it pokes
 // through the case wall so the antenna comes off without opening the box.
@@ -76,13 +78,11 @@ sma_thread_x = -1.5; // 1.5 of plain barrel, then the thread starts (measured)
 sma_tip_x = -6.7;    // jack tip: 5.2 of thread (measured)
 sma_thread_d = 6.35; // 1/4"-36
 sma_body = 6.58;     // square body, total height (calipers)
-// The jack straddles the E07's short edge with fins; the E07's centre plane
-// sits a third of the way up the body, not on the jack's axis.
-e07_zc = sma_zc - sma_body / 2 + sma_body / 3;
 sma_body_l = 3.4;    // along x
 e07_l = 16.0;        // E07 PCB along x, from the jack body. PLACEHOLDER
 e07_w = 14.0;        // along y. PLACEHOLDER
 e07_t = 1.0;
+e07_zc = proto_z + 1.6 + e07_bottom_above + e07_t / 2;
 
 /* [Stack: antenna] */
 // Fixed right-angle plug. Screwed on, its straight section (knurled sleeve

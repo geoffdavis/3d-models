@@ -3,6 +3,10 @@
 # usage: tools/check.sh [extra openscad -D args]
 cd "$(dirname "$0")" || exit 1
 t=$(mktemp -d)
+# Any OpenSCAD warning (an undefined variable, say) can silently drop a part
+# from the stack and make the fit checks pass for the wrong reason.
+w=$(openscad --backend=manifold "$@" -D 'part="assembled"' --export-format=asciistl -o "$t/all.stl" ../minka_rf_enclosure.scad 2>&1 | grep -E 'WARNING|ERROR')
+if [ -n "$w" ]; then echo "OpenSCAD warnings:"; echo "$w"; else echo "no OpenSCAD warnings"; fi
 for p in tray lid; do openscad --backend=manifold "$@" -D "part=\"$p\"" --export-format=asciistl -o "$t/$p.stl" ../minka_rf_enclosure.scad 2>&1 | grep -iE 'warn|error|assert' | grep -v NoError; done
 python3 -I overhangs.py "$t/tray.stl"
 python3 -I overhangs.py "$t/lid.stl"
