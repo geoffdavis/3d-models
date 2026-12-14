@@ -56,7 +56,7 @@ ant_hole_clr = 1.2;  // round hole for the antenna's nut = ant_body_d + this
 min_engage = 3.5;    // SMA thread the antenna's nut must be able to cover
 
 /* [Case] */
-wall = 2.0;
+wall = 1.5;
 floor_t = 4.0;       // back, holds the keyholes
 lid_t = 3.0;
 top_clear = 0.6;     // highest part (pins or glass) to lid underside
