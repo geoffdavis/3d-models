@@ -17,10 +17,11 @@ It mounts with the boards parallel to the wall:
   the display 90° for this);
 - the **micro-USB** comes out of a hole in the right side, at the bottom
   board's level;
-- the **SMA jack's thread** pokes out through the left wall, halfway up the
-  stack, so the right-angle antenna screws on and off from outside without
-  opening the box. The thread drops down a narrow slot as the stack goes in;
-  a tongue on the lid closes the slot above it;
+- the **SMA jack's thread** sits in a round hole in the left wall, halfway up
+  the stack, so the right-angle antenna screws on and off from outside without
+  opening the box; its nut reaches into the hole to cover the thread. The
+  thread drops down a narrow slot above the hole as the stack goes in; a
+  tongue on the lid closes the slot;
 - two **keyholes** in the back hang it on screws: big end down, slide it down.
 
 Drop the stack in from the front (the jack's thread down the slot),
@@ -75,8 +76,8 @@ The `PLACEHOLDER` values in the `[D1 Mini32]`, `[Shields]`, `[OLED window]`,
 `[USB]` and `[SMA]` sections describe the stack; set them from calipers.
 `clr` (around the D1 Mini32) and `under_clear` (below it) are generous on
 purpose until the board is measured. The model refuses to render if the
-antenna's elbow or nut would hit the left wall, or if too little thread
-sticks out for the nut (`min_thread_out`). `part` picks what to render.
+antenna's elbow would hit the left wall, or if its nut can't cover
+`min_engage` mm of the jack's thread. `part` picks what to render.
 
 `tools/check.sh` runs single-body, overhang, tray/lid collision and stack fit
 checks.
