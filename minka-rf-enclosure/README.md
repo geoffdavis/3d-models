@@ -17,11 +17,14 @@ It mounts with the boards parallel to the wall:
 - the **micro-USB** comes out of a hole in the right side, at the bottom
   board's level;
 - the **antenna** screws on through a round hole in the left side, halfway up
-  the stack: the SMA jack ends over the board, so the right-angle antenna's
-  plug reaches in through the wall and its elbow stays outside;
+  the stack. The SMA jack's threads stick out past the board, so they slide
+  down a narrow slot above the hole as the stack goes in; a tongue on the lid
+  closes it. The tilt-swivel antenna's hex nut passes through the hole and its
+  hinge stays outside;
 - two **keyholes** in the back hang it on screws: big end down, slide it down.
 
-Drop the stack in from the front, screw the antenna on through the left hole,
+Take the antenna off, drop the stack in from the front (jack down the slot),
+screw the antenna on through the left hole,
 then screw the lid down with four M3 screws into heat-set inserts in the
 corner posts, which sit outside the board area. The bottom board rests on four
 corner pads; two posts on the lid hold the OLED shield down by its short
@@ -55,6 +58,6 @@ The `PLACEHOLDER` values in the `[D1 Mini32]`, `[Shields]`, `[OLED window]`,
 `[USB]` and `[SMA]` sections describe the stack; set them from calipers.
 `clr` (around the D1 Mini32) and `under_clear` (below it) are generous on
 purpose until the board is measured. The model refuses to render if the
-antenna's elbow would hit the left wall. `part` picks what to render.
+antenna's hinge would hit the left wall. `part` picks what to render.
 
 `tools/check.sh` runs single-body, overhang and tray/lid collision checks.

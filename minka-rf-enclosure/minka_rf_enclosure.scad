@@ -66,14 +66,18 @@ usb_open_w = 12.0;   // hole for the cable's overmould, y
 usb_open_h = 8.0;    // ...and z
 
 /* [SMA and antenna (left wall)] */
-// The jack ends at about the Mini32's left edge. The tilt-swivel antenna's
-// short hex section passes through a round hole in the left wall; its hinge
-// block sits outside, swivelled so the whip points up the wall.
+// The jack's threads stick out past the Mini32's left edge, so it slides
+// down a narrow slot in the left wall (closed by a tongue on the lid) to a
+// round hole that the tilt-swivel antenna's hex nut passes through. The
+// antenna's hinge block sits outside, swivelled so the whip points up.
 sma_y = 31.4 / 2;    // jack centre along the left edge. PLACEHOLDER
-sma_zc = 19.0;       // jack centre above the Mini32's bottom face (photo estimate). PLACEHOLDER
-sma_tip_x = 0;       // jack tip, from the Mini32's left edge (+ = over the board). PLACEHOLDER
-ant_body_d = 9.5;    // widest part of the plug's straight section (hex corners). PLACEHOLDER
-ant_bend = 10.0;     // jack tip to the hinge's axis (~6 mm hex + half the block). PLACEHOLDER
+sma_zc = 18.5;       // jack centre above the Mini32's bottom face (photo estimate). PLACEHOLDER
+sma_tip_x = -2.4;    // jack tip, from the Mini32's left edge (- = past it; photo). PLACEHOLDER
+sma_thread_x = 2.4;  // where the jack's thread starts (the nut's front face). PLACEHOLDER
+sma_thread_d = 6.35; // 1/4"-36
+sma_slot_clr = 0.6;  // slot = sma_thread_d + this
+ant_body_d = 9.5;    // antenna hex nut, across the corners. PLACEHOLDER
+ant_nut_l = 6.0;     // nut's front face to the hinge block. PLACEHOLDER
 ant_elbow = 8.0;     // hinge block size along x. PLACEHOLDER
 ant_hole_clr = 0.6;  // round hole = ant_body_d + this
 
@@ -122,7 +126,8 @@ post_off = insert_d / 2 + 0.8;                 // post centre past each cavity w
 posts = [for (x = [cx0 - post_off, cx1 + post_off]) for (y = [cy0 - post_off, cy1 + post_off]) [x, y]];
 ox0 = cx0 - post_off - boss_d / 2; ox1 = cx1 + post_off + boss_d / 2;
 oy0 = cy0 - post_off - boss_d / 2; oy1 = cy1 + post_off + boss_d / 2;
-elbow_in = sma_tip_x - ant_bend + ant_elbow / 2;   // elbow's inner face, board frame
+elbow_in = sma_thread_x - ant_nut_l;           // hinge block's inner face, board frame
+sma_slot_w = sma_thread_d + sma_slot_clr;
 oled_x = shield_dx + shield_l / 2 + oled_cx;    // window centre, board frame
 oled_y = shield_dy + shield_w / 2 + oled_cy;
 sma_hole_d = ant_body_d + ant_hole_clr;
@@ -130,7 +135,7 @@ sma_hole_d = ant_body_d + ant_hole_clr;
 echo(str("outer ", ox1 - ox0, " x ", oy1 - oy0, " x ", z_seam + lid_t, " mm"));
 echo(str("antenna elbow clears the outer wall by ", cx0 - wall - elbow_in, " mm"));
 assert(elbow_in <= cx0 - wall - 0.5, "antenna elbow hits the left wall: move the wall or use a longer plug");
-assert(sma_tip_x > cx0, "SMA jack reaches into the wall: the stack can't drop in");
+assert(sma_tip_x > cx0 - wall - 1, "SMA jack reaches past the wall's outside");
 assert(kh_spacing + kh_head_d < cx1 - cx0, "keyholes don't fit the back");
 
 // Outline: a 2 mm wall around the cavity with the four corner posts as
@@ -150,10 +155,14 @@ module usb_hole()
 // (the tray prints on its back, so +z in the case is up on the printer).
 module sma_hole()
   translate([cx0 - wall - 1, sma_y, z_board + sma_zc]) rotate([0, 90, 0])
-    linear_extrude(wall + 2) hull() {
+    linear_extrude(wall + 2) {
       circle(d = sma_hole_d);
-      rotate(180) translate([sma_hole_d / 2 / sqrt(2), 0]) rotate(45) square(sma_hole_d / 2, center = true);
+      // slot up to the seam for the jack's threads (2D -x = case +z)
+      translate([-(z_seam - z_board - sma_zc) - 1, -sma_slot_w / 2]) square([z_seam - z_board - sma_zc + 1, sma_slot_w]);
     }
+
+// Lid tongue that fills the slot down to where it meets the round hole.
+sma_tongue_z = z_board + sma_zc + sqrt(pow(sma_hole_d / 2, 2) - pow(sma_slot_w / 2, 2));
 
 module keyhole() {
   translate([0, 0, -1]) {
@@ -196,6 +205,9 @@ module lid() {
         translate([cx0 + fit, cy0 + fit, zl - lip_h]) cube([cx1 - cx0 - 2 * fit, cy1 - cy0 - 2 * fit, lip_h + eps]);
         translate([cx0 + fit + lip_t, cy0 + fit + lip_t, zl - lip_h - 1]) cube([cx1 - cx0 - 2 * (fit + lip_t), cy1 - cy0 - 2 * (fit + lip_t), lip_h + 2]);
       }
+      // tongue that closes the SMA slot
+      translate([cx0 - wall, sma_y - sma_slot_w / 2 + fit, sma_tongue_z + fit])
+        cube([wall, sma_slot_w - 2 * fit, zl - sma_tongue_z - fit + eps]);
       // posts that hold the stack down by the OLED shield's short edges
       for (x = [shield_dx + press_inset, shield_dx + shield_l - press_inset])
         translate([x, shield_dy + shield_w / 2, z_board + oled_z + pcb_t]) cylinder(d = press_d, h = zl - (z_board + oled_z + pcb_t) + eps);
@@ -216,9 +228,9 @@ module stack() {
   color("black", 0.6) translate([oled_x - oled_win_w / 2, oled_y - oled_win_h / 2, z_board + oled_z + pcb_t]) cube([oled_win_w, oled_win_h, oled_top - pcb_t]);
   for (y = [shield_dy + 1.3, shield_dy + shield_w - 1.3]) color("silver", 0.6)
     translate([shield_dx + 3, y - 0.3, z_board + oled_z + pcb_t]) cube([shield_l - 6, 0.6, pins_above]);
-  color("gold", 0.7) translate([sma_tip_x - ant_bend, sma_y, z_board + sma_zc]) rotate([0, 90, 0]) cylinder(d = ant_body_d, h = ant_bend);
-  color("gold", 0.7) translate([sma_tip_x - ant_bend - ant_elbow / 2, sma_y - ant_elbow / 2, z_board + sma_zc - ant_elbow / 2]) cube(ant_elbow);
-  color("black", 0.7) translate([sma_tip_x - ant_bend, sma_y + ant_elbow / 2, z_board + sma_zc]) rotate([-90, 0, 0]) cylinder(d = 9, h = 40);
+  color("gold", 0.7) translate([elbow_in, sma_y, z_board + sma_zc]) rotate([0, 90, 0]) cylinder(d = ant_body_d, h = ant_nut_l);
+  color("gold", 0.7) translate([elbow_in - ant_elbow, sma_y - ant_elbow / 2, z_board + sma_zc - ant_elbow / 2]) cube(ant_elbow);
+  color("black", 0.7) translate([elbow_in - ant_elbow / 2, sma_y + ant_elbow / 2, z_board + sma_zc]) rotate([-90, 0, 0]) cylinder(d = 9, h = 40);
   color("silver", 0.7) translate([base_l - 5, usb_y - 4, z_board + usb_zc - 1.5]) cube([5.5, 8, 3]);
 }
 
