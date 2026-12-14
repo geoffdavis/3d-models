@@ -55,7 +55,7 @@ usb_open_h = 9.0;    // ...and z
 // round hole that the right-angle antenna's hex nut passes through. The
 // right-angle elbow sits outside, turned so the whip points up the wall.
 sma_slot_clr = 1.0;  // slot = sma_thread_d + this
-ant_hole_clr = 1.2;  // round hole for the antenna's nut = ant_body_d + this
+ant_hole_clr = 1.0;  // round hole for the nut's smooth barrel = ant_barrel_d + this
 min_engage = 3.5;    // SMA thread the antenna's nut must be able to cover
 
 /* [Case] */
@@ -122,17 +122,17 @@ elbow_in = ant_hinge_in;                       // hinge block's inner face, boar
 sma_slot_w = sma_thread_d + sma_slot_clr;
 oled_x = active_cx;                            // window centre, board frame
 oled_y = active_cy;
-sma_hole_d = ant_body_d + ant_hole_clr;        // the nut reaches into the wall through this
-nut_front = sma_tip_x + ant_engage;            // screwed-on nut's inner face
+sma_hole_d = ant_barrel_d + ant_hole_clr;      // the nut's smooth barrel reaches into the wall through this
+nut_front = ant_front_x;                       // screwed-on nut's inner face
 
 echo(str(closure, " lid; outer ", ox1 - ox0, " x ", oy1 - oy0, " x ", z_seam + lid_t, " mm"));
 assert(bump + groove_clr < wall - 0.6, "groove leaves too little wall");
 echo(str("antenna elbow clears the outer wall by ", cx0 - wall - elbow_in, " mm; whip clears the channel by ",
   (cx0 - wall + whip_chan) - (elbow_in - ant_elbow / 2 + ant_whip_d / 2), " mm"));
 assert(elbow_in <= cx0 - wall - 0.5, "antenna elbow hits the left wall");
-echo(str("SMA thread: ", sma_thread_x - sma_tip_x, " mm, ", min(sma_thread_x - sma_tip_x, (cx0 - wall) - sma_tip_x), " of it outside the wall; the nut covers ", ant_engage, " and stops ", sma_thread_x - nut_front, " short of the end of the thread"));
+echo(str("SMA thread: ", sma_thread_x - sma_tip_x, " mm, ", min(sma_thread_x - sma_tip_x, (cx0 - wall) - sma_tip_x), " of it outside the wall; the nut covers ", ant_engage, "; its hex clears the wall by ", (cx0 - wall) - ant_hex_x, " mm"));
 assert(ant_engage >= min_engage, "the antenna's nut can't cover enough thread");
-assert(nut_front <= sma_thread_x, "the antenna's nut runs past the jack's thread");
+assert(ant_hex_x <= cx0 - wall - 0.3, "the antenna nut's hex hits the left wall: widen the hole for it");
 assert(kh_spacing + kh_head_d < cx1 - cx0, "keyholes don't fit the back");
 
 // Outline: the wall around the cavity, rounded outside corners; with screws,

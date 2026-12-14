@@ -87,8 +87,12 @@ e07_t = 1.0;
 // the elbow is turned so the whip points up the wall.
 ant_far = 18.5;      // elbow's far edge from the Mini32's antenna-end edge (measured)
 ant_elbow = 8.0;     // elbow block, cube. PLACEHOLDER
-ant_body_d = 9.5;    // widest part of the straight section (hex corners). PLACEHOLDER
-ant_engage = 4.5;    // thread the nut covers, from the jack tip, screwed on. PLACEHOLDER
+// From the board edge outward, screwed on: the nut's smooth barrel, then its
+// hex from ant_hex_x out to the elbow.
+ant_barrel_d = 7.7;  // smooth barrel OD (measured)
+ant_hex_d = 8.9;     // hex across the corners (measured)
+ant_hex_x = -2.6;    // hex starts this far out from the Mini32's edge (measured)
+ant_front_x = -1.5;  // nut's front face: assumed at the start of the jack's thread. PLACEHOLDER
 ant_whip_d = 10.0;   // rubber sleeve at the elbow (end photo ~10-11). PLACEHOLDER
 ant_whip_l = 60;     // only the first bit matters for fit
 
@@ -107,8 +111,9 @@ disp_y = shield_dy + (shield_w - disp_w) / 2;
 active_cx = disp_x + disp_l / 2;   // active area centre, assumed centred on the module
 active_cy = disp_y + disp_w / 2;
 ant_hinge_in = -ant_far + ant_elbow;       // elbow block's inner face
-ant_nut_l = sma_tip_x + ant_engage - ant_hinge_in;   // straight section, elbow to nut front
-assert(sma_tip_x + ant_engage <= sma_thread_x, "antenna nut runs past the jack's thread");
+ant_engage = ant_front_x - sma_tip_x;      // jack the nut covers, from the tip
+assert(ant_front_x <= sma_flange_x, "antenna nut runs into the jack's flange");
+assert(ant_hinge_in < ant_hex_x && ant_hex_x < ant_front_x, "antenna sections out of order");
 assert(ant_hinge_in < sma_tip_x, "elbow overlaps the jack");
 
 // a box grown by i on every side and swept up by s
@@ -144,7 +149,8 @@ module stack(infl = 0, sweep = 0) {
 // whip turned to point up the wall (+y).
 module antenna(infl = 0) {
   i = infl;
-  cx([ant_hinge_in, sma_y, sma_zc], ant_body_d, ant_nut_l, i, 0);
+  cx([ant_hinge_in, sma_y, sma_zc], ant_hex_d, ant_hex_x - ant_hinge_in, i, 0);   // hex
+  cx([ant_hex_x, sma_y, sma_zc], ant_barrel_d, ant_front_x - ant_hex_x, i, 0);      // smooth barrel
   bx([ant_hinge_in - ant_elbow, sma_y - ant_elbow / 2, sma_zc - ant_elbow / 2], [ant_elbow, ant_elbow, ant_elbow], i, 0);
   translate([ant_hinge_in - ant_elbow / 2, sma_y + ant_elbow / 2 - i, sma_zc]) rotate([-90, 0, 0]) cylinder(d = ant_whip_d + 2 * i, h = ant_whip_l);
 }
