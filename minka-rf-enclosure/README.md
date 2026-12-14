@@ -20,8 +20,8 @@ It mounts with the boards parallel to the wall:
 - the **antenna** screws on through a round hole in the left side, halfway up
   the stack. The SMA jack's threads stick out past the board, so they slide
   down a narrow slot above the hole as the stack goes in; a tongue on the lid
-  closes it. The tilt-swivel antenna's hex nut passes through the hole and its
-  hinge stays outside;
+  closes it. The right-angle antenna's hex nut passes through the hole and its
+  elbow stays outside;
 - two **keyholes** in the back hang it on screws: big end down, slide it down.
 
 Take the antenna off, drop the stack in from the front (jack down the slot),
@@ -40,7 +40,7 @@ the display, between the pin rows. The SMA jack in its slot holds the left end.
 `minka_stack.scad` models the stack itself: the D1 Mini32 (39 × 31, with the
 ESP32-WROOM-32 and micro-USB), its pin tails, the header columns, the
 protoshield with the E07 and its SMA jack, the jumper wires, the OLED shield
-with its display and pins, and the tilt-swivel antenna as mounted (whip up
+with its display and pins, and the fixed right-angle antenna as mounted (whip up
 the wall). The enclosure sizes itself from it, and `tools/check.sh` fits them
 together:
 
@@ -77,7 +77,7 @@ The `PLACEHOLDER` values in the `[D1 Mini32]`, `[Shields]`, `[OLED window]`,
 `[USB]` and `[SMA]` sections describe the stack; set them from calipers.
 `clr` (around the D1 Mini32) and `under_clear` (below it) are generous on
 purpose until the board is measured. The model refuses to render if the
-antenna's hinge would hit the left wall. `part` picks what to render.
+antenna's elbow would hit the left wall. `part` picks what to render.
 
 `tools/check.sh` runs single-body, overhang, tray/lid collision and stack fit
 checks.

@@ -43,13 +43,13 @@ oled_win_h = active_h + 2 * win_margin;
 
 /* [USB hole (right wall)] */
 usb_open_w = 12.0;   // for the cable's overmould, y
-usb_open_h = 8.0;    // ...and z
+usb_open_h = 9.0;    // ...and z
 
 /* [Antenna hole (left wall)] */
 // The jack's threads stick out past the Mini32's left edge, so they slide
 // down a narrow slot in the left wall (closed by a tongue on the lid) to a
-// round hole that the tilt-swivel antenna's hex nut passes through. The
-// hinge block sits outside, swivelled so the whip points up the wall.
+// round hole that the right-angle antenna's hex nut passes through. The
+// right-angle elbow sits outside, turned so the whip points up the wall.
 sma_slot_clr = 0.6;  // slot = sma_thread_d + this
 ant_hole_clr = 1.2;  // round hole = ant_body_d + this
 
@@ -62,7 +62,7 @@ pad = 3.0;           // corner pads under the Mini32, square
 press_d = 2.4;       // lid posts that press the OLED shield down, right of the display
 press_in = 5.0;      //   ...this far in from its long edges (clear of the pin rows)
 left_post_x = 8.0;   // left screw posts sit this far along the top/bottom walls, clear of the antenna whip
-whip_chan = 0.8;     // channel in the left wall's outside for the antenna whip
+whip_chan = 0;       // channel in the left wall's outside for the antenna whip, if it needs one
 lip_h = 2.0;         // locating lip under the lid, inside the walls
 lip_t = 1.2;
 fit = 0.2;           // lip to wall
@@ -105,9 +105,9 @@ oled_y = active_cy;
 sma_hole_d = ant_body_d + ant_hole_clr;
 
 echo(str("outer ", ox1 - ox0, " x ", oy1 - oy0, " x ", z_seam + lid_t, " mm"));
-echo(str("antenna hinge clears the outer wall by ", cx0 - wall - elbow_in, " mm; whip clears the channel by ",
+echo(str("antenna elbow clears the outer wall by ", cx0 - wall - elbow_in, " mm; whip clears the channel by ",
   (cx0 - wall + whip_chan) - (elbow_in - ant_elbow / 2 + ant_whip_d / 2), " mm"));
-assert(elbow_in <= cx0 - wall - 0.5, "antenna elbow hits the left wall: move the wall or use a longer plug");
+assert(elbow_in <= cx0 - wall - 0.5, "antenna elbow hits the left wall");
 assert(sma_tip_x > cx0 - wall - 1, "SMA jack reaches past the wall's outside");
 assert(kh_spacing + kh_head_d < cx1 - cx0, "keyholes don't fit the back");
 
@@ -160,6 +160,7 @@ module tray() {
     usb_hole();
     sma_hole();
     // channel for the antenna whip, which runs up the outside of the left wall
+    if (whip_chan > 0)
     translate([cx0 - wall - 1, sma_y - (ant_whip_d + 1) / 2, z_board + sma_zc - (ant_whip_d + 1) / 2])
       cube([1 + whip_chan, oy1 + 1 - (sma_y - (ant_whip_d + 1) / 2), ant_whip_d + 1]);
     for (p = posts) translate([p[0], p[1], z_seam - insert_depth]) {
