@@ -88,11 +88,13 @@ e07_t = 1.0;
 ant_far = 18.5;      // elbow's far edge from the Mini32's antenna-end edge (measured)
 ant_elbow = 8.0;     // elbow block, cube. PLACEHOLDER
 // From the board edge outward, screwed on: the nut's smooth barrel, then its
-// hex from ant_hex_x out to the elbow.
+// hex out to the elbow.
 ant_barrel_d = 7.7;  // smooth barrel OD (measured)
 ant_hex_d = 8.9;     // hex across the corners (measured)
-ant_hex_x = -2.6;    // hex starts this far out from the Mini32's edge (measured)
-ant_front_x = -1.5;  // nut's front face: assumed at the start of the jack's thread. PLACEHOLDER
+// The plug threads on only as deep as the jack's thread, so its front face
+// sits where the thread starts; the hex begins 2.6 further out (measured).
+ant_front_x = sma_thread_x;
+ant_hex_x = ant_front_x - 2.6;
 ant_whip_d = 10.0;   // rubber sleeve at the elbow (end photo ~10-11). PLACEHOLDER
 ant_whip_l = 60;     // only the first bit matters for fit
 
