@@ -37,7 +37,7 @@ the display, between the pin rows. The SMA jack in its slot holds the left end.
 
 ![Stack model](images/stack.png)
 
-`minka_stack.scad` models the stack itself: the D1 Mini32 (39 × 31, with the
+`minka_stack.scad` models the stack itself: the D1 Mini32 (39.18 × 31.18 by calipers, with the
 ESP32-WROOM-32 and micro-USB), its pin tails, the header columns, the
 protoshield with the E07 and its SMA jack, the jumper wires, the OLED shield
 with its display and pins, and the fixed right-angle antenna as mounted (whip up

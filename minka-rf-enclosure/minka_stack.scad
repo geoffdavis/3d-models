@@ -13,8 +13,8 @@
 // USB on the right (+x), antenna on the left; z up from the Mini32's bottom
 // face. The enclosure places this at its seat height.
 //
-// Sources: Mini32 39 x 31 published (espboards.dev, D1 Mini32 / MH-ET LIVE
-// MiniKit), but a ruler photo reads 40-41.6 long, so 41 here; 0.66" OLED
+// Sources: Mini32 39.18 x 31.18 by calipers (published 39 x 31: espboards.dev,
+// D1 Mini32 / MH-ET LIVE MiniKit); 0.66" OLED
 // shield ~28 x 25.5 (vendor listings). Heights and the jack are read off ruler
 // photos scaled by the 2.54 mm pin pitch. Values marked PLACEHOLDER still want
 // calipers.
@@ -24,26 +24,26 @@
 // it takes when dropped in from the front).
 
 /* [Stack: D1 Mini32] */
-base_l = 41.0;       // x: published 39, ruler photo 40-41.6. PLACEHOLDER
-base_w = 31.0;       // y (published)
+base_l = 39.18;      // x (calipers; published 39)
+base_w = 31.18;      // y (calipers; published 31)
 pcb_t = 1.6;
 tails_below = 1.6;   // header pin tails under the Mini32 (photo). PLACEHOLDER
 // ESP32-WROOM-32 on top, PCB antenna at the left end
 esp_l = 25.5; esp_w = 18.0; esp_h = 3.1;
 esp_x = 0;           // PLACEHOLDER: flush with the left end
-esp_y = (31.0 - 18.0) / 2;
+esp_y = (31.18 - 18.0) / 2;
 // micro-USB on top at the right end
 usb_l = 5.5;         // along x
 usb_w = 7.5;         // along y
 usb_h = 2.6;
 usb_over = 0.6;      // past the Mini32's right edge. PLACEHOLDER
-usb_y = 31.0 / 2;    // PLACEHOLDER
+usb_y = 31.18 / 2;    // PLACEHOLDER
 
 /* [Stack: shields] */
 shield_l = 28.7;     // x (vendor ~28; ruler photo 28.7). PLACEHOLDER
 shield_w = 25.6;     // y
-shield_dx = 7.1;     // shields' left edge from the Mini32's left edge (ruler photo). PLACEHOLDER
-shield_dy = (31.0 - 25.6) / 2;  // centred across (end photo)
+shield_dx = 7.0;     // shields' left edge from the Mini32's left edge (side photos 6.9-7.1). PLACEHOLDER
+shield_dy = (31.18 - 25.6) / 2;  // centred across (end photo)
 proto_z = 14.2;      // protoshield bottom face (ruler photo). PLACEHOLDER
 oled_z = 27.7;       // OLED shield bottom face (ruler photo). PLACEHOLDER
 hdr_h = 8.5;         // female header body height
@@ -65,7 +65,7 @@ active_h = 13.4;     // 64 px up (y)
 
 /* [Stack: E07 and SMA jack] */
 sma_zc = 18.5;       // jack centre above the Mini32's bottom face (photo). PLACEHOLDER
-sma_y = 31.0 / 2;    // PLACEHOLDER
+sma_y = 31.18 / 2;    // PLACEHOLDER
 sma_tip_x = -2.8;    // jack tip; - = past the Mini32's left edge (ruler photo). PLACEHOLDER
 sma_thread_x = 4.4;  // where the thread meets the jack's flange (ruler photo). PLACEHOLDER
 sma_thread_d = 6.35; // 1/4"-36
