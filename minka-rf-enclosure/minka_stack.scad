@@ -37,7 +37,7 @@ usb_l = 5.5;         // along x
 usb_w = 7.5;         // along y
 usb_h = 2.6;
 usb_over = 0.6;      // past the Mini32's right edge. PLACEHOLDER
-usb_y = 31.18 / 2;    // PLACEHOLDER
+usb_y = 31.18 / 2;    // centred across the full width, keying notch included (confirmed)
 
 /* [Stack: shields] */
 shield_l = 28.7;     // x (vendor ~28; ruler photo 28.7). PLACEHOLDER
