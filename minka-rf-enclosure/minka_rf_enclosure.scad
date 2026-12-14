@@ -42,11 +42,12 @@ shield_w = 25.6;     // y. PLACEHOLDER
 // Mini32's USB (right) end (photo); centred across. PLACEHOLDER
 shield_dx = 39.0 - 34.2;
 shield_dy = (31.4 - 25.6) / 2;
-// Heights above the Mini32's bottom face, estimated from a side photo.
-proto_z = 16.0;      // protoshield bottom face. PLACEHOLDER
-oled_z = 27.0;       // OLED shield bottom face. PLACEHOLDER
+// Heights above the Mini32's bottom face, estimated from photos (end view,
+// scaled by the Mini32's width).
+proto_z = 14.0;      // protoshield bottom face. PLACEHOLDER
+oled_z = 26.5;       // OLED shield bottom face. PLACEHOLDER
 oled_top = 3.6;      // OLED shield bottom face to the top of the glass. PLACEHOLDER
-pins_above = 5.0;    // stacking-header pins above the OLED shield's top face. PLACEHOLDER
+pins_above = 3.0;    // stacking-header pins above the OLED shield's top face. PLACEHOLDER
 left_overhang = 0;   // anything past the Mini32's left edge (wires, E07 module), mm
 
 /* [OLED window] */
@@ -65,15 +66,15 @@ usb_open_w = 12.0;   // hole for the cable's overmould, y
 usb_open_h = 8.0;    // ...and z
 
 /* [SMA and antenna (left wall)] */
-// The jack ends over the board; the antenna's straight plug section (hex and
-// knurled sleeve) passes through a round hole in the left wall and its elbow
-// sits outside.
+// The jack ends at about the Mini32's left edge. The tilt-swivel antenna's
+// short hex section passes through a round hole in the left wall; its hinge
+// block sits outside, swivelled so the whip points up the wall.
 sma_y = 31.4 / 2;    // jack centre along the left edge. PLACEHOLDER
-sma_zc = 23.0;       // jack centre above the Mini32's bottom face (photo estimate). PLACEHOLDER
-sma_tip_x = 7.5;     // jack tip, from the Mini32's left edge (+ = over the board). PLACEHOLDER
-ant_body_d = 9.5;    // widest part of the plug's straight section (hex corners / sleeve). PLACEHOLDER
-ant_bend = 17.0;     // jack tip to the elbow's axis. PLACEHOLDER
-ant_elbow = 10.0;    // elbow block size along x. PLACEHOLDER
+sma_zc = 19.0;       // jack centre above the Mini32's bottom face (photo estimate). PLACEHOLDER
+sma_tip_x = 0;       // jack tip, from the Mini32's left edge (+ = over the board). PLACEHOLDER
+ant_body_d = 9.5;    // widest part of the plug's straight section (hex corners). PLACEHOLDER
+ant_bend = 10.0;     // jack tip to the hinge's axis (~6 mm hex + half the block). PLACEHOLDER
+ant_elbow = 8.0;     // hinge block size along x. PLACEHOLDER
 ant_hole_clr = 0.6;  // round hole = ant_body_d + this
 
 /* [Case] */
@@ -129,7 +130,7 @@ sma_hole_d = ant_body_d + ant_hole_clr;
 echo(str("outer ", ox1 - ox0, " x ", oy1 - oy0, " x ", z_seam + lid_t, " mm"));
 echo(str("antenna elbow clears the outer wall by ", cx0 - wall - elbow_in, " mm"));
 assert(elbow_in <= cx0 - wall - 0.5, "antenna elbow hits the left wall: move the wall or use a longer plug");
-assert(sma_tip_x > cx0, "SMA jack reaches past the wall: the stack can't drop in");
+assert(sma_tip_x > cx0, "SMA jack reaches into the wall: the stack can't drop in");
 assert(kh_spacing + kh_head_d < cx1 - cx0, "keyholes don't fit the back");
 
 // Outline: a 2 mm wall around the cavity with the four corner posts as
