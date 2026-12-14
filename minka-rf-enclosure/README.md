@@ -72,7 +72,9 @@ together:
 
 ## How this was made
 
-Designed with AI help (Claude) in OpenSCAD. Not printed or test-fitted yet.
+Designed with AI help (Claude) in OpenSCAD. One fit test printed (2026-12-14):
+it came out 0.8 mm looser than modelled in X and Y, so a locating rim around
+the Mini32's PCB now takes up that play (`rim_gap`, `print_grow`).
 
 ## Customizing
 

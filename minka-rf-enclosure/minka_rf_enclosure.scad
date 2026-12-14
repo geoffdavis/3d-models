@@ -39,6 +39,12 @@ include <minka_stack.scad>   // the boards, jack and antenna: every stack dimens
 under_clear = 3.2;   // floor to the Mini32's bottom face: tails_below (1.6) + 1.6 clear
 clr = 1.0;           // Mini32 to inside walls, each side but the left
 clr_left = 0.5;      // Mini32's antenna end to the left wall: keeps more SMA thread outside
+// The first fit test printed 0.8 mm looser than modelled in both X and Y
+// (2.3 / 2.8 mm of play for 1.5 / 2.0 designed): this printer makes inside
+// walls ~0.4 mm bigger per side. So a low rim around the Mini32's PCB locates
+// it, sized for that; the rest of the cavity keeps its clearance.
+rim_gap = 0.3;       // PCB edge to the rim, each side, as printed
+print_grow = 0.4;    // how much bigger per side this printer makes an inside wall
 
 /* [OLED window] */
 win_margin = 0.6;    // around the display's active area
@@ -177,7 +183,7 @@ module keyhole() {
   translate([0, 0, kh_lip]) hull() { cylinder(d = kh_head_d, h = kh_pocket); translate([0, kh_slot, 0]) cylinder(d = kh_head_d, h = kh_pocket); }
 }
 
-module tray() {
+module tray(pg = print_grow) {   // pg = 0: the tray as it should print, for fit checks
   difference() {
     union() {
       difference() {
@@ -187,6 +193,12 @@ module tray() {
       // corner pads the Mini32 rests on
       for (x = [0, base_l - pad]) for (y = [0, base_w - pad])
         translate([x, y, floor_t - eps]) cube([pad, pad, under_clear + eps]);
+      // locating rim round the Mini32's PCB, up to its top face
+      g = rim_gap - pg;
+      difference() {
+        translate([cx0 - eps, cy0 - eps, floor_t - eps]) cube([cx1 - cx0 + 2 * eps, cy1 - cy0 + 2 * eps, under_clear + pcb_t + eps]);
+        translate([-g, -g, floor_t - 1]) cube([base_l + 2 * g, base_w + 2 * g, under_clear + pcb_t + 2]);
+      }
     }
     usb_hole();
     sma_hole();
