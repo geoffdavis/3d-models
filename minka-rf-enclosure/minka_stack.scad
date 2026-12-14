@@ -74,9 +74,10 @@ sma_y = 31.18 / 2;    // PLACEHOLDER
 // All of the thread sits outside the Mini32's footprint, on purpose: it pokes
 // through the case wall so the antenna comes off without opening the box.
 sma_thread_x = -1.5; // thread starts 1.5 out from the Mini32's edge (measured)
-sma_barrel = 2.6;    // plain barrel between the square flange and the thread (calipers)
-sma_flange_x = sma_thread_x + sma_barrel;   // flange's outer face: 1.1 inside the Mini32's edge
-sma_tip_x = -6.7;    // jack tip: 5.2 of thread (measured)
+sma_len = 8.0;       // flange to tip, thread included (calipers)
+sma_barrel = sma_len - 5.2;   // plain barrel before the 5.2 of thread (measured 2.6 directly)
+sma_flange_x = sma_thread_x + sma_barrel;   // flange's outer face: 1.3 inside the Mini32's edge
+sma_tip_x = sma_flange_x - sma_len;   // jack tip: 5.2 of thread out from sma_thread_x
 sma_thread_d = 6.35; // 1/4"-36
 sma_body = 6.58;     // square body, total height (calipers)
 sma_body_l = 1.55;   // square flange's thickness along x (calipers); the E07's edge butts against it
