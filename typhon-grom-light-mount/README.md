@@ -11,7 +11,8 @@ The brushed and brushless Typhon Grom share a chassis, so the mounts are meant
 for both. The front one is shaped to a red metal shock tower, which may not
 match the stock part.
 
-> **Not printed yet.** The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
+> **Being test-fitted.** The first rear print reached too far forward to line up
+> with its screw holes, so the tab is now 1.5 mm shorter there. The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
 > measured, its thickness (2 mm) only roughly. Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
 > photos of the broken kit parts; those marked `PLACEHOLDER` are guesses.
 > Check them against your car before driving.
@@ -30,7 +31,8 @@ tore through both screw holes and cracked where its tab met the housing, so:
 It screws to the tops of the two gearbox posts below the wing mount, where the
 kit's light appears to have gone. The gussets are on the screw-head side, so the
 tab sits flat on the posts, and they slope down to pass the hinge block just in
-front. **Not checked:** clearance to that block.
+front. The tab ends 2 mm in front of the hole centres (`post_front`) to clear
+that block.
 
 The wires leave through the back wall, 2 mm from the end, so a crash can't catch
 them as easily. The hole starts as a slot, so the strip slides in from the open
@@ -77,7 +79,7 @@ Suggested, untested: PETG or TPU, 4 or more walls.
 
 ## Measure first
 
-1. Rear post holes: screw length, and distance forward to the hinge block.
+1. Rear post holes: screw length.
 2. Rear LED strip: thickness of any old housing still glued to its back. The
    pocket is 3 mm deep, for the 2 mm strip alone; add the backing to `strip_t`.
 3. Front shock tower: whether the two open holes are threaded, or need nuts.

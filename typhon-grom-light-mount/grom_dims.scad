@@ -13,7 +13,8 @@ rear_hole_sp = 10.0;  // MEASURED: centre to centre
 rear_slot = 0.4;      // extra hole length across the car, for print tolerance
 screw_d = 2.9;        // clearance hole for M2.5 (MEASURED: the car's screws)
 head_d = 5.5;         // roomy for an M2.5 cap or button head (about 4.5 to 5)
-post_front = 3.5;     // PLACEHOLDER: from the post holes forward to the hinge block (kit tab: ~2.8)
+post_front = 2.0;     // tab in front of the hole centres. 3.5 hit the block on the car and held the
+                      //   holes too far back; PHOTO: the kit's tab had 2.0 to 2.4
 rear_grip = 3.0;      // PLACEHOLDER: plastic under the head; keep near the kit's tab thickness
                       //   so the original screws still reach
 
