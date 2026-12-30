@@ -36,11 +36,14 @@ beside them.
 
 ## Front
 
-Two separate 5 mm LEDs, 27 mm apart, one on each arm of the V-shaped shock
+![Front mount on the shock tower](images/front_on_tower.png)
+
+Two separate 5 mm LEDs, 28 mm apart, one on each arm of the V-shaped shock
 tower, so you can see which way the car points. The kit's three LEDs are only
 about 7 mm apart. The lights sit between the shocks, which limits how far apart
 they can go, and the plate that joins them stays below the V so a finger can
-still reach through to the body latch. There is about 18 mm between the hoods.
+still reach through to the body latch. There is about 19 mm between the hoods, and none of the
+mount covers the V, going by the outline of a spare tower traced from a photo.
 
 It bolts to the tower's two open holes and to the two screws below them. The
 lower pair are slots: loosen those screws and drop the mount over them. They
@@ -51,9 +54,11 @@ Push the LEDs in from the back, lead the wires up out of the grooves, and glue
 them in. Bare LEDs need a resistor each, sized for your supply; prewired ones
 usually have it.
 
-**Not checked:** whether the lower screws seat level with the tower's face,
-clearance to the shocks as they move, and to the black block below the lower
-screws.
+The tower's face is flat around the four holes and leans back further up the
+arms, so the lights overhang it by about 6 mm. The braces carry that.
+
+**Not checked:** clearance to the shocks as they move, and to the black block
+below the lower screws.
 
 ## Parts
 
@@ -71,10 +76,10 @@ Suggested, untested: PETG or TPU, 4 or more walls.
 1. Rear post holes: screw length, and distance forward to the hinge block.
 2. Rear LED strip: thickness of any old housing still glued to its back. The
    pocket is 3 mm deep, for the 2 mm strip alone; add the backing to `strip_t`.
-3. Front shock tower: whether the two open holes are threaded, or need nuts, and
-   whether the lower screws seat level with the tower's face.
+3. Front shock tower: whether the two open holes are threaded, or need nuts.
 
 ## How this was made
 
 Designed with AI help (Claude) in OpenSCAD. `tools/check.sh` checks for
-OpenSCAD warnings, stray bodies, overhangs and the end plug's fit.
+OpenSCAD warnings, stray bodies, overhangs, the end plug's fit and
+that the front mount leaves the tower's valley open.

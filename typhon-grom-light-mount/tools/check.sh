@@ -18,4 +18,11 @@ for d in 0 1; do
   if grep -q vertex "$t/seat.stl" 2>/dev/null; then v=$(python3 -I volume.py "$t/seat.stl"); else v=0; fi
   echo "end plug overlap, $d mm off: $v mm3"
 done
+# front mount over the tower's valley (want about 0), and moved 2 mm up (want > 0)
+for d in 0 2; do
+  rm -f "$t/valley.stl"
+  openscad "$@" -D "shift=$d" --export-format=asciistl -o "$t/valley.stl" valley.scad >/dev/null 2>&1
+  if grep -q vertex "$t/valley.stl" 2>/dev/null; then v=$(python3 -I volume.py "$t/valley.stl"); else v=0; fi
+  echo "valley covered, mount $d mm up: $v mm2"
+done
 rm -rf "$t"

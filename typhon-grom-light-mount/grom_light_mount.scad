@@ -20,7 +20,7 @@
 // tab and the beam and a knock doesn't peel them apart.
 
 /* [Part] */
-part = "both"; // [both, rear, front, fit_test]
+part = "both"; // [both, rear, front, front_on_tower, fit_test]
 
 include <grom_dims.scad>   // every light and car dimension lives there
 
@@ -42,8 +42,8 @@ plug_clr = 0.15;     // end plug to its opening, each side
 root = 2.5;          // chamfer where the tab meets the back wall
 
 /* [Front] */
-front_sp = 27;       // between the two lights: as wide as the shocks allow
-light_y = 9;         // lights above the open holes
+front_sp = 28;       // between the two lights: as wide as the shocks allow
+light_y = 6.5;       // lights above the open holes: the hoods stay on the tower's arms
 plate_t = 4.0;       // plastic under the screw heads
 hood_wall = 1.9;
 hood_over = 2.5;     // hood in front of the LED's tip
@@ -77,7 +77,7 @@ assert(hs_l / 2 - wire_edge - wire_hole_w >= tab_w / 2, "the wire hole is behind
 assert(win_pitch * (win_n - 1) + win_w <= pk_l, "windows are wider than the strip pocket");
 
 assert(front_sp - hood_od >= finger, "the hoods narrow the valley too much for a finger");
-assert(front_sp / 2 + hood_od / 2 <= shock_in - 0.5, "the hoods foul the shocks");
+assert(front_sp / 2 + hood_od / 2 <= shock_in - 0.8, "the hoods foul the shocks");
 assert(norm([front_sp / 2 - tower_hole_sp / 2, light_y]) >= (hood_od + tower_head_d + head_clr + tower_slot) / 2,
        "the hoods cover the upper screws");
 
@@ -143,7 +143,7 @@ module front_side() {   // the x > 0 half
     union() {
       linear_extrude(plate_t) {
         // below the valley's floor
-        translate([0, hinge_y]) square([web_x + web_t, valley_y - 1 - hinge_y]);
+        translate([0, hinge_y]) square([web_x + web_t, valley_y - 0.6 - hinge_y]);
         // up the tower's arm to the light
         hull() {
           translate([tower_hole_sp / 2, 0]) circle(boss_r);
@@ -170,11 +170,13 @@ module front_side() {   // the x > 0 half
     }
     // lower screws: slots open at the bottom, to drop over the loosened screws
     translate([low_hole_sp / 2, -low_hole_drop, 0]) {
-      hull() for (y = [0, -10]) translate([0, y, -1]) slot(tower_screw_d, tower_slot, plate_t + 2);
+      hull() for (y = [low_slot_up, -10]) translate([0, y, -1]) slot(tower_screw_d, tower_slot, plate_t + 2);
       translate([0, 0, plate_t]) slot(tower_head_d + head_clr, tower_slot, 30);
     }
   }
 }
+
+module tower2d() { polygon(tower_half); mirror([1, 0]) polygon(tower_half); }
 
 module front() {
   front_side();
@@ -195,6 +197,10 @@ module fit_test() {
 if (part == "rear") rear_plate();
 if (part == "front") front();
 if (part == "fit_test") fit_test();
+if (part == "front_on_tower") {
+  color("DimGray") front();
+  color("Firebrick") translate([0, 0, -tower_t]) linear_extrude(tower_t) tower2d();
+}
 if (part == "both") {
   color("DimGray") rear();
   color("DimGray") translate([0, 45, 0]) front();

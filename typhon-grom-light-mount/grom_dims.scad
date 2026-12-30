@@ -41,8 +41,18 @@ tower_hole_sp = 19;   // MEASURED, rounded: centre to centre
 tower_slot = 0.4;     // extra hole length, for print tolerance
 tower_screw_d = 2.9;  // clearance hole for M2.5 (MEASURED)
 tower_head_d = 5.5;   // roomy for an M2.5 cap or button head
-shock_in = 18.9;      // PHOTO, rough: car centreline to the inside of a shock's cap
-valley_y = 0;         // PHOTO, rough: floor of the tower's middle dip, above the open holes' centres
+shock_in = 19.4;      // PHOTO, rough: car centreline to the inside of a shock's cap
+valley_y = -0.4;      // PHOTO: floor of the tower's middle dip, above the open holes' centres
 hinge_y = -10;        // PHOTO, rough: top of the black block under the lower screws
 low_hole_sp = 14;     // MEASURED, approximate: the tower's lower screws, centre to centre
 low_hole_drop = 8;    // MEASURED: from the open holes down to the lower screws
+low_slot_up = 1.0;    // the slots reach this much higher: a photo of a spare tower reads 7.2
+
+// PHOTO: right half of the tower's outline, traced from a spare one on a ruler.
+// Origin midway between the open holes. The face is flat up to y = 4 and leans
+// back above that, so the lights don't touch it.
+tower_t = 3.1;
+tower_half = [[0, -0.4], [3.7, -0.4], [5.0, 0.9], [7.6, 5.1], [11.0, 10.5], [14.8, 12.8], [18.2,
+  14.5], [26.4, 14.6], [27.1, 13.9], [27.1, 9.2], [25.2, 7.6], [19.5, 7.6], [16.8, 6.5],
+  [14.3, 2.0], [8.9, -6.3], [8.2, -8.5], [6.7, -9.2], [5.3, -8.5], [4.6, -5.6], [3.7,
+  -4.9], [0, -4.9]];

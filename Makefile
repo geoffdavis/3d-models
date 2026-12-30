@@ -36,7 +36,8 @@ IMG = rpi-din-mount/images/rpi_din_mount_all.png \
       minka-rf-enclosure/images/tray.png \
       minka-rf-enclosure/images/stack.png \
       typhon-grom-light-mount/images/rear.png \
-      typhon-grom-light-mount/images/front.png
+      typhon-grom-light-mount/images/front.png \
+      typhon-grom-light-mount/images/front_on_tower.png
 
 all: $(STL) $(IMG)
 
@@ -95,6 +96,10 @@ minka-rf-enclosure/images/tray.png: $(MRF)
 typhon-grom-light-mount/stl/%.stl: $(TG) typhon-grom-light-mount/grom_dims.scad
 	@mkdir -p $(@D)
 	$(SCAD) -D 'part="$*"' -o $@ $<
+
+typhon-grom-light-mount/images/front_on_tower.png: $(TG) typhon-grom-light-mount/grom_dims.scad
+	@mkdir -p $(@D)
+	$(PREVIEW) --camera=0,0,0,25,0,15,0 -D 'part="front_on_tower"' -o $@ $<
 
 typhon-grom-light-mount/images/%.png: $(TG) typhon-grom-light-mount/grom_dims.scad
 	@mkdir -p $(@D)
