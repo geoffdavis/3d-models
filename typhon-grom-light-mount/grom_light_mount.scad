@@ -36,12 +36,15 @@ head_clr = 0.5;      // on the head recess's diameter
 /* [Rear] */
 tab_t = 4.5;
 tab_w = 24;
-screw_back = 7.0;    // screw centres to the housing's back wall
+screw_back = 3.5;    // screw centres to the housing's back wall: as close as the screw heads allow
 rib_t = 2.4;
 wall_f = 1.6;        // window face
 wall_b = 2.6;        // back wall, which the gussets push on
 wall_r = 2.2;        // floor, roof and closed end
 plug_clr = 0.15;     // end plug to its opening, each side
+edge_r = 2.0;        // rounding of the housing's edges
+edge_open = 1.0;     // ...but only this far in from the end the strip loads from, where the walls are open
+edge_c = 0.8;        // chamfer along its bottom, which prints without supports
 root = 2.5;          // chamfer where the tab meets the back wall
 
 /* [Front] */
@@ -88,6 +91,7 @@ web_x = (tower_hole_sp + tower_slot + tower_head_d + head_clr) / 2 + 0.3;
 
 mid_gap = rear_hole_sp - rear_slot - head_d - head_clr;
 assert(mid_gap >= rib_t, "no room for the centre gusset between the screw heads");
+assert(screw_back >= (head_d + head_clr) / 2 + 0.3, "the housing blocks the screw heads");
 assert(tab_w / 2 - rib_t >= (rear_hole_sp + rear_slot + head_d + head_clr) / 2,
        "outer gussets foul the screw heads: widen tab_w");
 assert(hs_l / 2 - wire_edge - wire_hole_w >= tab_w / 2, "the wire hole is behind the outer gusset");
@@ -110,20 +114,35 @@ module slot(d, extra, h) {
   hull() for (s = [-1, 1]) translate([s * extra / 2, 0, 0]) cylinder(d = d, h = h);
 }
 
+module housing() {
+  // rx: how far the rounding reaches in from the end
+  module ends(x, rx) for (y = [edge_r, hs_d - edge_r]) translate([x, y, 0]) scale([rx / edge_r, 1, 1]) {
+    cylinder(r1 = edge_r - edge_c, r2 = edge_r, h = edge_c);
+    translate([0, 0, hs_h - edge_r]) sphere(edge_r);
+  }
+  hull() { ends(-hs_l / 2 + edge_r, edge_r); ends(hs_l / 2 - edge_open, edge_open); }
+}
+
+module tab(h) { translate([0, -tab_l / 2 + 1, 0]) rounded([tab_w, tab_l + 2, h], 2.5); }
+
 module rear() {
   difference() {
     union() {
       // housing: back wall at y = 0
-      translate([-hs_l / 2, 0, 0]) cube([hs_l, hs_d, hs_h]);
+      housing();
       // tab
-      translate([0, -tab_l / 2 + 1, 0]) rounded([tab_w, tab_l + 2, tab_t], 2);
+      tab(tab_t);
       // root chamfer
       translate([-tab_w / 2, 0, tab_t - e]) rotate([90, 0, 90])
         linear_extrude(tab_w) polygon([[e, 0], [-root, 0], [e, root]]);
       // gussets: both edges and between the screws
-      for (x = [-(tab_w - rib_t) / 2, 0, (tab_w - rib_t) / 2])
-        translate([x - rib_t / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(rib_t)
-          polygon([[e, 1], [-tab_l + 1, 1], [-tab_l + 1, tab_t], [-screw_back + 2, tab_t + 4.4], [e, hs_h]]);
+      intersection() {
+        tab(hs_h);
+        for (x = [-(tab_w - rib_t) / 2, 0, (tab_w - rib_t) / 2])
+          translate([x - rib_t / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(rib_t)
+            polygon([[e, 1], [-tab_l + 1, 1], [-tab_l + 1, tab_t], [-screw_back + 2, tab_t + 4.4],
+                     [e, hs_h - edge_r], [edge_r, hs_h - edge_r], [edge_r, 1]]);
+      }
     }
     // LED strip pocket, open at the +x end to load it; end_plug() closes it
     translate([-pk_l / 2, wall_b, wall_r]) cube([hs_l, pk_t, pk_h]);
@@ -140,8 +159,9 @@ module rear() {
       translate([0, 0, -1]) slot(screw_d, rear_slot, 30);
       translate([0, 0, rear_grip]) slot(head_d + head_clr, rear_slot, 30);
     }
-    // zip-tie hole for the wires, through the gusset at the open end
-    translate([tab_w / 2 - rib_t - 1, -root - 2.2, tab_t + 0.3]) cube([rib_t + 2, 2, 2.8]);
+    // zip-tie hole for the wires, through the gusset at the open end and on
+    // into the screw head's recess
+    translate([tab_w / 2 - rib_t - 1.6, -2.3, tab_t + 0.3]) cube([rib_t + 3, 1.8, 2.5]);
   }
 }
 

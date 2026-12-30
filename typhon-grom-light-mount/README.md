@@ -13,7 +13,8 @@ match the stock part.
 
 > **Being test-fitted.** The LED strip fits the rear pocket. The first rear print
 > reached too far forward to line up with its screw holes; cutting 1.5 mm off by
-> hand let the screws in, and the tab is now that much shorter. The first front
+> hand let the screws in, and the tab is now that much shorter. The light has since moved
+> 3.5 mm closer to the screws, which isn't printed yet. The first front
 > print fitted, but left a gap behind each light and aimed them upward; the
 > tilted lights and the wedges that fix this aren't printed yet. The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
 > measured, its thickness (2 mm) only roughly. Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
@@ -36,6 +37,10 @@ kit's light appears to have gone. The gussets are on the screw-head side, so the
 tab sits flat on the posts, and they slope down to pass the hinge block just in
 front. The tab ends 2 mm in front of the hole centres (`post_front`) to clear
 that block.
+
+The light sits as close behind the screws as their heads allow (`screw_back`),
+and reaches 10.7 mm behind the hole centres. Its edges are rounded so they catch
+less.
 
 The wires leave through the back wall, 2 mm from the end, so a crash can't catch
 them as easily. The hole starts as a slot, so the strip slides in from the open
