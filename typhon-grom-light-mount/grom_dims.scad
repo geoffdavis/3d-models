@@ -35,18 +35,14 @@ led_d = 5.0;          // nominal lens diameter
 led_flange_d = 5.8;   // nominal
 led_flange_t = 1.0;   // nominal
 led_len = 8.6;        // nominal: flange base to tip
-front_sp = 60;        // PLACEHOLDER: between the two lights
 
 /* [Front shock tower: two open holes, and two screws below them] */
 tower_hole_sp = 19;   // MEASURED, rounded: centre to centre
 tower_slot = 0.4;     // extra hole length, for print tolerance
 tower_screw_d = 2.9;  // clearance hole for M2.5 (MEASURED)
 tower_head_d = 5.5;   // roomy for an M2.5 cap or button head
-shock_in = 20;        // PHOTO, rough: car centreline to the inside of a shock
-shock_fwd = 11;       // shock bolt heads in front of the tower's face where the mount bolts on: about
-                      //   9.5, from a photo scaled by a MEASURED 15.55 (bolt head to the back of the
-                      //   tower's end), plus 1.5 for the error in that
-bumper_fwd = 24;      // PHOTO, rough: bumper's front edge in front of the tower's face; the metal
-                      //   skid plate reaches further
+shock_in = 18.9;      // PHOTO, rough: car centreline to the inside of a shock's cap
+valley_y = 0;         // PHOTO, rough: floor of the tower's middle dip, above the open holes' centres
+hinge_y = -10;        // PHOTO, rough: top of the black block under the lower screws
 low_hole_sp = 14;     // MEASURED, approximate: the tower's lower screws, centre to centre
 low_hole_drop = 8;    // MEASURED: from the open holes down to the lower screws

@@ -9,7 +9,7 @@ for p in rear front fit_test; do
   if [ -n "$w" ]; then echo "$p: $w"; else echo "$p: no OpenSCAD warnings"; fi
   python3 -I overhangs.py "$t/$p.stl"
 done
-echo "bodies: want 2, 1 and 5"
+echo "bodies: want 2, 1 and 3"
 python3 -I bodies.py "$t/rear.stl" "$t/front.stl" "$t/fit_test.stl"
 # end plug in its seat (want 0), and moved 1 mm up (want > 0)
 for d in 0 1; do

@@ -96,11 +96,6 @@ typhon-grom-light-mount/stl/%.stl: $(TG) typhon-grom-light-mount/grom_dims.scad
 	@mkdir -p $(@D)
 	$(SCAD) -D 'part="$*"' -o $@ $<
 
-# seen from the front, which prints face down
-typhon-grom-light-mount/images/front.png: $(TG) typhon-grom-light-mount/grom_dims.scad
-	@mkdir -p $(@D)
-	$(PNG) --camera=0,0,0,235,0,25,0 -D 'part="front"' -o $@ $<
-
 typhon-grom-light-mount/images/%.png: $(TG) typhon-grom-light-mount/grom_dims.scad
 	@mkdir -p $(@D)
 	$(PNG) --camera=0,0,0,55,0,25,0 -D 'part="$*"' -o $@ $<

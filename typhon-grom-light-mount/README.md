@@ -10,7 +10,7 @@ light kit.
 > **Not printed yet.** The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
 > measured, its thickness (2 mm) only roughly. Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
 > photos of the broken kit parts; those marked `PLACEHOLDER` are guesses.
-> Measure them, then print `fit_test.stl` before the full parts.
+> Check them against your car before driving.
 
 ## Rear
 
@@ -36,34 +36,34 @@ beside them.
 
 ## Front
 
-A bar with two separate 5 mm LEDs, 60 mm apart (`front_sp`), so you can see
-which way the car points. The kit's three LEDs are only about 7 mm apart. The
-bar bolts to the two open holes in the front shock tower and to the two screws
-below them, so a hit can't twist it as easily. The lower screws need to be about
-4 mm longer than the originals. (`four_screws = false` uses only the open
-holes.) The bar stands forward of the shocks (`shock_fwd`), because there is only
-about 40 mm between them. Each LED sits 2.5 mm inside the bar. Judging by a photo, the bar's face is about level
-with the bumper's front edge, so the bumper shares a head-on hit.
+Two separate 5 mm LEDs, 27 mm apart, one on each arm of the V-shaped shock
+tower, so you can see which way the car points. The kit's three LEDs are only
+about 7 mm apart. The lights sit between the shocks, which limits how far apart
+they can go, and the plate that joins them stays below the V so a finger can
+still reach through to the body latch. There is about 18 mm between the hoods.
 
-Push the LEDs in from the back, lay the wires in the grooves, and glue them in.
-Bare LEDs need a resistor each, sized for your supply; prewired ones usually
-have it. The screws go in from the front, down the four deep holes, with 4 mm of
-plastic under their heads. A 0.3 mm skin covers each screw hole so it prints
-without support: push the screw through it.
+It bolts to the tower's two open holes and to the two screws below them. The
+lower pair are slots: loosen those screws and drop the mount over them. They
+need to be about 4 mm longer than the originals. A brace runs from each hood
+down to the plate, and each LED sits 2.5 mm inside its hood.
 
-**Not checked:** whether the lower screws seat level with the tower's face, and
-clearance to the bumper mount below them and to the shocks as they move. The body
-shell's nose ends behind the tower, so it is out of the way.
+Push the LEDs in from the back, lead the wires up out of the grooves, and glue
+them in. Bare LEDs need a resistor each, sized for your supply; prewired ones
+usually have it.
+
+**Not checked:** whether the lower screws seat level with the tower's face,
+clearance to the shocks as they move, and to the black block below the lower
+screws.
 
 ## Parts
 
 | File | Notes |
 | --- | --- |
-| `fit_test.stl` | thin plates for the rear and tower screw spacings, the end of the strip pocket with its plug, and one LED socket |
+| `fit_test.stl` | rear only: a thin plate for the screw spacing, and the end of the strip pocket with its plug |
 | `rear.stl` | mount, printed on the tab's underside, and its end plug |
-| `front.stl` | prints face down |
+| `front.stl` | prints on its back; small enough to use as its own fit test |
 
-No supports. Printed this way up, the layers run along the tab and the beam.
+No supports. Printed this way up, the layers run along the tab and the front plate.
 Suggested, untested: PETG or TPU, 4 or more walls.
 
 ## Measure first
