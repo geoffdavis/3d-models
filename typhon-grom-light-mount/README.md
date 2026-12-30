@@ -15,7 +15,7 @@ match the stock part.
 > reached too far forward to line up with its screw holes; cutting 1.5 mm off by
 > hand let the screws in, and the tab is now that much shorter. The first front
 > print fitted, but left a gap behind each light and aimed them upward; the
-> tilted lights and the pads that fix this aren't printed yet. The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
+> tilted lights and the wedges that fix this aren't printed yet. The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
 > measured, its thickness (2 mm) only roughly. Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
 > photos of the broken kit parts; those marked `PLACEHOLDER` are guesses.
 > Check them against your car before driving.
@@ -64,13 +64,13 @@ lower pair are slots: loosen those screws and drop the mount over them. They
 need to be about 4 mm longer than the originals. A brace runs from each hood
 down to the plate, and each LED sits 2 mm inside its hood.
 
-The tower is flat around the four holes, then its arms bend back. Two wedge
-pads (orange above) fill that gap behind the lights, so a knock pushes the lights
-against the tower.
+The tower is flat around the four holes, then its arms bend back. Wedges on the
+back of the mount follow that bend, so a knock pushes the lights against the
+tower.
 
-Push the LEDs in from the back, lead the wires out through the grooves, and glue a
-pad behind each one. Its ring goes into the LED's hole and its slot lines up with
-the groove. The pad also keeps the LED's legs off the metal.
+Push the LEDs in from the back and lay their wires in the grooves. Put heat
+shrink on the legs, then fill the hole behind each LED with hot glue: that holds
+it in and keeps its legs off the metal tower.
 
 The wires leave down and outward, where the tower's arms shield them in a flip,
 and both pairs come out on the same side. One light's exit is at 7 o'clock seen
@@ -96,10 +96,10 @@ below the lower screws.
 | --- | --- |
 | `fit_test.stl` | rear only: a thin plate for the screw spacing, and the end of the strip pocket with its plug |
 | `rear.stl` | mount, printed on the tab's underside, and its end plug |
-| `front.stl` | prints on its back; small enough to use as its own fit test |
-| `pads.stl` | the left and right pads for behind the front lights, printed on their sloped faces |
+| `front.stl` | prints on its back, standing on the wedges; needs supports, from the bed only |
+| `front_flat.stl` | the same without the wedges, so it needs no supports but leaves the gap behind the lights |
 
-No supports. Printed this way up, the layers run along the tab and the front plate.
+Only `front.stl` needs supports. Printed this way up, the layers run along the tab and the front plate.
 Suggested, untested: PETG or TPU, 4 or more walls.
 
 ## Measure first
@@ -112,5 +112,5 @@ Suggested, untested: PETG or TPU, 4 or more walls.
 ## How this was made
 
 Designed with AI help (Claude) in OpenSCAD. `tools/check.sh` checks for
-OpenSCAD warnings, stray bodies, overhangs, the end plug's and pads'
-fit, and that the front mount leaves room for a finger in the tower's valley.
+OpenSCAD warnings, stray bodies, overhangs, the end plug's fit,
+that the front mount clears the tower, and that it leaves room for a finger in the tower's valley.
