@@ -67,7 +67,7 @@ lights tip down by the same amount to shine level. Change `face_lean` in
 It bolts to the tower's two open holes and to the two screws below them. The
 lower pair are slots: loosen those screws and drop the mount over them. They
 need to be about 4 mm longer than the originals. A brace runs from each hood
-down to the plate, and each LED's tip sits about 0.5 mm inside its hood.
+down to the plate, and each LED's tip sits 1 mm inside its hood.
 
 The tower is flat around the four holes, then its arms bend back. Wedges on the
 back of the mount follow that bend, so a knock pushes the lights against the
