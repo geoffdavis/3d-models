@@ -14,7 +14,7 @@
 // front: a bar holding two 5 mm LEDs wide apart, standing in front of the shocks on
 //        a block that bolts to the two open holes in the shock tower and, through a
 //        braced foot, to the two screws below them. Each LED sits
-//        3.5 mm inside the bar. Modelled face down, as printed: x across the car,
+//        2.5 mm inside the bar. Modelled face down, as printed: x across the car,
 //        z = 0 is the front face, +z points back at the car and -y is down.
 // Both print as modelled, without supports, so layers run along the
 // tab and the beam and a knock doesn't peel them apart.
@@ -44,9 +44,9 @@ root = 2.5;          // chamfer where the tab meets the back wall
 /* [Front] */
 beam_h = 12;
 beam_end = 6.5;      // bar past each LED's centre
-hood_over = 3.5;     // bar in front of the LED's tip
+hood_over = 2.5;     // bar in front of the LED's tip
 back_over = 1.5;     // bar behind the LED's flange
-shock_clr = 2.0;     // bar to the front of the shocks
+shock_clr = 1.5;     // bar to the front of the shocks
 block_w = 32;
 block_h = 10;
 four_screws = true;  // also use the tower's lower screws (4 mm longer ones)
@@ -79,6 +79,7 @@ assert(tab_w / 2 - rib_t >= (rear_hole_sp + rear_slot + head_d + head_clr) / 2,
 assert(hs_l / 2 - wire_edge - wire_hole_w >= tab_w / 2, "the wire hole is behind the outer gusset");
 assert(win_pitch * (win_n - 1) + win_w <= pk_l, "windows are wider than the strip pocket");
 assert(block_w / 2 + flare <= shock_in - 1, "the front block fouls the shocks");
+assert(front_t <= bumper_fwd + 1.5, "the bar sticks out past the bumper");
 assert(four_screws || block_h / 2 < low_hole_drop - head_d / 2, "the front block fouls the screws below the open holes");
 
 module rounded(size, r) {

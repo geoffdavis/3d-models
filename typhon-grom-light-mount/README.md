@@ -42,7 +42,8 @@ bar bolts to the two open holes in the front shock tower and to the two screws
 below them, so a hit can't twist it as easily. The lower screws need to be about
 4 mm longer than the originals. (`four_screws = false` uses only the open
 holes.) The bar stands forward of the shocks (`shock_fwd`), because there is only
-about 40 mm between them. Each LED sits 3.5 mm inside the bar, which takes the hit first.
+about 40 mm between them. Each LED sits 2.5 mm inside the bar. Judging by a photo, the bar's face is about level
+with the bumper's front edge, so the bumper shares a head-on hit.
 
 Push the LEDs in from the back, lay the wires in the grooves, and glue them in.
 Bare LEDs need a resistor each, sized for your supply; prewired ones usually
@@ -51,7 +52,8 @@ plastic under their heads. A 0.3 mm skin covers each screw hole so it prints
 without support: push the screw through it.
 
 **Not checked:** whether the lower screws seat level with the tower's face, and
-clearance to the bumper mount below them, to the body shell, and to the shocks as they move.
+clearance to the bumper mount below them and to the shocks as they move. The body
+shell's nose ends behind the tower, so it is out of the way.
 
 ## Parts
 
@@ -71,8 +73,7 @@ Suggested, untested: PETG or TPU, 4 or more walls.
    pocket is 3 mm deep, for the 2 mm strip alone; add the backing to `strip_t`.
 3. Front shock tower: whether the two open holes are threaded, or need nuts, and
    whether the lower screws seat level with the tower's face.
-4. How far the shocks stick out in front of the tower, and how much room the
-   body leaves there.
+4. How far the shocks' bolt heads stick out in front of the tower's face.
 
 ## How this was made
 
