@@ -73,7 +73,6 @@ Suggested, untested: PETG or TPU, 4 or more walls.
    pocket is 3 mm deep, for the 2 mm strip alone; add the backing to `strip_t`.
 3. Front shock tower: whether the two open holes are threaded, or need nuts, and
    whether the lower screws seat level with the tower's face.
-4. How far the shocks' bolt heads stick out in front of the tower's face.
 
 ## How this was made
 

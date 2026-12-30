@@ -43,7 +43,9 @@ tower_slot = 0.4;     // extra hole length, for print tolerance
 tower_screw_d = 2.9;  // clearance hole for M2.5 (MEASURED)
 tower_head_d = 5.5;   // roomy for an M2.5 cap or button head
 shock_in = 20;        // PHOTO, rough: car centreline to the inside of a shock
-shock_fwd = 11;       // PHOTO, rough (about 10 to 11): shock bolt heads in front of the tower's face
+shock_fwd = 11;       // shock bolt heads in front of the tower's face where the mount bolts on: about
+                      //   9.5, from a photo scaled by a MEASURED 15.55 (bolt head to the back of the
+                      //   tower's end), plus 1.5 for the error in that
 bumper_fwd = 24;      // PHOTO, rough: bumper's front edge in front of the tower's face; the metal
                       //   skid plate reaches further
 low_hole_sp = 14;     // MEASURED, approximate: the tower's lower screws, centre to centre
