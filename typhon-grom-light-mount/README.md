@@ -1,0 +1,70 @@
+# Arrma Typhon Grom light mounts
+
+| Rear | Front |
+| --- | --- |
+| ![Rear mount](images/rear.png) | ![Front mount](images/front.png) |
+
+Front and rear LED mounts meant to survive crashes that broke an off-the-shelf
+light kit.
+
+> **Not printed yet.** Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
+> photos of the broken kit parts; those marked `PLACEHOLDER` are guesses.
+> Measure them, then print `fit_test.stl` before the full parts.
+
+## Rear
+
+Takes the LED strip out of the kit's eight-window tail light. The kit's bracket
+tore through both screw holes and cracked where its tab met the housing, so:
+
+- three gussets tie the tab to a solid back wall;
+- the tab is 4.5 mm thick, with the screw heads recessed to leave 3 mm under
+  them, so the original screws may still reach;
+- there is more plastic around the screw holes, which are slotted by 1 mm
+  because their spacing is only known from a photo.
+
+The gussets are on the screw-head side, so the tab still sits flat on the car.
+That puts the housing above the tab, where the kit's appears to hang below it:
+check that it clears the wing. Slide the strip in from the open end, hold it
+with a dab of hot glue or silicone, and zip-tie the wires to the hole in the
+gusset beside it.
+
+## Front
+
+A bar with two separate 5 mm LEDs, 60 mm apart (`front_sp`), so you can see
+which way the car points. The kit's three LEDs are only about 7 mm apart. The
+bar bolts to the two open holes in the front shock tower and stands forward of
+the shocks (`shock_fwd`), because there is only about 40 mm between them. Each
+LED sits 3.5 mm inside the bar, which takes the hit first.
+
+Push the LEDs in from the back, lay the wires in the grooves, and glue them in.
+Bare LEDs need a resistor each, sized for your supply; prewired ones usually
+have it. The screws go in from the front, down the two deep holes, with 4 mm of
+plastic under their heads. A 0.3 mm skin covers each screw hole so it prints
+without support: push the screw through it.
+
+**Not checked:** clearance to the body shell, and to the shocks as they move.
+
+## Parts
+
+| File | Notes |
+| --- | --- |
+| `fit_test.stl` | thin plates for the rear and tower screw spacings, a slice of the strip pocket and one LED socket |
+| `rear.stl` | prints on the tab's underside |
+| `front.stl` | prints face down |
+
+No supports. Printed this way up, the layers run along the tab and the beam.
+Suggested, untested: PETG or TPU, 4 or more walls.
+
+## Measure first
+
+1. Rear screws: spacing, thread, head diameter, length.
+2. Rear LED strip: length, height, and thickness with its solder joints.
+3. Front shock tower: spacing and diameter of the two open holes, and whether
+   they are threaded.
+4. How far the shocks stick out in front of the tower, and how much room the
+   body leaves there.
+
+## How this was made
+
+Designed with AI help (Claude) in OpenSCAD. `tools/check.sh` checks for
+OpenSCAD warnings, stray bodies and overhangs.

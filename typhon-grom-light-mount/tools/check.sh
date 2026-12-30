@@ -1,0 +1,14 @@
+#!/bin/sh
+# OpenSCAD warning, single-body and overhang checks for the light mounts.
+# usage: tools/check.sh [extra openscad args, e.g. --backend=manifold]
+cd "$(dirname "$0")" || exit 1
+t=$(mktemp -d)
+for p in rear front fit_test; do
+  openscad "$@" -D "part=\"$p\"" --export-format=asciistl -o "$t/$p.stl" ../grom_light_mount.scad >"$t/log" 2>&1 || cat "$t/log"
+  w=$(grep -E 'WARNING|ERROR' "$t/log")
+  if [ -n "$w" ]; then echo "$p: $w"; else echo "$p: no OpenSCAD warnings"; fi
+  python3 -I overhangs.py "$t/$p.stl"
+done
+echo "bodies: want 1, 1 and 4"
+python3 -I bodies.py "$t/rear.stl" "$t/front.stl" "$t/fit_test.stl"
+rm -rf "$t"
