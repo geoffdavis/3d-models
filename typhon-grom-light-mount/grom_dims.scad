@@ -38,7 +38,7 @@ led_len = 8.6;        // nominal: flange base to tip
 front_sp = 60;        // PLACEHOLDER: between the two lights
 
 /* [Front shock tower: the two open holes in its front face] */
-tower_hole_sp = 19.14; // MEASURED: centre to centre (21.48 over the outsides, 16.79 between the insides)
+tower_hole_sp = 19;   // MEASURED, rounded: centre to centre
 tower_slot = 0.4;     // extra hole length, for print tolerance
 tower_screw_d = 2.9;  // clearance hole for M2.5 (MEASURED)
 tower_head_d = 5.5;   // roomy for an M2.5 cap or button head
