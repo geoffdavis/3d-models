@@ -36,7 +36,7 @@ win_h = 4.0;          // PHOTO
 led_d = 5.0;          // nominal lens diameter
 led_flange_d = 5.8;   // nominal
 led_flange_t = 1.0;   // nominal
-led_len = 8.6;        // nominal: flange base to tip
+led_len = 8.1;        // TEST FIT: flange base to tip, from how far back the LEDs sat in a print (nominal 8.6)
 
 /* [Front shock tower: two open holes, and two screws below them] */
 tower_hole_sp = 19;   // MEASURED, rounded: centre to centre
