@@ -7,7 +7,8 @@
 Front and rear LED mounts meant to survive crashes that broke an off-the-shelf
 light kit.
 
-> **Not printed yet.** Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
+> **Not printed yet.** The rear screw spacing (10 mm, M2.5) is measured. Sizes
+> marked `PHOTO` in `grom_dims.scad` are scaled off
 > photos of the broken kit parts; those marked `PLACEHOLDER` are guesses.
 > Measure them, then print `fit_test.stl` before the full parts.
 
@@ -20,7 +21,7 @@ tore through both screw holes and cracked where its tab met the housing, so:
 - the tab is 4.5 mm thick, with the screw heads recessed to leave 3 mm under
   them, so the original screws may still reach;
 - the tab is wider, 24 mm against about 18, for more plastic beside the holes.
-  They are slotted by 1 mm because their spacing is only known from photos.
+  They fit M2.5 screws 10 mm apart.
 
 It screws to the tops of the two gearbox posts below the wing mount, where the
 kit's light appears to have gone. The gussets are on the screw-head side, so the
@@ -58,8 +59,7 @@ Suggested, untested: PETG or TPU, 4 or more walls.
 
 ## Measure first
 
-1. Rear post holes: spacing, screw size and length, head diameter, and distance
-   forward to the hinge block.
+1. Rear post holes: screw length, and distance forward to the hinge block.
 2. Rear LED strip: length, height, and thickness with its solder joints.
 3. Front shock tower: spacing and diameter of the two open holes, and whether
    they are threaded.

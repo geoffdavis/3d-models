@@ -4,14 +4,15 @@
 // https://creativecommons.org/licenses/by-sa/4.0/
 
 // Light and car dimensions (mm) for the Typhon Grom light mounts.
+// MEASURED    = measured on the car
 // PHOTO       = scaled off a photo of the kit's broken part on a ruler, +-0.5 or so
 // PLACEHOLDER = a guess: measure it before printing the full part
 
 /* [Rear mounting screws] */
-rear_hole_sp = 10.2;  // PHOTO: centre to centre, from the broken tab; the gearbox posts agree
-rear_slot = 1.0;      // extra hole length across the car, to absorb the error in rear_hole_sp
-screw_d = 2.9;        // PHOTO: clearance hole, suits M2.5
-head_d = 5.5;         // PLACEHOLDER: screw head
+rear_hole_sp = 10.0;  // MEASURED: centre to centre
+rear_slot = 0.4;      // extra hole length across the car, for print tolerance
+screw_d = 2.9;        // clearance hole for M2.5 (MEASURED: the car's screws)
+head_d = 5.5;         // roomy for an M2.5 cap or button head (about 4.5 to 5)
 post_front = 3.5;     // PLACEHOLDER: from the post holes forward to the hinge block (kit tab: ~2.8)
 rear_grip = 3.0;      // PLACEHOLDER: plastic under the head; keep near the kit's tab thickness
                       //   so the original screws still reach
@@ -35,7 +36,7 @@ front_sp = 60;        // PLACEHOLDER: between the two lights
 /* [Front shock tower: the two open holes in its front face] */
 tower_hole_sp = 19;   // PHOTO, rough (+-2): centre to centre
 tower_slot = 2.0;     // extra hole length, to absorb the error in tower_hole_sp
-tower_screw_d = 2.9;  // PLACEHOLDER: clearance hole
+tower_screw_d = 2.9;  // PLACEHOLDER: clearance hole, assuming M2.5 here too
 tower_head_d = 5.5;   // PLACEHOLDER: screw head
 shock_in = 20;        // PHOTO, rough: car centreline to the inside of a shock
 shock_fwd = 14;       // PLACEHOLDER: how far the shocks stick out in front of the tower's face
