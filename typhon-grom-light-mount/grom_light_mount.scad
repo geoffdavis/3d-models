@@ -24,7 +24,8 @@ part = "both"; // [both, rear, front, fit_test]
 include <grom_dims.scad>   // every light and car dimension lives there
 
 /* [Fit] */
-strip_clr = 0.6;     // total, around the strip in its pocket
+strip_clr = 0.6;     // total, on the strip's length and height in its pocket
+strip_t_clr = 1.0;   // on its thickness: room for solder joints and glue behind it
 led_clr = 0.3;       // on the LED bore's diameter
 head_clr = 0.5;      // on the head recess's diameter
 
@@ -57,7 +58,7 @@ e = 0.01;
 
 pk_l = strip_l + strip_clr;
 pk_h = strip_h + strip_clr;
-pk_t = strip_t + strip_clr;
+pk_t = strip_t + strip_t_clr;
 hs_l = pk_l + 2 * wall_r;
 hs_d = wall_f + pk_t + wall_b;
 hs_h = pk_h + 2 * wall_r;
