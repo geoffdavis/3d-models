@@ -30,7 +30,7 @@ include <grom_dims.scad>   // every light and car dimension lives there
 /* [Fit] */
 strip_clr = 0.6;     // total, on the strip's length and height in its pocket
 strip_t_clr = 1.0;   // on its thickness: room for solder joints and glue behind it
-led_clr = 0.3;       // on the LED bore's diameter
+led_clr = 0.6;       // on the LED bore's diameter. TEST FIT: 0.3 didn't let the LEDs slide far enough forward
 head_clr = 0.5;      // on the head recess's diameter
 
 /* [Rear] */
@@ -55,9 +55,9 @@ front_sp = 28;       // between the two lights: as wide as the shocks allow
 aim = face_lean;     // degrees the lights tip down from the plate, to shine level on the car
 tip_y = 6.5;         // front end of the hoods above the open holes, to clear their screws
 plate_t = 4.0;       // plastic under the screw heads
-hood_wall = 1.9;
-hood_over = 2.0;     // hood in front of the LED's tip
-flange_z = 1.5;      // LED flange above the back face
+hood_wall = 1.75;
+hood_over = 0.5;     // hood in front of the LED's tip
+flange_z = 3.0;      // LED flange above the back face: sets how far forward the LED sits
 boss_r = 4.2;        // around the open holes
 web_t = 2.6;         // brace from each hood down the outside of the plate
 web_h = 7.0;         // ...and its height at the hood
@@ -97,6 +97,7 @@ assert(tab_w / 2 - rib_t >= (rear_hole_sp + rear_slot + head_d + head_clr) / 2,
 assert(hs_l / 2 - wire_edge - wire_hole_w >= tab_w / 2, "the wire hole is behind the outer gusset");
 assert(win_pitch * (win_n - 1) + win_w <= pk_l, "windows are wider than the strip pocket");
 
+assert(led_d + led_clr < led_flange_d, "the LED's flange has nothing to stop on");
 assert(front_sp - hood_od >= finger, "the hoods narrow the valley too much for a finger");
 assert(front_sp / 2 + hood_od / 2 <= shock_in - 0.8, "the hoods foul the shocks");
 assert(norm([front_sp / 2 - tower_hole_sp / 2, tip_y]) >= (hood_od + tower_head_d + head_clr + tower_slot) / 2,
@@ -240,6 +241,8 @@ module front_side(side = 1, wedges = true) {   // the x > 0 half; side = -1 is t
       cylinder(d = led_d + led_clr, h = hood_h + 20);
       // flange seat, loaded from the back
       cylinder(d = led_flange_d + led_clr, h = 10 + flange_z + led_flange_t);
+      // sloped stop: a flat one would sag in printing and catch the flange early
+      translate([0, 0, 10 + flange_z + led_flange_t - e]) cylinder(d1 = led_flange_d + led_clr, d2 = led_d + led_clr, h = 0.4);
     }
     translate([0, 0, -10]) linear_extrude(10 + wire_h) wire2d(side);
     // upper screws, with room above the plate for their heads
