@@ -22,6 +22,9 @@ strip_l = 28.64;      // MEASURED: length
 strip_h = 5.73;       // MEASURED: height
 strip_t = 2.0;        // MEASURED, approximate: thickness of the bare strip; add any old housing
                       //   still glued to its back
+wire_edge = 2.0;      // MEASURED, approximate: wire hole to the housing's short edge
+wire_hole_w = 2.5;    // PLACEHOLDER: wire hole along the housing
+wire_hole_h = 3.0;    // PLACEHOLDER: ...and its height, for the two wires
 win_n = 8;            // PHOTO
 win_pitch = 3.45;     // PHOTO
 win_w = 2.4;          // PHOTO

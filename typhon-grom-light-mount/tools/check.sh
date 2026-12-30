@@ -1,5 +1,5 @@
 #!/bin/sh
-# OpenSCAD warning, single-body and overhang checks for the light mounts.
+# OpenSCAD warning, single-body, overhang and plug fit checks for the light mounts.
 # usage: tools/check.sh [extra openscad args, e.g. --backend=manifold]
 cd "$(dirname "$0")" || exit 1
 t=$(mktemp -d)
@@ -9,6 +9,13 @@ for p in rear front fit_test; do
   if [ -n "$w" ]; then echo "$p: $w"; else echo "$p: no OpenSCAD warnings"; fi
   python3 -I overhangs.py "$t/$p.stl"
 done
-echo "bodies: want 1, 1 and 4"
+echo "bodies: want 2, 1 and 5"
 python3 -I bodies.py "$t/rear.stl" "$t/front.stl" "$t/fit_test.stl"
+# end plug in its seat (want 0), and moved 1 mm up (want > 0)
+for d in 0 1; do
+  rm -f "$t/seat.stl"
+  openscad "$@" -D "shift=$d" --export-format=asciistl -o "$t/seat.stl" seat.scad >/dev/null 2>&1
+  if grep -q vertex "$t/seat.stl" 2>/dev/null; then v=$(python3 -I volume.py "$t/seat.stl"); else v=0; fi
+  echo "end plug overlap, $d mm off: $v mm3"
+done
 rm -rf "$t"

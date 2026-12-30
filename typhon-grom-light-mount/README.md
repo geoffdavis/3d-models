@@ -26,9 +26,13 @@ tore through both screw holes and cracked where its tab met the housing, so:
 It screws to the tops of the two gearbox posts below the wing mount, where the
 kit's light appears to have gone. The gussets are on the screw-head side, so the
 tab sits flat on the posts, and they slope down to pass the hinge block just in
-front. **Not checked:** clearance to that block. Slide the strip in from the open end, hold it
-with a dab of hot glue or silicone, and zip-tie the wires to the hole in the
-gusset beside it.
+front. **Not checked:** clearance to that block.
+
+The wires leave through the back wall, 2 mm from the end, so a crash can't catch
+them as easily. The hole starts as a slot, so the strip slides in from the open
+end with its wires still attached. Then glue in the small end plug, which holds
+the strip and closes the slot. Zip-tie the wires to the hole in the gusset
+beside them.
 
 ## Front
 
@@ -50,8 +54,8 @@ without support: push the screw through it.
 
 | File | Notes |
 | --- | --- |
-| `fit_test.stl` | thin plates for the rear and tower screw spacings, a slice of the strip pocket and one LED socket |
-| `rear.stl` | prints on the tab's underside |
+| `fit_test.stl` | thin plates for the rear and tower screw spacings, the end of the strip pocket with its plug, and one LED socket |
+| `rear.stl` | mount, printed on the tab's underside, and its end plug |
 | `front.stl` | prints face down |
 
 No supports. Printed this way up, the layers run along the tab and the beam.
@@ -70,4 +74,4 @@ Suggested, untested: PETG or TPU, 4 or more walls.
 ## How this was made
 
 Designed with AI help (Claude) in OpenSCAD. `tools/check.sh` checks for
-OpenSCAD warnings, stray bodies and overhangs.
+OpenSCAD warnings, stray bodies, overhangs and the end plug's fit.

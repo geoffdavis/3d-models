@@ -37,6 +37,7 @@ rib_t = 2.4;
 wall_f = 1.6;        // window face
 wall_b = 2.6;        // back wall, which the gussets push on
 wall_r = 2.2;        // floor, roof and closed end
+plug_clr = 0.15;     // end plug to its opening, each side
 root = 2.5;          // chamfer where the tab meets the back wall
 
 /* [Front] */
@@ -70,6 +71,7 @@ mid_gap = rear_hole_sp - rear_slot - head_d - head_clr;
 assert(mid_gap >= rib_t, "no room for the centre gusset between the screw heads");
 assert(tab_w / 2 - rib_t >= (rear_hole_sp + rear_slot + head_d + head_clr) / 2,
        "outer gussets foul the screw heads: widen tab_w");
+assert(hs_l / 2 - wire_edge - wire_hole_w >= tab_w / 2, "the wire hole is behind the outer gusset");
 assert(win_pitch * (win_n - 1) + win_w <= pk_l, "windows are wider than the strip pocket");
 assert(block_w / 2 + flare <= shock_in - 1, "the front block fouls the shocks");
 assert(block_h / 2 < low_head, "the front block fouls the screws below the open holes");
@@ -97,8 +99,12 @@ module rear() {
         translate([x - rib_t / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(rib_t)
           polygon([[e, 1], [-tab_l + 1, 1], [-tab_l + 1, tab_t], [-screw_back + 2, tab_t + 4.4], [e, hs_h]]);
     }
-    // LED strip pocket, open at the +x end
+    // LED strip pocket, open at the +x end to load it; end_plug() closes it
     translate([-pk_l / 2, wall_b, wall_r]) cube([hs_l, pk_t, pk_h]);
+    // wires leave through the back wall. The slot is open to the end so the
+    // strip slides in with its wires attached; the plug makes it a closed hole
+    translate([hs_l / 2 - wire_edge - wire_hole_w, -e, (hs_h - wire_hole_h) / 2])
+      cube([wire_edge + wire_hole_w + 1, wall_b + 1, wire_hole_h]);
     // windows
     for (i = [0 : win_n - 1])
       translate([(i - (win_n - 1) / 2) * win_pitch - win_w / 2, hs_d - wall_f - e, (hs_h - win_h) / 2])
@@ -111,6 +117,20 @@ module rear() {
     // zip-tie hole for the wires, through the gusset at the open end
     translate([tab_w / 2 - rib_t - 1, -root - 2.2, tab_t + 0.3]) cube([rib_t + 2, 2, 2.8]);
   }
+}
+
+// Fills the pocket's open end and the outer part of the wire slot. Prints flat.
+module end_plug() {
+  c = plug_clr;
+  linear_extrude(wire_edge) {
+    translate([c, c]) square([pk_t - 2 * c, pk_h - 2 * c]);
+    translate([-wall_b, (pk_h - wire_hole_h) / 2 + c]) square([wall_b + 1, wire_hole_h - 2 * c]);
+  }
+}
+
+module rear_plate() {
+  rear();
+  translate([hs_l / 2 + 8, 0, 0]) end_plug();
 }
 
 module front() {
@@ -144,14 +164,15 @@ module front() {
   }
 }
 
-// Thin plates for the rear and tower screw spacings, a slice of the strip
-// pocket, and one end of the front bar.
+// Thin plates for the rear and tower screw spacings, the open end of the strip
+// pocket with its plug, and one end of the front bar.
 module fit_test() {
   intersection() { rear(); translate([-50, -50.05, 0]) cube([100, 50, 1.6]); }
   translate([-8, 8, 0]) intersection() {
-    translate([-hs_l / 2 + 12, 0, 0]) rear();
-    translate([0, 0.05, 0]) cube([8, 20, 30]);
+    translate([-hs_l / 2 + 9, 0, 0]) rear();
+    translate([0, 0.05, 0]) cube([10, 20, 30]);
   }
+  translate([-20, 8, 0]) end_plug();
   translate([-front_sp / 2 + 14, 14, 0]) intersection() {
     front();
     translate([front_sp / 2 - 6, -20, -1]) cube([20, 40, 40]);
@@ -162,7 +183,7 @@ module fit_test() {
   }
 }
 
-if (part == "rear") rear();
+if (part == "rear") rear_plate();
 if (part == "front") front();
 if (part == "fit_test") fit_test();
 if (part == "both") {
