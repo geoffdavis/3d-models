@@ -23,9 +23,9 @@ strip_h = 5.73;       // MEASURED: height
 strip_t = 2.0;        // MEASURED, approximate: thickness of the bare strip; add any old housing
                       //   still glued to its back
 win_n = 8;            // PHOTO
-win_pitch = 3.6;      // PHOTO
-win_w = 2.6;          // PHOTO
-win_h = 3.4;          // PHOTO
+win_pitch = 3.45;     // PHOTO
+win_w = 2.4;          // PHOTO
+win_h = 4.0;          // PHOTO
 
 /* [Front LEDs: two 5 mm round LEDs] */
 led_d = 5.0;          // nominal lens diameter
