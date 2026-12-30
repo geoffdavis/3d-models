@@ -38,6 +38,10 @@ led_flange_d = 5.8;   // nominal
 led_flange_t = 1.0;   // nominal
 led_len = 8.1;        // TEST FIT: flange base to tip, from how far back the LEDs sat in a print (nominal 8.6)
 
+bundle_d = 3.89;      // MEASURED: the wires of one LED where they are heat-shrunk over the resistor
+bundle_l = 20;        // MEASURED: ...and how far that reaches from the LED. Beside the resistor it is 3.55 thick,
+                      //   so the two sleeves are about 1.8 each, and 2.1 over the resistor
+
 /* [Front shock tower: two open holes, and two screws below them] */
 tower_hole_sp = 19;   // MEASURED, rounded: centre to centre
 tower_slot = 0.4;     // extra hole length, for print tolerance

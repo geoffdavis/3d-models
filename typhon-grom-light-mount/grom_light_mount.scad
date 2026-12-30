@@ -67,7 +67,14 @@ wire_w = 3.2;
 wire_h = 2.0;
 link_w = 2.6;        // channel for the x < 0 light's two wires: about 1.2 mm each, side by side
 link_r = 3.55;       // its bend around the upper screw; it then crosses this far below them
-rib_h = 1.6;         // rib on the plate's front, for what the channel takes out
+rib_h = 2.5;         // rib on the plate's front, for what the channel takes out
+bay_clr = 0.3;       // on the bay for the heat-shrunk wires, down the arm and around the bend
+bay_x = 13.0;        // its inner side, clear of the upper screw's head
+bay_t = 4.1;         // its depth
+bay_end = 2.8;       // it ends this far from the car's centreline; plain wires go on from there
+bay_wall = 1.1;
+cross_w = 3.1;       // between the screws, where the two sleeves lie one above the other
+cross_t = 3.9;       // on the deep side; it steps up to pass under the upper screw's head
 gap_clr = 0.3;       // left between the wedges and the tower, so they can't lift the plate off its
                      //   flat face
 
@@ -97,6 +104,7 @@ assert(tab_w / 2 - rib_t >= (rear_hole_sp + rear_slot + head_d + head_clr) / 2,
 assert(hs_l / 2 - wire_edge - wire_hole_w >= tab_w / 2, "the wire hole is behind the outer gusset");
 assert(win_pitch * (win_n - 1) + win_w <= pk_l, "windows are wider than the strip pocket");
 
+assert(bay_x + bay_w + bay_wall <= shock_in - 0.8, "the wire bay fouls the shock");
 assert(led_d + led_clr < led_flange_d, "the LED's flange has nothing to stop on");
 assert(front_sp - hood_od >= finger, "the hoods narrow the valley too much for a finger");
 assert(front_sp / 2 + hood_od / 2 <= shock_in - 0.8, "the hoods foul the shocks");
@@ -104,7 +112,7 @@ assert(norm([front_sp / 2 - tower_hole_sp / 2, tip_y]) >= (hood_od + tower_head_
        "the hoods cover the upper screws");
 
 assert(link_r - (link_w + tower_screw_d + tower_slot) / 2 >= 0.5, "the wire channel cuts into the upper screw holes");
-assert(low_hole_drop - low_slot_up - tower_screw_d / 2 - link_r - link_w / 2 >= 0.5,
+assert(low_hole_drop - low_slot_up - tower_screw_d / 2 - link_r - cross_w / 2 >= 0.4,
        "the wire channel cuts into the lower screw slots");
 
 module rounded(size, r) {
@@ -184,7 +192,8 @@ module rear_plate() {
 module on_axis() { translate([front_sp / 2, light_y, 0]) rotate([aim, 0, 0]) children(); }
 
 // up the tower's arm to the light
-module arm2d() {
+module arm2d(side = 1) {
+  if (join_wires && side < 0) bay_outline2d();
   difference() {
     hull() {
       translate([tower_hole_sp / 2, 0]) circle(boss_r);
@@ -217,14 +226,50 @@ module link2d() {
   for (i = [1 : len(pts) - 1]) hull() for (p = [pts[i - 1], pts[i]]) translate(p) circle(d = link_w);
 }
 
+// Bay for the heat-shrunk wires of the light whose wires cross over, drawn at
+// x > 0: down the arm, around the bend and part of the way across.
+bay_w = bundle_d + bay_clr;
+bay_y = -link_r - cross_w / 2 + bay_w;   // centre of the bend's outer curve
+module bay_arm2d() {
+  translate([bay_x, bay_y]) square([bay_w, 4 - bay_y]);
+  intersection() {
+    translate([bay_x, bay_y]) circle(bay_w);
+    translate([bay_x, bay_y - 10]) square(10);
+  }
+  // ease the inner corner, clear of the screw head
+  polygon([[bay_x + e, bay_y + 0.1], [bay_x - 1, -link_r + cross_w / 2], [bay_x - 1, -link_r - cross_w / 2],
+           [bay_x + e, -link_r - cross_w / 2]]);
+}
+module bay_cross2d(w) {
+  translate([bay_end, -link_r - cross_w / 2]) square([bay_x - bay_end + e, w]);
+}
+module bay_cut() {
+  translate([0, 0, -10]) {
+    linear_extrude(10 + bay_t) bay_arm2d();
+    // stepped, to stay under the upper screw's head
+    linear_extrude(10 + wire_h + 0.2) bay_cross2d(cross_w);
+    linear_extrude(10 + cross_t) translate([0, 0.1]) bay_cross2d(cross_w - 1.15);
+    // up to the LED, shallower to leave the stop for its flange
+    linear_extrude(10 + wire_h + 0.4) translate([bay_x, 0]) square([bay_w, light_y]);
+  }
+}
+module bay_outline2d() {
+  offset(bay_wall) { bay_arm2d(); bay_cross2d(cross_w - 1.2); }
+  translate([bay_x, 0]) square([bay_w + bay_wall, light_y]);
+}
+
 module front_side(side = 1, wedges = true) {   // the x > 0 half; side = -1 is the other, to be mirrored
   difference() {
     union() {
-      if (wedges) wedge();
+      if (wedges) wedge(side);
+      if (join_wires && side < 0) linear_extrude(bay_t + 1.9) intersection() {
+        bay_outline2d();
+        translate([0, -20]) square([50, 24 + bay_wall]);
+      }
       linear_extrude(plate_t) {
         // below the valley's floor
         translate([0, hinge_y]) square([web_x + web_t, plate_top - hinge_y]);
-        arm2d();
+        arm2d(side);
       }
       // rib between the screw heads
       if (join_wires) translate([0, -link_r - link_w / 2 - 0.8, 0])
@@ -243,6 +288,7 @@ module front_side(side = 1, wedges = true) {   // the x > 0 half; side = -1 is t
       cylinder(d = led_flange_d + led_clr, h = 10 + flange_z + led_flange_t);
     }
     translate([0, 0, -10]) linear_extrude(10 + wire_h) wire2d(side);
+    if (join_wires && side < 0) bay_cut();
     // upper screws, with room above the plate for their heads
     translate([tower_hole_sp / 2, 0, 0]) {
       translate([0, 0, -1]) slot(tower_screw_d, tower_slot, plate_t + 2);
@@ -268,9 +314,9 @@ module ahead_of_arm(d, u0 = 0) {
 }
 
 // Fills the gap where the arm bends back, up to gap_clr from it.
-module wedge() {
+module wedge(side) {
   intersection() {
-    translate([0, 0, -10]) linear_extrude(10 + e) arm2d();
+    translate([0, 0, -10]) linear_extrude(10 + e) arm2d(side);
     ahead_of_arm(gap_clr, bend_u + gap_clr / tan(lean));
     // the arm levels off behind the top of the light
     translate([0, 0, -wedge_h]) cylinder(r = 50, h = 20);

@@ -82,9 +82,12 @@ and both pairs come out on the same side. One light's exit is at 7 o'clock seen
 from the front. The other's wires run through a channel in the back of the plate,
 around the upper screw and across between the screws, and come out just below the
 first pair. Lay them in before bolting the mount on; the tower's face then covers
-most of the channel. It is 2.6 by 2 mm: two wires of about 1.2 mm, with any
-resistor or connector left outside. A rib on the front makes up for the plastic
-it takes out. Turn both pairs back behind the tower straight away, to keep them
+most of the channel. Down the arm and around the bend it holds a bundle 3.9 mm
+thick, for wires heat-shrunk over a resistor. Between the screws there is only
+room for the two sleeves one above the other: put one in the deep side first and
+the other on the step beside it. The sleeves can reach about 20 mm from the LED;
+after that the channel is 2.6 by 2 mm, for two plain wires. A rib on the front
+makes up for the plastic it takes out. Turn both pairs back behind the tower straight away, to keep them
 off the shocks.
 
 The wires come out on the car's right, beside the ESC; `exit_side = "left"` swaps
