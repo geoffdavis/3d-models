@@ -11,8 +11,11 @@ The brushed and brushless Typhon Grom share a chassis, so the mounts are meant
 for both. The front one is shaped to a red metal shock tower, which may not
 match the stock part.
 
-> **Being test-fitted.** The first rear print reached too far forward to line up
-> with its screw holes, so the tab is now 1.5 mm shorter there. The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
+> **Being test-fitted.** The LED strip fits the rear pocket. The first rear print
+> reached too far forward to line up with its screw holes; cutting 1.5 mm off by
+> hand let the screws in, and the tab is now that much shorter. The first front
+> print fitted, but left a gap behind each light and aimed them upward; the
+> tilted lights and the pads that fix this aren't printed yet. The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
 > measured, its thickness (2 mm) only roughly. Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
 > photos of the broken kit parts; those marked `PLACEHOLDER` are guesses.
 > Check them against your car before driving.
@@ -48,20 +51,27 @@ Two separate 5 mm LEDs, 28 mm apart, one on each arm of the V-shaped shock
 tower, so you can see which way the car points. The kit's three LEDs are only
 about 7 mm apart. The lights sit between the shocks, which limits how far apart
 they can go, and the plate that joins them stays below the V so a finger can
-still reach through to the body latch. There is about 19 mm between the hoods, and none of the
-mount covers the V, going by the outline of a spare tower traced from a photo.
+still reach through to the body latch. There is about 19 mm between the hoods.
+The backs of the lights overhang the sides of the V a little, but nothing covers
+its middle 17 mm, going by the outline of a spare tower traced from a photo.
+
+The tower's face leans back on the car, by about 20 degrees judged by eye, so the
+lights tip down by the same amount to shine level. Change `face_lean` in
+`grom_dims.scad` if they still aim too high or low.
 
 It bolts to the tower's two open holes and to the two screws below them. The
 lower pair are slots: loosen those screws and drop the mount over them. They
 need to be about 4 mm longer than the originals. A brace runs from each hood
-down to the plate, and each LED sits 2.5 mm inside its hood.
+down to the plate, and each LED sits 2 mm inside its hood.
 
-Push the LEDs in from the back, lead the wires up out of the grooves, and glue
-them in. Bare LEDs need a resistor each, sized for your supply; prewired ones
+The tower is flat around the four holes, then its arms bend back. Two wedge
+pads (orange above) fill that gap behind the lights, so a knock pushes the lights
+against the tower.
+
+Push the LEDs in from the back, lead the wires up out of the grooves, and glue a
+pad behind each one. Its ring goes into the LED's hole and its slot lines up with
+the groove. The pad also keeps the LED's legs off the metal. Bare LEDs need a resistor each, sized for your supply; prewired ones
 usually have it.
-
-The tower's face is flat around the four holes and leans back further up the
-arms, so the lights overhang it by about 6 mm. The braces carry that.
 
 **Not checked:** clearance to the shocks as they move, and to the black block
 below the lower screws.
@@ -73,6 +83,7 @@ below the lower screws.
 | `fit_test.stl` | rear only: a thin plate for the screw spacing, and the end of the strip pocket with its plug |
 | `rear.stl` | mount, printed on the tab's underside, and its end plug |
 | `front.stl` | prints on its back; small enough to use as its own fit test |
+| `pads.stl` | the left and right pads for behind the front lights, printed on their sloped faces |
 
 No supports. Printed this way up, the layers run along the tab and the front plate.
 Suggested, untested: PETG or TPU, 4 or more walls.
@@ -87,5 +98,5 @@ Suggested, untested: PETG or TPU, 4 or more walls.
 ## How this was made
 
 Designed with AI help (Claude) in OpenSCAD. `tools/check.sh` checks for
-OpenSCAD warnings, stray bodies, overhangs, the end plug's fit and
-that the front mount leaves the tower's valley open.
+OpenSCAD warnings, stray bodies, overhangs, the end plug's and pads'
+fit, and that the front mount leaves room for a finger in the tower's valley.

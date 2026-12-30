@@ -16,11 +16,14 @@
 //        body latch. Bolts to the tower's two open holes and the two screws below.
 //        x across the car, y up from the open holes, z forward; z = 0 is the
 //        tower's face.
-// Both print as modelled, without supports, so layers run along the
+// pads:  wedges that glue behind the front lights and fill the gap where the
+//        tower's arms bend back. They also hold the LEDs in and keep their legs
+//        off the metal. Separate so that the front still prints flat.
+// Both mounts print as modelled, without supports, so layers run along the
 // tab and the beam and a knock doesn't peel them apart.
 
 /* [Part] */
-part = "both"; // [both, rear, front, front_on_tower, fit_test]
+part = "both"; // [both, rear, front, pads, front_on_tower, fit_test]
 
 include <grom_dims.scad>   // every light and car dimension lives there
 
@@ -43,10 +46,11 @@ root = 2.5;          // chamfer where the tab meets the back wall
 
 /* [Front] */
 front_sp = 28;       // between the two lights: as wide as the shocks allow
-light_y = 6.5;       // lights above the open holes: the hoods stay on the tower's arms
+aim = face_lean;     // degrees the lights tip down from the plate, to shine level on the car
+tip_y = 6.5;         // front end of the hoods above the open holes, to clear their screws
 plate_t = 4.0;       // plastic under the screw heads
 hood_wall = 1.9;
-hood_over = 2.5;     // hood in front of the LED's tip
+hood_over = 2.0;     // hood in front of the LED's tip
 flange_z = 1.5;      // LED flange above the back face
 boss_r = 4.2;        // around the open holes
 web_t = 2.6;         // brace from each hood down the outside of the plate
@@ -54,6 +58,10 @@ web_h = 7.0;         // ...and its height at the hood
 finger = 17;         // width to keep clear between the hoods
 wire_w = 3.2;
 wire_h = 2.0;
+pad_clr = 0.2;       // gap left to the tower, so the pads can't lift the mount off its flat face
+pad_min = 0.6;       // thinnest edge, and the floor behind the LED's legs
+spigot_h = 1.0;      // into the LED's bore, below its flange
+spigot_wall = 0.9;
 
 $fn = 48;
 e = 0.01;
@@ -67,6 +75,8 @@ hs_h = pk_h + 2 * wall_r;
 tab_l = screw_back + post_front;
 hood_od = led_d + led_clr + 2 * hood_wall;
 hood_h = flange_z + led_len + hood_over;
+light_y = tip_y + hood_h * sin(aim);   // where a light's axis meets the back of the plate
+web_y = light_y - (plate_t + web_h) * tan(aim);   // the light's axis at the top of the brace
 web_x = (tower_hole_sp + tower_slot + tower_head_d + head_clr) / 2 + 0.3;
 
 mid_gap = rear_hole_sp - rear_slot - head_d - head_clr;
@@ -78,7 +88,7 @@ assert(win_pitch * (win_n - 1) + win_w <= pk_l, "windows are wider than the stri
 
 assert(front_sp - hood_od >= finger, "the hoods narrow the valley too much for a finger");
 assert(front_sp / 2 + hood_od / 2 <= shock_in - 0.8, "the hoods foul the shocks");
-assert(norm([front_sp / 2 - tower_hole_sp / 2, light_y]) >= (hood_od + tower_head_d + head_clr + tower_slot) / 2,
+assert(norm([front_sp / 2 - tower_hole_sp / 2, tip_y]) >= (hood_od + tower_head_d + head_clr + tower_slot) / 2,
        "the hoods cover the upper screws");
 
 module rounded(size, r) {
@@ -138,31 +148,48 @@ module rear_plate() {
   translate([hs_l / 2 + 8, 0, 0]) end_plug();
 }
 
+// along a light's axis, from where it meets the back of the plate
+module on_axis() { translate([front_sp / 2, light_y, 0]) rotate([aim, 0, 0]) children(); }
+
+// up the tower's arm to the light
+module arm2d() {
+  difference() {
+    hull() {
+      translate([tower_hole_sp / 2, 0]) circle(boss_r);
+      translate([front_sp / 2, light_y]) scale([1, 1 / cos(aim)]) circle(d = hood_od);
+      translate([web_x, -4]) square([web_t, 4]);
+    }
+    // keep to the tower's edge across the finger's width
+    difference() {
+      translate([-1, valley_y]) square([finger / 2 + 1, 30]);
+      polygon(tower_half);
+    }
+  }
+}
+
 module front_side() {   // the x > 0 half
   difference() {
     union() {
       linear_extrude(plate_t) {
         // below the valley's floor
         translate([0, hinge_y]) square([web_x + web_t, valley_y - 0.6 - hinge_y]);
-        // up the tower's arm to the light
-        hull() {
-          translate([tower_hole_sp / 2, 0]) circle(boss_r);
-          translate([front_sp / 2, light_y]) circle(d = hood_od);
-          translate([web_x, -4]) square([web_t, 4]);
-        }
+        arm2d();
       }
-      translate([front_sp / 2, light_y, 0]) cylinder(d = hood_od, h = hood_h);
+      intersection() {
+        on_axis() translate([0, 0, -10]) cylinder(d = hood_od, h = hood_h + 10);
+        translate([0, -50, 0]) cube(100);
+      }
       translate([web_x, 0, 0]) rotate([90, 0, 90]) linear_extrude(web_t)
-        polygon([[light_y, 0], [light_y, plate_t + web_h], [light_y - hood_od / 2, plate_t + web_h],
+        polygon([[light_y, 0], [web_y, plate_t + web_h], [web_y - hood_od / 2, plate_t + web_h],
                  [hinge_y + 2, plate_t], [hinge_y + 2, 0]]);
     }
-    translate([front_sp / 2, light_y, -1]) {
-      cylinder(d = led_d + led_clr, h = hood_h + 2);
+    on_axis() translate([0, 0, -10]) {
+      cylinder(d = led_d + led_clr, h = hood_h + 20);
       // flange seat, loaded from the back
-      cylinder(d = led_flange_d + led_clr, h = 1 + flange_z + led_flange_t);
-      // wires: up and out behind the light
-      translate([-wire_w / 2, 0, 0]) cube([wire_w, hood_od, 1 + wire_h]);
+      cylinder(d = led_flange_d + led_clr, h = 10 + flange_z + led_flange_t);
     }
+    // wires: up and out behind the light
+    translate([front_sp / 2 - wire_w / 2, light_y, -1]) cube([wire_w, hood_od, 1 + wire_h]);
     // upper screws, with room above the plate for their heads
     translate([tower_hole_sp / 2, 0, 0]) {
       translate([0, 0, -1]) slot(tower_screw_d, tower_slot, plate_t + 2);
@@ -177,6 +204,52 @@ module front_side() {   // the x > 0 half
 }
 
 module tower2d() { polygon(tower_half); mirror([1, 0]) polygon(tower_half); }
+
+lean = atan(arm_back / (bend2_u - bend_u));
+
+// Everything ahead of the leaning face, moved up by d; u runs up the arm.
+module ahead_of_arm(d, u0 = 0) {
+  rotate([0, 0, 45]) rotate([90, 0, 0]) translate([0, 0, -50]) linear_extrude(100)
+    polygon([[u0, 20], [u0, d - (u0 - bend_u) * tan(lean)], [40, d - (40 - bend_u) * tan(lean)], [40, 20]]);
+}
+
+module pad() {   // the x > 0 one, in place behind front_side()
+  u0 = bend_u + (pad_min + pad_clr) / tan(lean);
+  id = led_flange_d - 2 * spigot_wall;
+  intersection() {
+    difference() {
+      union() {
+        translate([0, 0, -10]) linear_extrude(10) arm2d();
+        on_axis() translate([0, 0, -2]) cylinder(d = led_flange_d, h = spigot_h + 2);
+      }
+      // room for the LED's legs, and for the wires to leave upward
+      intersection() {
+        union() {
+          on_axis() translate([0, 0, -10]) cylinder(d = id, h = 20);
+          translate([(front_sp - wire_w) / 2, light_y, -10]) cube([wire_w, hood_od, 20]);
+        }
+        ahead_of_arm(pad_clr + pad_min);
+      }
+    }
+    ahead_of_arm(pad_clr, u0);
+    // the arm levels off behind the top of the light
+    translate([0, 0, 2 * pad_clr - arm_back]) cylinder(r = 50, h = 20);
+  }
+}
+
+module pads() {   // leaning face down on the bed
+  for (m = [0, 1]) mirror([m, 0, 0]) translate([-1, 0, 0])
+    rotate([0, -lean, 0]) translate([-bend_u, 0, -pad_clr]) rotate([0, 0, -45]) pad();
+}
+
+module tower() {
+  for (m = [0, 1]) mirror([m, 0, 0]) intersection() {
+    translate([0, 0, -20]) linear_extrude(30) polygon(tower_half);
+    rotate([0, 0, 45]) rotate([90, 0, 0]) translate([0, 0, -50]) linear_extrude(100)
+      polygon([[-30, 0], [bend_u, 0], [bend2_u, -arm_back], [50, -arm_back],
+               [50, -arm_back - tower_t], [bend2_u, -arm_back - tower_t], [bend_u, -tower_t], [-30, -tower_t]]);
+  }
+}
 
 module front() {
   front_side();
@@ -196,10 +269,12 @@ module fit_test() {
 
 if (part == "rear") rear_plate();
 if (part == "front") front();
+if (part == "pads") pads();
 if (part == "fit_test") fit_test();
 if (part == "front_on_tower") {
   color("DimGray") front();
-  color("Firebrick") translate([0, 0, -tower_t]) linear_extrude(tower_t) tower2d();
+  color("Orange") for (m = [0, 1]) mirror([m, 0, 0]) pad();
+  color("Firebrick") tower();
 }
 if (part == "both") {
   color("DimGray") rear();

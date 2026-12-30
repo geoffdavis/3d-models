@@ -24,7 +24,7 @@ CJ_STL = $(foreach p,$(CJ_PARTS),cjmcu-4232-case/stl/$(p).stl) \
 
 MRF_STL = $(foreach p,tray lid fit_test,minka-rf-enclosure/stl/$(p).stl)
 
-TG_STL = $(foreach p,rear front fit_test,typhon-grom-light-mount/stl/$(p).stl)
+TG_STL = $(foreach p,rear front pads fit_test,typhon-grom-light-mount/stl/$(p).stl)
 
 STL = $(RPI_STL) switchbot-mortise-adapter/stl/switchbot-mortise-adapter.stl $(CJ_STL) $(MRF_STL) $(TG_STL)
 IMG = rpi-din-mount/images/rpi_din_mount_all.png \
