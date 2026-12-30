@@ -55,7 +55,7 @@ still reach through to the body latch. There is about 19 mm between the hoods.
 The backs of the lights overhang the sides of the V a little, but nothing covers
 its middle 17 mm, going by the outline of a spare tower traced from a photo.
 
-The tower's face leans back on the car, by about 20 degrees judged by eye, so the
+The tower's face leans back on the car, by about 10 degrees judged by eye, so the
 lights tip down by the same amount to shine level. Change `face_lean` in
 `grom_dims.scad` if they still aim too high or low.
 
