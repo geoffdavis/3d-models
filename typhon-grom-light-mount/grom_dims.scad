@@ -8,10 +8,11 @@
 // PLACEHOLDER = a guess: measure it before printing the full part
 
 /* [Rear mounting screws] */
-rear_hole_sp = 10.2;  // PHOTO: centre to centre
+rear_hole_sp = 10.2;  // PHOTO: centre to centre, from the broken tab; the gearbox posts agree
 rear_slot = 1.0;      // extra hole length across the car, to absorb the error in rear_hole_sp
 screw_d = 2.9;        // PHOTO: clearance hole, suits M2.5
 head_d = 5.5;         // PLACEHOLDER: screw head
+post_front = 3.5;     // PLACEHOLDER: from the post holes forward to the hinge block (kit tab: ~2.8)
 rear_grip = 3.0;      // PLACEHOLDER: plastic under the head; keep near the kit's tab thickness
                       //   so the original screws still reach
 

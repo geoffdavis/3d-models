@@ -9,7 +9,8 @@
 //        both screw holes and cracked where the tab met the housing. Three
 //        gussets join a thicker tab to a solid back wall.
 //        x across the car, y rearward (the light shines +y), z up. The tab's
-//        underside (z = 0) sits on the car; the gussets are on the screw-head side.
+//        underside (z = 0) sits on the two gearbox posts; the gussets are on the
+//        screw-head side and slope down to pass the hinge block in front of them.
 // front: a bar holding two 5 mm LEDs wide apart, standing in front of the shocks on
 //        a block that bolts to the two open holes in the shock tower. Each LED sits
 //        3.5 mm inside the bar. Modelled face down, as printed: x across the car,
@@ -30,8 +31,7 @@ head_clr = 0.5;      // on the head recess's diameter
 /* [Rear] */
 tab_t = 4.5;
 tab_w = 24;
-screw_back = 7.0;    // screw centres behind the housing's back wall
-tab_edge = 5.5;      // plastic behind the screw centres (the kit had about 3)
+screw_back = 7.0;    // screw centres to the housing's back wall
 rib_t = 2.4;
 wall_f = 1.6;        // window face
 wall_b = 2.6;        // back wall, which the gussets push on
@@ -61,7 +61,7 @@ pk_t = strip_t + strip_clr;
 hs_l = pk_l + 2 * wall_r;
 hs_d = wall_f + pk_t + wall_b;
 hs_h = pk_h + 2 * wall_r;
-tab_l = screw_back + tab_edge;
+tab_l = screw_back + post_front;
 beam_t = hood_over + led_len + back_over;
 front_t = beam_t + shock_fwd + shock_clr;
 
@@ -94,7 +94,7 @@ module rear() {
       // gussets: both edges and between the screws
       for (x = [-(tab_w - rib_t) / 2, 0, (tab_w - rib_t) / 2])
         translate([x - rib_t / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(rib_t)
-          polygon([[e, 1], [-tab_l + 2, 1], [-tab_l + 2, tab_t + 1], [e, hs_h]]);
+          polygon([[e, 1], [-tab_l + 1, 1], [-tab_l + 1, tab_t], [-screw_back + 2, tab_t + 4.4], [e, hs_h]]);
     }
     // LED strip pocket, open at the +x end
     translate([-pk_l / 2, wall_b, wall_r]) cube([hs_l, pk_t, pk_h]);

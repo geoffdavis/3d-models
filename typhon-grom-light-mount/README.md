@@ -19,12 +19,13 @@ tore through both screw holes and cracked where its tab met the housing, so:
 - three gussets tie the tab to a solid back wall;
 - the tab is 4.5 mm thick, with the screw heads recessed to leave 3 mm under
   them, so the original screws may still reach;
-- there is more plastic around the screw holes, which are slotted by 1 mm
-  because their spacing is only known from a photo.
+- the tab is wider, 24 mm against about 18, for more plastic beside the holes.
+  They are slotted by 1 mm because their spacing is only known from photos.
 
-The gussets are on the screw-head side, so the tab still sits flat on the car.
-That puts the housing above the tab, where the kit's appears to hang below it:
-check that it clears the wing. Slide the strip in from the open end, hold it
+It screws to the tops of the two gearbox posts below the wing mount, where the
+kit's light appears to have gone. The gussets are on the screw-head side, so the
+tab sits flat on the posts, and they slope down to pass the hinge block just in
+front. **Not checked:** clearance to that block. Slide the strip in from the open end, hold it
 with a dab of hot glue or silicone, and zip-tie the wires to the hole in the
 gusset beside it.
 
@@ -57,7 +58,8 @@ Suggested, untested: PETG or TPU, 4 or more walls.
 
 ## Measure first
 
-1. Rear screws: spacing, thread, head diameter, length.
+1. Rear post holes: spacing, screw size and length, head diameter, and distance
+   forward to the hinge block.
 2. Rear LED strip: length, height, and thickness with its solder joints.
 3. Front shock tower: spacing and diameter of the two open holes, and whether
    they are threaded.
