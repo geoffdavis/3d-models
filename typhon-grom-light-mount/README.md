@@ -38,17 +38,20 @@ beside them.
 
 A bar with two separate 5 mm LEDs, 60 mm apart (`front_sp`), so you can see
 which way the car points. The kit's three LEDs are only about 7 mm apart. The
-bar bolts to the two open holes in the front shock tower and stands forward of
-the shocks (`shock_fwd`), because there is only about 40 mm between them. Each
-LED sits 3.5 mm inside the bar, which takes the hit first.
+bar bolts to the two open holes in the front shock tower and to the two screws
+below them, so a hit can't twist it as easily. The lower screws need to be about
+4 mm longer than the originals. (`four_screws = false` uses only the open
+holes.) The bar stands forward of the shocks (`shock_fwd`), because there is only
+about 40 mm between them. Each LED sits 3.5 mm inside the bar, which takes the hit first.
 
 Push the LEDs in from the back, lay the wires in the grooves, and glue them in.
 Bare LEDs need a resistor each, sized for your supply; prewired ones usually
-have it. The screws go in from the front, down the two deep holes, with 4 mm of
+have it. The screws go in from the front, down the four deep holes, with 4 mm of
 plastic under their heads. A 0.3 mm skin covers each screw hole so it prints
 without support: push the screw through it.
 
-**Not checked:** clearance to the body shell, and to the shocks as they move.
+**Not checked:** whether the lower screws seat level with the tower's face, and
+clearance to the bumper mount below them, to the body shell, and to the shocks as they move.
 
 ## Parts
 
@@ -66,7 +69,8 @@ Suggested, untested: PETG or TPU, 4 or more walls.
 1. Rear post holes: screw length, and distance forward to the hinge block.
 2. Rear LED strip: thickness of any old housing still glued to its back. The
    pocket is 3 mm deep, for the 2 mm strip alone; add the backing to `strip_t`.
-3. Front shock tower: whether the two open holes are threaded, or need nuts.
+3. Front shock tower: whether the two open holes are threaded, or need nuts, and
+   whether the lower screws seat level with the tower's face.
 4. How far the shocks stick out in front of the tower, and how much room the
    body leaves there.
 

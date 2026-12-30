@@ -12,9 +12,10 @@
 //        underside (z = 0) sits on the two gearbox posts; the gussets are on the
 //        screw-head side and slope down to pass the hinge block in front of them.
 // front: a bar holding two 5 mm LEDs wide apart, standing in front of the shocks on
-//        a block that bolts to the two open holes in the shock tower. Each LED sits
+//        a block that bolts to the two open holes in the shock tower and, through a
+//        braced foot, to the two screws below them. Each LED sits
 //        3.5 mm inside the bar. Modelled face down, as printed: x across the car,
-//        z = 0 is the front face and +z points back at the car.
+//        z = 0 is the front face, +z points back at the car and -y is down.
 // Both print as modelled, without supports, so layers run along the
 // tab and the beam and a knock doesn't peel them apart.
 
@@ -47,7 +48,10 @@ hood_over = 3.5;     // bar in front of the LED's tip
 back_over = 1.5;     // bar behind the LED's flange
 shock_clr = 2.0;     // bar to the front of the shocks
 block_w = 32;
-block_h = 10;        // clears the two screws below the open holes
+block_h = 10;
+four_screws = true;  // also use the tower's lower screws (4 mm longer ones)
+foot_w = 24;
+foot_edge = 4.0;     // foot below the lower screws' centres: kept short, the bumper mount is close
 front_grip = 4.0;    // plastic under the screw heads
 flare = 2.5;         // chamfer where the block meets the bar
 bridge = 0.3;        // skin over each screw hole so its ceiling prints: push the screw through
@@ -66,6 +70,7 @@ hs_h = pk_h + 2 * wall_r;
 tab_l = screw_back + post_front;
 beam_t = hood_over + led_len + back_over;
 front_t = beam_t + shock_fwd + shock_clr;
+foot_y = low_hole_drop + foot_edge;
 
 mid_gap = rear_hole_sp - rear_slot - head_d - head_clr;
 assert(mid_gap >= rib_t, "no room for the centre gusset between the screw heads");
@@ -74,7 +79,7 @@ assert(tab_w / 2 - rib_t >= (rear_hole_sp + rear_slot + head_d + head_clr) / 2,
 assert(hs_l / 2 - wire_edge - wire_hole_w >= tab_w / 2, "the wire hole is behind the outer gusset");
 assert(win_pitch * (win_n - 1) + win_w <= pk_l, "windows are wider than the strip pocket");
 assert(block_w / 2 + flare <= shock_in - 1, "the front block fouls the shocks");
-assert(block_h / 2 < low_head, "the front block fouls the screws below the open holes");
+assert(four_screws || block_h / 2 < low_hole_drop - head_d / 2, "the front block fouls the screws below the open holes");
 
 module rounded(size, r) {
   linear_extrude(size[2]) offset(r) offset(-r) square([size[0], size[1]], center = true);
@@ -133,6 +138,11 @@ module rear_plate() {
   translate([hs_l / 2 + 8, 0, 0]) end_plug();
 }
 
+module front_screw() {
+  translate([0, 0, -1]) slot(tower_head_d + head_clr, tower_slot, front_t - front_grip + 1);
+  translate([0, 0, front_t - front_grip + bridge]) slot(tower_screw_d, tower_slot, front_grip + 1);
+}
+
 module front() {
   difference() {
     union() {
@@ -142,6 +152,10 @@ module front() {
         translate([0, 0, beam_t - 1]) rounded([block_w + 2 * flare, block_h, 1], 2);
         translate([0, 0, beam_t]) rounded([block_w, block_h, flare], 2);
       }
+      // foot, sloped at 45 degrees from the bar so it prints without support
+      if (four_screws) translate([-foot_w / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(foot_w)
+        polygon([[0, beam_t - 1], [-beam_h / 2, beam_t - 1], [-beam_h / 2, beam_t],
+                 [-foot_y, beam_t + foot_y - beam_h / 2], [-foot_y, front_t], [0, front_t]]);
     }
     for (s = [-1, 1]) {
       translate([s * front_sp / 2, 0, 0]) {
@@ -156,10 +170,8 @@ module front() {
       translate([s * (block_w / 2 + flare + 2.5 + wire_w / 2) - wire_w / 2, -wire_w / 2, beam_t - wire_h])
         cube([wire_w, beam_h, wire_h + 1]);
       // screws, driven from the front through the bar
-      translate([s * tower_hole_sp / 2, 0, 0]) {
-        translate([0, 0, -1]) slot(tower_head_d + head_clr, tower_slot, front_t - front_grip + 1);
-        translate([0, 0, front_t - front_grip + bridge]) slot(tower_screw_d, tower_slot, front_grip + 1);
-      }
+      translate([s * tower_hole_sp / 2, 0, 0]) front_screw();
+      if (four_screws) translate([s * low_hole_sp / 2, -low_hole_drop, 0]) front_screw();
     }
   }
 }
