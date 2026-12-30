@@ -7,6 +7,10 @@
 Front and rear LED mounts meant to survive crashes that broke an off-the-shelf
 light kit.
 
+The brushed and brushless Typhon Grom share a chassis, so the mounts are meant
+for both. The front one is shaped to a red metal shock tower, which may not
+match the stock part.
+
 > **Not printed yet.** The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
 > measured, its thickness (2 mm) only roughly. Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
 > photos of the broken kit parts; those marked `PLACEHOLDER` are guesses.
