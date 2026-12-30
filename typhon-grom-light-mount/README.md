@@ -7,8 +7,8 @@
 Front and rear LED mounts meant to survive crashes that broke an off-the-shelf
 light kit.
 
-> **Not printed yet.** The rear screw spacing (10 mm, M2.5) is measured. Sizes
-> marked `PHOTO` in `grom_dims.scad` are scaled off
+> **Not printed yet.** The rear screw spacing (10 mm, M2.5) and the LED strip's
+> length and height are measured. Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
 > photos of the broken kit parts; those marked `PLACEHOLDER` are guesses.
 > Measure them, then print `fit_test.stl` before the full parts.
 
@@ -60,7 +60,8 @@ Suggested, untested: PETG or TPU, 4 or more walls.
 ## Measure first
 
 1. Rear post holes: screw length, and distance forward to the hinge block.
-2. Rear LED strip: length, height, and thickness with its solder joints.
+2. Rear LED strip: thickness, with its solder joints and any of the old housing
+   still glued to its back.
 3. Front shock tower: spacing and diameter of the two open holes, and whether
    they are threaded.
 4. How far the shocks stick out in front of the tower, and how much room the

@@ -4,7 +4,7 @@
 // https://creativecommons.org/licenses/by-sa/4.0/
 
 // Light and car dimensions (mm) for the Typhon Grom light mounts.
-// MEASURED    = measured on the car
+// MEASURED    = measured on the car or the lights
 // PHOTO       = scaled off a photo of the kit's broken part on a ruler, +-0.5 or so
 // PLACEHOLDER = a guess: measure it before printing the full part
 
@@ -18,9 +18,9 @@ rear_grip = 3.0;      // PLACEHOLDER: plastic under the head; keep near the kit'
                       //   so the original screws still reach
 
 /* [Rear LED strip, removed from the kit's housing] */
-strip_l = 30.0;       // PLACEHOLDER: length (8 windows span 28)
-strip_h = 5.5;        // PLACEHOLDER: height
-strip_t = 3.5;        // PLACEHOLDER: thickness, LEDs and solder joints included
+strip_l = 28.64;      // MEASURED: length
+strip_h = 5.73;       // MEASURED: height
+strip_t = 3.5;        // PLACEHOLDER: thickness, with solder joints and any old housing still glued on
 win_n = 8;            // PHOTO
 win_pitch = 3.6;      // PHOTO
 win_w = 2.6;          // PHOTO
