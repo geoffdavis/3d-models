@@ -68,9 +68,13 @@ The tower is flat around the four holes, then its arms bend back. Two wedge
 pads (orange above) fill that gap behind the lights, so a knock pushes the lights
 against the tower.
 
-Push the LEDs in from the back, lead the wires up out of the grooves, and glue a
+Push the LEDs in from the back, lead the wires out through the grooves, and glue a
 pad behind each one. Its ring goes into the LED's hole and its slot lines up with
-the groove. The pad also keeps the LED's legs off the metal. Bare LEDs need a resistor each, sized for your supply; prewired ones
+the groove. The pad also keeps the LED's legs off the metal.
+
+The wires leave down and outward, at 5 and 7 o'clock seen from the front, where
+the tower's arms shield them in a flip. Turn them back behind the tower straight
+away, to keep them off the shocks. Bare LEDs need a resistor each, sized for your supply; prewired ones
 usually have it.
 
 **Not checked:** clearance to the shocks as they move, and to the black block

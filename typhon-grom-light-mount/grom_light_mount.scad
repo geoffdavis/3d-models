@@ -56,6 +56,7 @@ boss_r = 4.2;        // around the open holes
 web_t = 2.6;         // brace from each hood down the outside of the plate
 web_h = 7.0;         // ...and its height at the hood
 finger = 17;         // width to keep clear between the hoods
+wire_out = 30;       // wires leave this many degrees outward from straight down: 5 and 7 o'clock
 wire_w = 3.2;
 wire_h = 2.0;
 pad_clr = 0.2;       // gap left to the tower, so the pads can't lift the mount off its flat face
@@ -167,6 +168,13 @@ module arm2d() {
   }
 }
 
+// Wires leave behind the light, down and outward past the arm's lower edge, so
+// that the tower shields them in a flip.
+module wire_path(h) {
+  translate([front_sp / 2, light_y, 0]) rotate(180 + wire_out)
+    translate([-wire_w / 2, 0, 0]) cube([wire_w, hood_od, h]);
+}
+
 module front_side() {   // the x > 0 half
   difference() {
     union() {
@@ -188,8 +196,7 @@ module front_side() {   // the x > 0 half
       // flange seat, loaded from the back
       cylinder(d = led_flange_d + led_clr, h = 10 + flange_z + led_flange_t);
     }
-    // wires: up and out behind the light
-    translate([front_sp / 2 - wire_w / 2, light_y, -1]) cube([wire_w, hood_od, 1 + wire_h]);
+    translate([0, 0, -1]) wire_path(1 + wire_h);
     // upper screws, with room above the plate for their heads
     translate([tower_hole_sp / 2, 0, 0]) {
       translate([0, 0, -1]) slot(tower_screw_d, tower_slot, plate_t + 2);
@@ -222,11 +229,11 @@ module pad() {   // the x > 0 one, in place behind front_side()
         translate([0, 0, -10]) linear_extrude(10) arm2d();
         on_axis() translate([0, 0, -2]) cylinder(d = led_flange_d, h = spigot_h + 2);
       }
-      // room for the LED's legs, and for the wires to leave upward
+      // room for the LED's legs, and for the wires
       intersection() {
         union() {
           on_axis() translate([0, 0, -10]) cylinder(d = id, h = 20);
-          translate([(front_sp - wire_w) / 2, light_y, -10]) cube([wire_w, hood_od, 20]);
+          translate([0, 0, -10]) wire_path(20);
         }
         ahead_of_arm(pad_clr + pad_min);
       }
