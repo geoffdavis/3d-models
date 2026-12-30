@@ -72,9 +72,19 @@ Push the LEDs in from the back, lead the wires out through the grooves, and glue
 pad behind each one. Its ring goes into the LED's hole and its slot lines up with
 the groove. The pad also keeps the LED's legs off the metal.
 
-The wires leave down and outward, at 5 and 7 o'clock seen from the front, where
-the tower's arms shield them in a flip. Turn them back behind the tower straight
-away, to keep them off the shocks. Bare LEDs need a resistor each, sized for your supply; prewired ones
+The wires leave down and outward, where the tower's arms shield them in a flip,
+and both pairs come out on the same side. One light's exit is at 7 o'clock seen
+from the front. The other's wires run through a channel in the back of the plate,
+around the upper screw and across between the screws, and come out just below the
+first pair. Lay them in before bolting the mount on; the tower's face then covers
+most of the channel. It is 2.6 by 2 mm: two wires of about 1.2 mm, with any
+resistor or connector left outside. A rib on the front makes up for the plastic
+it takes out. Turn both pairs back behind the tower straight away, to keep them
+off the shocks.
+
+The wires come out on the car's right, beside the ESC; `exit_side = "left"` swaps
+them over. `join_wires = false` gives each light its own exit, at 5
+and 7 o'clock. Bare LEDs need a resistor each, sized for your supply; prewired ones
 usually have it.
 
 **Not checked:** clearance to the shocks as they move, and to the black block

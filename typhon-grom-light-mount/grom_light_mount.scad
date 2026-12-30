@@ -45,6 +45,9 @@ plug_clr = 0.15;     // end plug to its opening, each side
 root = 2.5;          // chamfer where the tab meets the back wall
 
 /* [Front] */
+join_wires = true;   // carry one light's wires across, behind the plate, to leave beside the other
+                     //   pair; false = each light has its own exit
+exit_side = "right"; // [right, left] the car's side where both pairs leave
 front_sp = 28;       // between the two lights: as wide as the shocks allow
 aim = face_lean;     // degrees the lights tip down from the plate, to shine level on the car
 tip_y = 6.5;         // front end of the hoods above the open holes, to clear their screws
@@ -59,6 +62,9 @@ finger = 17;         // width to keep clear between the hoods
 wire_out = 30;       // wires leave this many degrees outward from straight down: 5 and 7 o'clock
 wire_w = 3.2;
 wire_h = 2.0;
+link_w = 2.6;        // channel for the x < 0 light's two wires: about 1.2 mm each, side by side
+link_r = 3.55;       // its bend around the upper screw; it then crosses this far below them
+rib_h = 1.6;         // rib on the plate's front, for what the channel takes out
 pad_clr = 0.2;       // gap left to the tower, so the pads can't lift the mount off its flat face
 pad_min = 0.6;       // thinnest edge, and the floor behind the LED's legs
 spigot_h = 1.0;      // into the LED's bore, below its flange
@@ -78,6 +84,8 @@ hood_od = led_d + led_clr + 2 * hood_wall;
 hood_h = flange_z + led_len + hood_over;
 light_y = tip_y + hood_h * sin(aim);   // where a light's axis meets the back of the plate
 web_y = light_y - (plate_t + web_h) * tan(aim);   // the light's axis at the top of the brace
+plate_top = valley_y - 0.6;
+rib_x = (tower_hole_sp - tower_slot - tower_head_d - head_clr) / 2 - 0.3;
 web_x = (tower_hole_sp + tower_slot + tower_head_d + head_clr) / 2 + 0.3;
 
 mid_gap = rear_hole_sp - rear_slot - head_d - head_clr;
@@ -91,6 +99,10 @@ assert(front_sp - hood_od >= finger, "the hoods narrow the valley too much for a
 assert(front_sp / 2 + hood_od / 2 <= shock_in - 0.8, "the hoods foul the shocks");
 assert(norm([front_sp / 2 - tower_hole_sp / 2, tip_y]) >= (hood_od + tower_head_d + head_clr + tower_slot) / 2,
        "the hoods cover the upper screws");
+
+assert(link_r - (link_w + tower_screw_d + tower_slot) / 2 >= 0.5, "the wire channel cuts into the upper screw holes");
+assert(low_hole_drop - low_slot_up - tower_screw_d / 2 - link_r - link_w / 2 >= 0.5,
+       "the wire channel cuts into the lower screw slots");
 
 module rounded(size, r) {
   linear_extrude(size[2]) offset(r) offset(-r) square([size[0], size[1]], center = true);
@@ -169,20 +181,34 @@ module arm2d() {
 }
 
 // Wires leave behind the light, down and outward past the arm's lower edge, so
-// that the tower shields them in a flip.
-module wire_path(h) {
-  translate([front_sp / 2, light_y, 0]) rotate(180 + wire_out)
-    translate([-wire_w / 2, 0, 0]) cube([wire_w, hood_od, h]);
+// that the tower shields them in a flip. side = -1 is the x < 0 light, drawn
+// mirrored: with join_wires its wires go through link2d() instead.
+module wire2d(side) {
+  if (join_wires && side < 0) mirror([1, 0]) link2d();
+  else translate([front_sp / 2, light_y]) rotate(180 + wire_out)
+    translate([-wire_w / 2, 0]) square([wire_w, hood_od]);
 }
 
-module front_side() {   // the x > 0 half
+// From the x < 0 light, around its upper screw, between the two pairs of screws
+// and out past the x > 0 edge. The tower's flat face covers most of it.
+module link2d() {
+  pts = concat([[-front_sp / 2, light_y]],
+               [for (a = [180 : 10 : 270]) [-tower_hole_sp / 2 + link_r * cos(a), link_r * sin(a)]],
+               [[web_x + web_t + link_w, -link_r]]);
+  for (i = [1 : len(pts) - 1]) hull() for (p = [pts[i - 1], pts[i]]) translate(p) circle(d = link_w);
+}
+
+module front_side(side = 1) {   // the x > 0 half; side = -1 is the other, to be mirrored
   difference() {
     union() {
       linear_extrude(plate_t) {
         // below the valley's floor
-        translate([0, hinge_y]) square([web_x + web_t, valley_y - 0.6 - hinge_y]);
+        translate([0, hinge_y]) square([web_x + web_t, plate_top - hinge_y]);
         arm2d();
       }
+      // rib between the screw heads
+      if (join_wires) translate([0, -link_r - link_w / 2 - 0.8, 0])
+        cube([rib_x, plate_top + link_r + link_w / 2 + 0.8, plate_t + rib_h]);
       intersection() {
         on_axis() translate([0, 0, -10]) cylinder(d = hood_od, h = hood_h + 10);
         translate([0, -50, 0]) cube(100);
@@ -196,7 +222,7 @@ module front_side() {   // the x > 0 half
       // flange seat, loaded from the back
       cylinder(d = led_flange_d + led_clr, h = 10 + flange_z + led_flange_t);
     }
-    translate([0, 0, -1]) wire_path(1 + wire_h);
+    translate([0, 0, -1]) linear_extrude(1 + wire_h) wire2d(side);
     // upper screws, with room above the plate for their heads
     translate([tower_hole_sp / 2, 0, 0]) {
       translate([0, 0, -1]) slot(tower_screw_d, tower_slot, plate_t + 2);
@@ -220,7 +246,7 @@ module ahead_of_arm(d, u0 = 0) {
     polygon([[u0, 20], [u0, d - (u0 - bend_u) * tan(lean)], [40, d - (40 - bend_u) * tan(lean)], [40, 20]]);
 }
 
-module pad() {   // the x > 0 one, in place behind front_side()
+module pad(side = 1) {   // in place behind front_side(side)
   u0 = bend_u + (pad_min + pad_clr) / tan(lean);
   id = led_flange_d - 2 * spigot_wall;
   intersection() {
@@ -233,7 +259,7 @@ module pad() {   // the x > 0 one, in place behind front_side()
       intersection() {
         union() {
           on_axis() translate([0, 0, -10]) cylinder(d = id, h = 20);
-          translate([0, 0, -10]) wire_path(20);
+          translate([0, 0, -10]) linear_extrude(20) wire2d(side);
         }
         ahead_of_arm(pad_clr + pad_min);
       }
@@ -244,9 +270,12 @@ module pad() {   // the x > 0 one, in place behind front_side()
   }
 }
 
+// The front parts are drawn with both exits at x > 0, the car's left.
+module on_exit_side() { mirror([exit_side == "right" ? 1 : 0, 0, 0]) children(); }
+
 module pads() {   // leaning face down on the bed
   for (m = [0, 1]) mirror([m, 0, 0]) translate([-1, 0, 0])
-    rotate([0, -lean, 0]) translate([-bend_u, 0, -pad_clr]) rotate([0, 0, -45]) pad();
+    rotate([0, -lean, 0]) translate([-bend_u, 0, -pad_clr]) rotate([0, 0, -45]) pad(1 - 2 * m);
 }
 
 module tower() {
@@ -259,8 +288,13 @@ module tower() {
 }
 
 module front() {
-  front_side();
-  mirror([1, 0, 0]) front_side();
+  on_exit_side() difference() {
+    union() {
+      front_side();
+      mirror([1, 0, 0]) front_side(-1);
+    }
+    if (join_wires) translate([0, 0, -1]) linear_extrude(1 + wire_h) link2d();
+  }
 }
 
 // Rear only: a thin tab for the screw spacing, and the open end of the strip
@@ -276,11 +310,11 @@ module fit_test() {
 
 if (part == "rear") rear_plate();
 if (part == "front") front();
-if (part == "pads") pads();
+if (part == "pads") on_exit_side() pads();
 if (part == "fit_test") fit_test();
 if (part == "front_on_tower") {
   color("DimGray") front();
-  color("Orange") for (m = [0, 1]) mirror([m, 0, 0]) pad();
+  color("Orange") on_exit_side() for (m = [0, 1]) mirror([m, 0, 0]) pad(1 - 2 * m);
   color("Firebrick") tower();
 }
 if (part == "both") {
