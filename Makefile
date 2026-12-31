@@ -14,6 +14,7 @@ RPI = rpi-din-mount/rpi_din_mount.scad
 SWB = switchbot-mortise-adapter/switchbot-mortise-adapter.scad
 CJ = cjmcu-4232-case/cjmcu4232_case.scad
 MRF = minka-rf-enclosure/minka_rf_enclosure.scad
+TG = typhon-grom-light-mount/grom_light_mount.scad
 
 RPI_VARIANTS = all left center right
 RPI_STL = $(foreach v,$(RPI_VARIANTS),rpi-din-mount/stl/rpi_din_mount_$(v).stl)
@@ -23,7 +24,9 @@ CJ_STL = $(foreach p,$(CJ_PARTS),cjmcu-4232-case/stl/$(p).stl) \
 
 MRF_STL = $(foreach p,tray lid fit_test,minka-rf-enclosure/stl/$(p).stl)
 
-STL = $(RPI_STL) switchbot-mortise-adapter/stl/switchbot-mortise-adapter.stl $(CJ_STL) $(MRF_STL)
+TG_STL = $(foreach p,rear front front_flat fit_test,typhon-grom-light-mount/stl/$(p).stl)
+
+STL = $(RPI_STL) switchbot-mortise-adapter/stl/switchbot-mortise-adapter.stl $(CJ_STL) $(MRF_STL) $(TG_STL)
 IMG = rpi-din-mount/images/rpi_din_mount_all.png \
       rpi-din-mount/images/rpi_din_mount_left.png \
       switchbot-mortise-adapter/images/switchbot-mortise-adapter.png \
@@ -31,7 +34,10 @@ IMG = rpi-din-mount/images/rpi_din_mount_all.png \
       cjmcu-4232-case/images/top_view.png \
       minka-rf-enclosure/images/assembled.png \
       minka-rf-enclosure/images/tray.png \
-      minka-rf-enclosure/images/stack.png
+      minka-rf-enclosure/images/stack.png \
+      typhon-grom-light-mount/images/rear.png \
+      typhon-grom-light-mount/images/front.png \
+      typhon-grom-light-mount/images/front_on_tower.png
 
 all: $(STL) $(IMG)
 
@@ -86,6 +92,18 @@ minka-rf-enclosure/images/stack.png: $(MRF) minka-rf-enclosure/minka_stack.scad
 minka-rf-enclosure/images/tray.png: $(MRF)
 	@mkdir -p $(@D)
 	$(PNG) --camera=0,0,0,55,0,25,0 -D 'part="tray"' -o $@ $<
+
+typhon-grom-light-mount/stl/%.stl: $(TG) typhon-grom-light-mount/grom_dims.scad
+	@mkdir -p $(@D)
+	$(SCAD) -D 'part="$*"' -o $@ $<
+
+typhon-grom-light-mount/images/front_on_tower.png: $(TG) typhon-grom-light-mount/grom_dims.scad
+	@mkdir -p $(@D)
+	$(PREVIEW) --camera=0,0,0,25,0,15,0 -D 'part="front_on_tower"' -o $@ $<
+
+typhon-grom-light-mount/images/%.png: $(TG) typhon-grom-light-mount/grom_dims.scad
+	@mkdir -p $(@D)
+	$(PNG) --camera=0,0,0,55,0,25,0 -D 'part="$*"' -o $@ $<
 
 clean:
 	rm -f $(STL) $(IMG)
