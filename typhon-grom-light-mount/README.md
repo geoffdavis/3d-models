@@ -11,15 +11,10 @@ The brushed and brushless Typhon Grom share a chassis, so the mounts are meant
 for both. The front one is shaped to a red metal shock tower, which may not
 match the stock part.
 
-> **Being test-fitted.** The LED strip fits the rear pocket. The first rear print
-> reached too far forward to line up with its screw holes; cutting 1.5 mm off by
-> hand let the screws in, and the tab is now that much shorter. The light has since moved
-> 3.5 mm closer to the screws, which isn't printed yet. The first front
-> print fitted, but left a gap behind each light and aimed them upward; the
-> tilted lights and the wedges that fix this aren't printed yet. The screw spacings (rear 10 mm, front 19 mm, all M2.5) and the LED strip are
-> measured, its thickness (2 mm) only roughly. Sizes marked `PHOTO` in `grom_dims.scad` are scaled off
-> photos of the broken kit parts; those marked `PLACEHOLDER` are guesses.
-> Check them against your car before driving.
+> **Driven.** The mounts came through a 3 to 4 hour outing with no damage to the
+> lights. They were fitted to one car over several prints. Sizes marked `PHOTO`
+> in `grom_dims.scad` are scaled off photos and those marked `PLACEHOLDER` are
+> guesses, so check them against your car.
 
 ## Rear
 
@@ -93,8 +88,8 @@ them over. `join_wires = false` gives each light its own exit, at 5
 and 7 o'clock. Bare LEDs need a resistor each, sized for your supply; prewired ones
 usually have it.
 
-**Not checked:** clearance to the shocks as they move, and to the black block
-below the lower screws.
+**Not measured:** clearance to the shocks as they move, and to the black block
+below the lower screws. Check both on your car.
 
 ## Parts
 
@@ -106,7 +101,7 @@ below the lower screws.
 | `front_flat.stl` | the same without the wedges, so it needs no supports but leaves the gap behind the lights |
 
 Only `front.stl` needs supports. Printed this way up, the layers run along the tab and the front plate.
-Suggested, untested: PETG or TPU, 4 or more walls.
+The test prints were planned in ASA. PETG or TPU are untested suggestions. Use 4 or more walls.
 
 ## Measure first
 
